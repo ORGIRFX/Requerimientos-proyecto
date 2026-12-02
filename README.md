@@ -1,4 +1,4 @@
 # Requerimientos-proyecto
 Levantamientos de Requisitos
 
-Cambios en el repositorio
+ALEXANDER HAS EL FAVOR DE HACER BIEN LAS COSAS
