@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[a4paper,top=2.8cm,bottom=2.6cm,left=2cm,right=2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% ---------- Colores ----------
+\definecolor{azultitulo}{HTML}{1F3864}
+\definecolor{azulcab}{HTML}{5B9BD5}
+\definecolor{filaA}{HTML}{DEEAF6}
+\definecolor{filaB}{HTML}{EAF1FA}
+\definecolor{grisportada}{HTML}{F2F2F2}
+\definecolor{azulpucesa}{HTML}{0099D6}
+
+\hypersetup{colorlinks=true,urlcolor=azultitulo,pdftitle={Documento de Requisitos v0.1}}
+
+% ---------- Títulos ----------
+\titleformat{\section}{\bfseries\large\color{azultitulo}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries\normalsize\color{azultitulo}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1em}{0.6em}
+
+% ---------- Encabezado y pie ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\small\color{azultitulo}Carrera de Sistemas de Información}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\textbf{Dirección:} Av. Manuelita Sáenz y Remigio Crespo\\
+\textbf{Código postal:} 180207\\
+\textbf{Ambato - Ecuador} / www.pucesa.edu.ec}
+\fancyfoot[R]{\footnotesize\thepage}
+
+% ---------- Utilidades ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\cth}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\cabecera}{\rowcolor{azulcab}}
+\newcommand{\caja}[1]{%
+  \noindent\begin{tabularx}{\textwidth}{X}
+    \rowcolor{azulcab}\cth{Descripción}\\
+    \rowcolor{filaA}#1\\
+  \end{tabularx}\par}
+
+\begin{document}
+
+% ================= PORTADA =================
+\thispagestyle{fancy}
+\vspace*{4cm}
+\begin{center}
+  {\Huge\bfseries\color{azultitulo} DOCUMENTO DE REQUISITOS v0.1}
+\end{center}
+\vspace{1cm}
+
+\begin{center}
+\rowcolors{1}{white}{white}
+\begin{tabular}{|>{\columncolor{grisportada}\bfseries}p{4.2cm}|p{9cm}|}
+\hline
+Asignatura & Ingeniería de Requerimientos \\ \hline
+Proyecto & JME \\ \hline
+Equipo & Grupo 2 \\ \hline
+Integrantes & Cueva Erick, Manobanda Alexander, Manobanda Jeanpierre, Pacari Tupak, Viteri Mateo, Guaman Alexis \\ \hline
+Stakeholder principal & Jorge Parra --- propietario del Restaurante PARCHAO \\ \hline
+Versión & 0.1 \\ \hline
+Fecha & 03/11/2026 \\ \hline
+Estado & Borrador --- Pendiente de validación \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ================= 1 =================
+\section{Control de versiones}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{tabularx}{\textwidth}{|p{1.6cm}|p{2.6cm}|p{3cm}|X|}
+\hline
+\cabecera \cth{Versión} & \cth{Fecha} & \cth{Responsable} & \cth{Descripción} \\ \hline
+\textbf{0.0.1} & 16/10/2026 & Equipo & Primera versión de requisitos obtenidos mediante el proceso de elicitación \\ \hline
+\textbf{0.1} & 03/11/2026 & Equipo & Identificación y documentación inicial de los requisitos que deberá satisfacer la solución propuesta. \\ \hline
+\end{tabularx}
+
+% ================= 2 =================
+\section{Relación con el Project Charter}
+
+\subsection{Propósito}
+Este documento complementa el Project Charter mediante la identificación y documentación inicial de los requisitos que deberá satisfacer la solución propuesta.
+
+\subsection{Relación con el Charter}
+El Project Charter define principalmente:
+\begin{itemize}[nosep,leftmargin=2cm]
+  \item problema;
+  \item necesidad;
+  \item objetivo;
+  \item alcance inicial;
+  \item stakeholders;
+  \item contexto del proyecto.
+\end{itemize}
+
+El presente documento profundiza en:
+\begin{itemize}[nosep,leftmargin=2cm]
+  \item requisitos de negocio;
+  \item requisitos funcionales;
+  \item requisitos no funcionales;
+  \item reglas de negocio;
+  \item trazabilidad de los requisitos.
+\end{itemize}
+
+\textbf{Importante: los requisitos contenidos en esta versión aún no han sido validados formalmente por el stakeholder.}
+
+% ================= 3 =================
+\section{Contexto del proyecto}
+
+\subsection{Problema}
+\caja{La gestión del menú, los pedidos y los pagos del Restaurante PARCHAO se realiza parcialmente de forma manual. Los clientes consultan el menú físico, seleccionan sus productos y pagan en caja antes de que el pedido pase a preparación o sea entregado. También se reciben pedidos a domicilio, coordinados principalmente por WhatsApp. Este manejo puede dificultar la actualización de categorías, productos, precios y disponibilidad, así como el registro, identificación y seguimiento de pedidos y pagos. En momentos de mayor afluencia pueden presentarse demoras, consultas repetidas o errores; estas consecuencias deben confirmarse con el stakeholder.}
+
+\subsection{Necesidad}
+\caja{El restaurante necesita centralizar y mantener organizada la información de categorías, productos, precios y disponibilidad, además de facilitar el registro y seguimiento de pedidos, pagos y ventas. También necesita que el personal pueda coordinar las actividades de caja y preparación con información clara y actualizada.}
+
+\subsection{Objetivo}
+\caja{Desarrollar una solución digital (un sistema) para el Restaurante PARCHAO que organice el menú y apoye la gestión de pedidos, pagos y ventas, con el fin de reducir las dificultades del manejo manual y mejorar la organización y atención a los clientes.}
+
+\subsection{Solución propuesta}
+\caja{Implementar un sistema de control con menú digital por categorías, administración de productos, registro de pedidos para consumo en el local o a domicilio, el cálculo de importes, confirmación de pagos, seguimiento de estados y consulta de reportes. El pedido pasará a preparación después de que el pago sea confirmado, de acuerdo con el proceso conocido. Las funciones y reglas que aún no han sido confirmadas se mantienen pendientes de validación.}
+
+% ================= 4 =================
+\section{Stakeholders relacionados con los requisitos}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{1.4cm}|p{4.2cm}|p{3.4cm}|p{7.5cm}|}
+\hline
+\cabecera \cth{ID} & \cth{Stakeholder} & \cth{Rol} & \cth{Interés / necesidad} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{ID} & \cth{Stakeholder} & \cth{Rol} & \cth{Interés / necesidad} \\ \hline
+\endhead
+ST-01 & Jorge Parra & Propietario / stakeholder principal & Supervisar el menú, los pedidos, los pagos, las ventas y la operación del restaurante. \\ \hline
+ST-02 & Clientes & Usuario del menú y pedidos & Consultar categorías y productos, seleccionar cantidades y realizar pedidos al local o a domicilio. \\ \hline
+ST-03 & Dueño o administrador autorizado & Administrador & Gestionar categorías, productos, precios, usuarios y reportes. \\ \hline
+ST-04 & Personal de caja & Caja & Registrar y verificar pagos, consultar pedidos y actualizar su estado. \\ \hline
+ST-05 & Personal de cocina y repartidor & Preparación / entrega & Consultar pedidos pagados, preparar los productos y completar la entrega correspondiente. \\ \hline
+\end{longtable}
+
+% ================= 5 =================
+\section{Requisitos de negocio}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{1.4cm}|p{6.4cm}|p{3.2cm}|p{1.8cm}|p{3cm}|}
+\hline
+\cabecera \cth{ID} & \cth{Descripción (objetivo o necesidad de negocio)} & \cth{Fuente} & \cth{Prioridad} & \cth{Estado} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{ID} & \cth{Descripción (objetivo o necesidad de negocio)} & \cth{Fuente} & \cth{Prioridad} & \cth{Estado} \\ \hline
+\endhead
+RB-01 & Disponer de un menú digital organizado por categorías, con información actualizada de productos, precios, fotografías y disponibilidad. & Entrevista 1; necesidad del negocio & Alta & Pendiente de validación \\ \hline
+RB-02 & Centralizar el registro y seguimiento de pedidos del local y a domicilio, relacionándolos con sus importes y pagos. & Entrevista 1 a Jorge Parra; proceso actual & Alta & Pendiente de validación \\ \hline
+RB-03 & Mejorar el control de las operaciones mediante información organizada de pedidos, pagos y ventas para consulta administrativa. & Entrevista 2; necesidad del negocio & Media & Pendiente de validación \\ \hline
+\end{longtable}
+
+% ================= 6 =================
+\section{Requisitos funcionales}
+
+\subsection{Convención de identificación}
+Los requisitos funcionales se identifican de forma consecutiva como RF-001, RF-002, RF-003, hasta RF-028.
+
+\subsection{Matriz de requisitos funcionales}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{1.3cm}|p{7.4cm}|p{2.3cm}|p{2.1cm}|p{2.4cm}|}
+\hline
+\cabecera \cth{ID} & \cth{Requisito funcional} & \cth{Actor / usuario} & \cth{Fuente} & \cth{Estado} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{ID} & \cth{Requisito funcional} & \cth{Actor / usuario} & \cth{Fuente} & \cth{Estado} \\ \hline
+\endhead
+RF-001 & Visualización de categorías: El sistema debe permitir que el cliente consulte las categorías disponibles en el menú digital del Restaurante, como alimentos y bebidas, desde su dispositivo móvil, tanto para consumir en el local como para pedir a domicilio. & Cliente & Entrevista 2 & Validado \\ \hline
+RF-002 & Visualización de productos: El sistema debe mostrar los productos correspondientes a cada categoría, incluyendo su nombre, descripción, ingredientes cuando corresponda, precio, fotografía y disponibilidad. & Cliente & Entrevista 1 & Validado \\ \hline
+RF-003 & Crear una categoría: El sistema debe permitir que el gerente registre una nueva categoría, ingresando su nombre para incorporarla al menú digital. & Gerente / administrador & Entrevista 2 & Validado \\ \hline
+RF-004 & Consultar categorías: El sistema debe permitir que el gerente visualice la lista de categorías registradas en el menú digital para una revisión antes de publicarla en la página web. & Gerente / administrador & Entrevista 1 & Validado \\ \hline
+RF-005 & Modificar una categoría: El sistema debe permitir que el gerente cambie el nombre de una categoría existente si lo ve necesario. & Gerente / administrador & Entrevista 2 & Validado \\ \hline
+RF-006 & Eliminar una categoría: El sistema debe permitir que el gerente elimine una categoría del menú digital, siempre que no tenga productos disponibles o se haya agotado el stock. & Gerente / administrador & Entrevista 2 & Validado \\ \hline
+RF-007 & Gestión de productos: El gerente debe poder registrar, consultar, editar y eliminar productos, incluyendo la modificación de sus nombres, descripciones, ingredientes, precios y fotografías. & Gerente / administrador & Entrevista 1 & Validado \\ \hline
+RF-008 & Registro de pedidos: El sistema debe permitir que el cliente seleccione productos, indique las cantidades deseadas, agregue observaciones especiales y confirme su pedido desde un celular, especificando si el pedido es a domicilio o para servirse en el local. & Cliente & Entrevista 1 & Validado \\ \hline
+RF-009 & Identificación de mesa mediante QR: El sistema debe permitir identificar la mesa desde la cual se realiza un pedido mediante un código QR único por mesa; al escanearlo, el sistema debe asociar el pedido con el número de la mesa correspondiente cuando el servicio sea en el local. & Cliente & Entrevista 1 & Validado \\ \hline
+RF-010 & Cálculo del pedido: El sistema debe calcular automáticamente el subtotal y el total del pedido según los productos seleccionados, sus cantidades y los valores aplicables, y mostrar el importe al cliente antes de confirmar la operación para que pueda acercarse a cancelar en caja. & Cliente / caja & Entrevista 2 & Pendiente de validación \\ \hline
+RF-011 & Control de pedidos: El personal de caja debe poder consultar los pedidos registrados para consumo en el local y también los pedidos a domicilio, visualizar sus detalles y actualizar su estado según el proceso de atención: pendiente, en preparación, listo y entregado. & Personal de caja & Entrevista 2 & Pendiente de validación \\ \hline
+RF-012 & Reportes administrativos: El sistema debe permitir que el administrador (dueño y secretaria) consulte reportes de ventas, pedidos, pagos y productos más vendidos, con filtros por fechas para facilitar el seguimiento de las operaciones del restaurante. & Administrador & Entrevista 1 & Pendiente de validación \\ \hline
+RF-013 & Envío de pedidos pagados a cocina: El sistema debe mostrar al personal de cocina los pedidos cuyo pago haya sido confirmado, incluyendo el código del pedido, los productos, las cantidades y las observaciones registradas para la preparación del plato. Los pedidos a domicilio y los del local tienen la misma funcionalidad. & Personal de cocina & Entrevista 2 & Pendiente de validación \\ \hline
+RF-014 & Actualización de estados: El sistema debe permitir que el personal de caja y el repartidor actualicen el estado de cada pedido a «En preparación», «Listo» o «Entregado», conservando el historial de los cambios realizados según corresponda. & Caja / repartidor & Entrevista 2 & Validado \\ \hline
+RF-015 & Visualización de observaciones: El sistema debe mostrar al personal de caja las observaciones registradas por el cliente junto con los productos correspondientes al pedido. & Personal de caja & Entrevista 1 & Pendiente de validación \\ \hline
+RF-016 & Disponibilidad de productos: El sistema debe permitir que el personal de caja cambie la disponibilidad de los platos entre «Disponible» y «Agotado», reflejando los cambios en el menú digital. & Personal de caja & Entrevista 1 & Validado \\ \hline
+RF-017 & Gestión de usuarios y permisos: El sistema debe permitir que el administrador (dueño) registre, consulte, modifique y desactive las cuentas del personal, asignando permisos según sus funciones de administración, caja o preparación. & Administrador & Entrevista 1 & Validado \\ \hline
+RF-018 & Consulta del historial de pedidos: El sistema debe permitir que la persona encargada de caja consulte pedidos anteriores mediante su código o fecha de registro, los productos, las cantidades, el valor total y el estado final, para revisar posibles errores en la entrega del plato o del pedido a domicilio en caso de reclamo del cliente. & Personal de caja & Entrevista 2 & Pendiente de validación \\ \hline
+RF-019 & Registro de anulaciones de pedidos: El sistema debe permitir que el personal de caja anule pedidos conforme al estado en que se encuentren, registre el motivo y conserve un historial de la operación si el pedido no pasó de la etapa de preparación; en caso contrario, el sistema no anulará el pedido. No aplica a los pedidos a domicilio. & Personal de caja & Entrevista 2 & Pendiente de validación \\ \hline
+RF-020 & Control de acceso por roles: El sistema debe restringir las funciones de administración, caja y preparación según los permisos asignados a cada usuario, impidiendo el acceso a operaciones que no le corresponden. & Usuarios autorizados & Entrevista 1 & Validado \\ \hline
+RF-021 & Facilidad de mantenimiento: El sistema debe permitir modificar el precio o la descripción de un producto sin alterar los datos de los demás productos ni los precios de los pedidos confirmados del local y de domicilio. & Administrador & Entrevista 1 & Validado \\ \hline
+RF-022 & Disponibilidad del sistema: El sistema debe permitir el acceso a sus funciones durante el horario de atención del restaurante, siempre que la infraestructura y la conexión necesarias estén operativas, excepto durante los períodos de mantenimiento programado. Si un cliente trata de hacer un pedido a domicilio cuando el local esté cerrado, el sistema deberá mostrar: «Local cerrado, Vuelva mañana». & Usuarios del sistema & Entrevista 1 & Validado \\ \hline
+RF-023 & Registro de modificaciones: El sistema debe conservar la fecha, la hora, el usuario responsable y la acción realizada en las modificaciones de productos, categorías y estados de pedidos. & Administrador / sistema & Entrevista 2 & Pendiente de validación \\ \hline
+RF-024 & Prevención de pedidos duplicados: El sistema debe impedir que el reenvío de una misma solicitud de confirmación genere más de un pedido, tanto en el local como en los pedidos a domicilio. & Cliente / sistema & Entrevista 2 & Pendiente de validación \\ \hline
+RF-025 & Integridad de pagos: El sistema debe impedir que se confirme un pago asociado a un pedido inexistente, previamente pagado en su totalidad o con un importe superior al saldo pendiente, salvo que exista un procedimiento autorizado para registrar anticipos o pagos excedentes. & Personal de caja & Entrevista 2 & Pendiente de validación \\ \hline
+RF-026 & Copias de seguridad y restauración: El sistema debe permitir generar copias de seguridad de los productos, pedidos y pagos registrados, así como restaurar la información desde una copia válida mediante un procedimiento documentado. & Administrador & Entrevista 2 & Pendiente de validación \\ \hline
+RF-027 & Protección de datos personales: El sistema debe restringir el acceso a los datos personales de los clientes al personal autorizado del local y evitar mostrarlos en pantallas o reportes que no los necesiten. & Personal autorizado & Entrevista 2 & Pendiente de validación \\ \hline
+RF-028 & Conservación de datos ingresados: El sistema debe mantener los datos ingresados en un formulario cuando ocurra un error de validación, permitiendo corregir solo los campos necesarios sin reingresar toda la información. & Usuarios del sistema & Entrevista 2 & Pendiente de validación \\ \hline
+\end{longtable}
+
+% ================= 7 =================
+\section{Requisitos no funcionales}
+
+\subsection{Convención}
+Los requisitos no funcionales se identifican como RNF-001, RNF-002, RNF-003, etc.
+
+\subsection{Matriz de requisitos no funcionales}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{1.5cm}|p{2.4cm}|p{6.6cm}|p{2.6cm}|p{2.4cm}|}
+\hline
+\cabecera \cth{ID} & \cth{Categoría} & \cth{Requisito} & \cth{Fuente} & \cth{Estado} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{ID} & \cth{Categoría} & \cth{Requisito} & \cth{Fuente} & \cth{Estado} \\ \hline
+\endhead
+RNF-001 & Usabilidad & Facilidad de navegación: El sistema debe permitir que el cliente acceda a una categoría del menú y visualice sus productos en un máximo de 3 clics o toques desde la pantalla principal. & Criterio propuesto por el equipo & Validado \\ \hline
+RNF-002 & Compatibilidad & Compatibilidad con navegadores: El sistema debe permitir consultar el menú, registrar pedidos y utilizar las funciones administrativas en las versiones estables de Google Chrome y Microsoft Edge seleccionadas para las pruebas de aceptación. & Criterio propuesto por el equipo & Validado \\ \hline
+RNF-003 & Usabilidad / diseño adaptable & Adaptación a pantallas: El menú y los formularios deben visualizarse y utilizarse en celulares y computadoras sin que el contenido se corte ni se requiera desplazamiento horizontal de toda la página. & Criterio propuesto por el equipo & Pendiente de validación \\ \hline
+RNF-004 & Integridad de datos & Validación de datos: El sistema debe impedir que se registren productos con precios negativos, pedidos con cantidades iguales o menores que cero y formularios con campos obligatorios vacíos. & Criterio propuesto por el equipo & Validado \\ \hline
+RNF-005 & Integridad de datos & Conservación de los pedidos: Cada pedido confirmado debe conservar los nombres de los productos, las cantidades y los precios registrados al momento de su confirmación, aunque posteriormente se modifique o elimine el producto del menú. & Criterio propuesto por el equipo & Validado \\ \hline
+RNF-006 & Rendimiento & Actualización de pedidos: Cuando cambie el estado de un pedido, el nuevo estado debe quedar visible en un máximo de 3 segundos. & Criterio propuesto por el equipo & Pendiente de validación \\ \hline
+RNF-007 & Mantenibilidad & Organización del código: El sistema debe mantener sus módulos o componentes diferenciados para facilitar su comprensión y mantenimiento. & Criterio propuesto por el equipo & Validado \\ \hline
+RNF-008 & Seguridad & Autenticación administrativa: El sistema debe solicitar credenciales válidas para permitir el acceso a las funciones administrativas. & Criterio propuesto por el equipo & Validado \\ \hline
+RNF-009 & Usabilidad & Claridad de mensajes: El sistema debe mostrar mensajes de error claros cuando se produzcan operaciones incorrectas durante el registro o la gestión de pedidos del local y a domicilio. & Criterio propuesto por el equipo & Validado \\ \hline
+RNF-010 & Compatibilidad / formato & Formato de fechas y horas: El sistema debe presentar las fechas en formato DD/MM/AAAA y las horas en formato de 24 horas, utilizando la zona horaria de Ecuador continental. & Criterio propuesto por el equipo & Pendiente de validación \\ \hline
+RNF-011 & Interfaz / diseño & Visualidad de la interfaz: El sistema debe utilizar los colores, las tipografías y los estilos definidos en el diseño de PARCHAO. & Diseño del proyecto propuesto por el stakeholder & Validado \\ \hline
+\end{longtable}
+
+\textit{Categorías posibles: rendimiento, seguridad, usabilidad, disponibilidad, compatibilidad, mantenibilidad, escalabilidad y accesibilidad.}
+
+% ================= 8 =================
+\section{Reglas de negocio}
+
+Convención: RN-01, RN-02, RN-03, etc.
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{1.4cm}|p{7cm}|p{3.2cm}|p{4.2cm}|}
+\hline
+\cabecera \cth{ID} & \cth{Regla de negocio} & \cth{Fuente} & \cth{Requisitos relacionados} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{ID} & \cth{Regla de negocio} & \cth{Fuente} & \cth{Requisitos relacionados} \\ \hline
+\endhead
+RN-01 & El cliente debe realizar el pago en caja antes de que el pedido sea enviado a preparación o entregado. & Entrevista 2 / proceso actual & RF-010, RF-011, RF-013, RF-025 \\ \hline
+RN-02 & Los pedidos deben contener información clara sobre los productos seleccionados y sus cantidades. & Entrevista 1 y 2 / proceso actual & RF-008, RF-010, RF-011 \\ \hline
+RN-03 & Los precios y la disponibilidad mostrados deben corresponder a la información vigente del menú. & Entrevista 1 / proceso actual & RF-002, RF-007, RF-016, RF-021 \\ \hline
+RN-04 & Las modificaciones de productos y categorías deben ser realizadas únicamente por personal autorizado. & Entrevista 1 y 2 / proceso actual & RF-003, RF-004, RF-005, RF-006, RF-007, RF-017, RF-020 \\ \hline
+RN-05 & Los pedidos solo deben pasar al área de preparación o entrega después de que el pago haya sido confirmado. & Entrevista 2 / proceso actual & RF-011, RF-013, RF-014, RF-025 \\ \hline
+\end{longtable}
+
+% ================= 9 =================
+\section{Matriz de trazabilidad}
+
+\subsection{Trazabilidad hacia la fuente}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{2.6cm}|p{2.8cm}|p{6.4cm}|p{4.2cm}|}
+\hline
+\cabecera \cth{Requisito} & \cth{Fuente} & \cth{Pregunta / evidencia} & \cth{Necesidad relacionada} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{Requisito} & \cth{Fuente} & \cth{Pregunta / evidencia} & \cth{Necesidad relacionada} \\ \hline
+\endhead
+RF-001 -- RF-002 & Entrevista 1 & Los clientes consultan actualmente un menú físico y se requiere organizar el menú por categorías y productos. & Consultar el menú digital y sus productos. \\ \hline
+RF-003 -- RF-007 & Entrevista 1 & El menú y los cambios de productos se gestionan manualmente; el personal autorizado administra categorías y productos. & Administrar y mantener actualizada la información del menú. \\ \hline
+RF-008 -- RF-010 & Entrevista 1, 2 y propuesta del equipo & El cliente selecciona productos, se registra el pedido y se calcula el valor total antes del pago en caja. & Registrar pedidos, identificar mesa y calcular importes. \\ \hline
+RF-011 -- RF-014 & Entrevista 2 & Después de confirmar el pago, el pedido pasa a cocina/bar y posteriormente se entrega. & Coordinar caja, preparación y entrega. \\ \hline
+RF-015 -- RF-019 & Entrevista 1 y 2 & Se requiere transmitir observaciones, controlar disponibilidad, consultar historial y tratar anulaciones. & Dar seguimiento y resolver incidencias de pedidos. \\ \hline
+RF-020 -- RF-028 & Propuestas y entrevista 1 y 2 & Se plantean controles de acceso, integridad, disponibilidad, auditoría, respaldos y protección de datos. & Proteger la operación y conservar la información. \\ \hline
+RNF-001 -- RNF-011 & Criterios propuestos por el equipo & Se definieron criterios iniciales de navegación, compatibilidad, adaptación, validación, rendimiento, mantenimiento, seguridad y presentación. & Establecer condiciones de calidad del sistema. \\ \hline
+\end{longtable}
+
+% ================= 10 =================
+\section{Matriz de trazabilidad completa}
+
+Recorrido: Problema $\rightarrow$ Necesidad $\rightarrow$ Evidencia $\rightarrow$ Requisito.
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{2.5cm}|p{2.3cm}|p{4.3cm}|p{2.5cm}|p{2.1cm}|p{2.2cm}|}
+\hline
+\cabecera \cth{Problema} & \cth{Necesidad} & \cth{Evidencia} & \cth{Requisito} & \cth{Tipo} & \cth{Stakeholder} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{Problema} & \cth{Necesidad} & \cth{Evidencia} & \cth{Requisito} & \cth{Tipo} & \cth{Stakeholder} \\ \hline
+\endhead
+Menú físico y cambios manuales & Consultar menú actualizado & Clientes consultan menú físico; cambios se actualizan manualmente. & RF-001, RF-002, RF-003--RF-007 & Funcional & Cliente / administrador \\ \hline
+Dificultad para registrar pedidos & Registrar pedido con detalle & El cliente selecciona productos y cantidades; se reciben pedidos en local y domicilio. & RF-008, RF-009 & Funcional & Cliente \\ \hline
+Errores o demoras al calcular importes & Calcular y mostrar total & El proceso requiere calcular el valor total antes de pagar en caja. & RF-010 & Funcional & Cliente / caja \\ \hline
+Coordinación entre caja y preparación & Gestionar estados y enviar pedidos pagados & El pago se confirma en caja antes de pasar a cocina/bar. & RF-011, RF-013, RF-014, RN-01, RN-05 & Funcional / regla & Caja / cocina \\ \hline
+Dificultad para revisar incidencias & Consultar observaciones e historial & Se identifican necesidades de observaciones, historial y revisión de anulaciones. & RF-015, RF-018, RF-019 & Funcional & Caja / cliente \\ \hline
+Información y operaciones requieren control & Asignar permisos y registrar cambios & El propietario/administrador gestiona información; caja verifica pagos; cocina prepara pedidos. & RF-016, RF-017, RF-020, RF-023, RF-025, RF-027 & Funcional & Administrador / caja \\ \hline
+Riesgo de pérdida o inconsistencia de datos & Mantener datos íntegros y recuperables & Requisitos propuestos por el equipo para duplicados, respaldos y conservación. & RF-021, RF-024, RF-026, RF-028, RNF-004, RNF-005 & Funcional / calidad & Administrador / usuarios \\ \hline
+Uso en diferentes dispositivos y condiciones & Facilitar el acceso y uso del sistema & Criterios de calidad definidos por el equipo y pendientes de validación. & RF-022, RNF-001--RNF-011 & Funcional / no funcional & Todos los usuarios \\ \hline
+\end{longtable}
+
+% ================= 11 =================
+\section{Preguntas y ambigüedades pendientes}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{longtable}{|p{1.2cm}|p{2.4cm}|p{3.4cm}|p{7.2cm}|p{2.1cm}|}
+\hline
+\cabecera \cth{ID} & \cth{Requisito relacionado} & \cth{Duda / ambigüedad} & \cth{Pregunta para el stakeholder} & \cth{Estado} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cth{ID} & \cth{Requisito relacionado} & \cth{Duda / ambigüedad} & \cth{Pregunta para el stakeholder} & \cth{Estado} \\ \hline
+\endhead
+Q-01 & RF-008, RF-010, RF-013, RN-01 & Forma de pago en pedidos a domicilio. & ¿El pedido a domicilio debe pagarse antes de prepararlo o se puede pagar al recibirlo? & Pendiente \\ \hline
+Q-02 & RF-016 & Alcance del control de inventario. & ¿Se necesita descontar automáticamente del inventario cada producto vendido o solo indicar si está disponible o agotado? & Pendiente \\ \hline
+Q-03 & RF-006 & Condición para eliminar categorías. & ¿Se podrá eliminar una categoría únicamente cuando no tenga productos asociados, o también cuando todos sus productos estén agotados? & Pendiente \\ \hline
+Q-04 & RF-019 & Condiciones y excepciones para anular pedidos. & ¿La restricción de anulación aplica a todos los estados de preparación y cómo se manejarán los pedidos a domicilio? & Pendiente \\ \hline
+Q-05 & RF-022 & Horario de atención y mensaje de cierre. & ¿Cuál es el horario exacto de atención y en qué horarios debe mostrarse el mensaje «Local cerrado, Vuelva mañana»? & Pendiente \\ \hline
+\end{longtable}
+
+% ================= 12 =================
+\section{Estado de los requisitos}
+
+Todos los requisitos inician como «Pendiente de validación». Estados posibles en versiones posteriores:
+
+\rowcolors{2}{filaA}{filaB}
+\begin{tabularx}{\textwidth}{|p{5cm}|X|}
+\hline
+\cabecera \cth{Estado} & \cth{Significado} \\ \hline
+\textbf{Pendiente de validación} & Aún no revisado por el stakeholder \\ \hline
+\textbf{Validado} & Aprobado por el stakeholder \\ \hline
+\textbf{Requiere modificación} & El stakeholder solicitó cambios \\ \hline
+\textbf{Rechazado} & El stakeholder descartó el requisito \\ \hline
+\textbf{Pendiente de aclaración} & Existe una duda que debe resolverse \\ \hline
+\end{tabularx}
+
+\vspace{1em}
+\rowcolors{2}{filaA}{filaB}
+\begin{tabularx}{\textwidth}{|p{2cm}|X|p{4cm}|}
+\hline
+\cabecera \cth{ID} & \cth{Requisito} & \cth{Estado} \\ \hline
+RF-001 & Visualización de categorías & Validado \\ \hline
+RF-008 & Registro de pedidos & Validado \\ \hline
+RF-010 & Cálculo del pedido & Pendiente de validación \\ \hline
+RF-013 & Envío de pedidos pagados a cocina & Pendiente de validación \\ \hline
+RF-025 & Integridad de pagos & Pendiente de validación \\ \hline
+RNF-001 & Facilidad de navegación & Validado \\ \hline
+\end{tabularx}
+
+% ================= 13 =================
+\section{Observaciones del equipo}
+
+En esta versión se han identificado los siguientes aspectos que requieren aclaración durante la próxima sesión con el stakeholder:
+\begin{enumerate}[leftmargin=1.2cm]
+  \item La información del documento de elicitación identifica a Jorge Parra como propietario y stakeholder principal del Restaurante PARCHAO, ubicado en Latacunga. En la portada del formato se actualizó el stakeholder para que coincida con esa fuente.
+  \item El proceso conocido indica que el cliente paga en caja antes de que el pedido pase a preparación o sea entregado. La modalidad concreta de cobro para pedidos a domicilio todavía debe confirmarse.
+  \item El documento de elicitación deja pendiente definir si el sistema descontará automáticamente el inventario o si únicamente mostrará la disponibilidad de los productos.
+  \item Los requisitos funcionales y no funcionales fueron organizados a partir de la información disponible y de las propuestas del equipo; todos permanecen pendientes de validación formal por parte del stakeholder.
+\end{enumerate}
+
+% ================= 14 =================
+\section{Resumen de requisitos}
+
+\rowcolors{2}{filaA}{filaB}
+\begin{tabularx}{\textwidth}{|p{5cm}|p{2.5cm}|X|}
+\hline
+\cabecera \cth{Tipo} & \cth{Cantidad} & \cth{Estado} \\ \hline
+Requisitos de negocio & 3 & Pendiente de validación \\ \hline
+Funcionales & 28 & Validados y Pendiente de validación \\ \hline
+No funcionales & 11 & Validado y Pendiente de validación \\ \hline
+Reglas de negocio & 5 & Pendiente de validación \\ \hline
+\end{tabularx}
+
+\end{document}
