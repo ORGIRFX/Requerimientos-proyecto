@@ -1,0 +1,498 @@
+
+\documentclass[10.5pt,a4paper]{article}
+
+% Codificación y tipografía (pdfLaTeX / Overleaf)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.15cm,headheight=14pt,footskip=0.9cm]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,pdftitle={Documento de Elicitación de Requerimientos},pdfauthor={Grupo 2}}
+\setstretch{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 1pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Documento de Elicitación de Requerimientos}
+\fancyhead[R]{\small Grupo 2}
+\fancyfoot[C]{\small Página \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\pregunta}[1]{\textbf{#1}\par}
+\newcommand{\nota}[1]{\textbf{#1}}
+\newcommand{\smalltable}{\small}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries DOCUMENTO DE ELICITACIÓN DE REQUERIMIENTOS\par}
+\vspace{5pt}
+{\large\bfseries Versión 0.1 --- Planificación de la Elicitación\par}
+\end{center}
+\vspace{8pt}
+
+\section{Información general del proyecto}
+\begin{tabularx}{\textwidth}{|L{0.34\textwidth}|Y|}
+\hline \textbf{Campo} & \textbf{Información}\\\hline
+Nombre del proyecto & JME\\\hline
+Equipo & Grupo 2\\\hline
+Fecha & 16-10-2026\\\hline
+Versión del documento & 0.1\\\hline
+Stakeholder & Cueva Erick, Ing. Alex Mora\\\hline
+\end{tabularx}
+
+\subsection{Integrantes y roles}
+\smalltable
+\begin{longtable}{|L{0.22\textwidth}|L{0.25\textwidth}|L{0.43\textwidth}|}
+\hline \textbf{Integrante} & \textbf{Rol dentro del equipo} & \textbf{Responsabilidad durante la elicitación}\\\hline
+Cueva Erick & Entrevistador Principal & Conduce la conversación\\\hline
+Manobanda Alexander & Segundo Entrevistador & Realiza preguntas de profundización\\\hline
+Manobanda Jeanpierre & Analista & Identifica necesidades y requerimientos\\\hline
+Pacari Tupak & Documentador & Registra información\\\hline
+Viteri Mateo & Observador & Detecta contradicciones, supuestos y temas pendientes\\\hline
+Guaman Alexis & Control de tiempo/calidad & Controla la duración y verifica que se cubran los temas\\\hline
+\end{longtable}
+\normalsize
+
+\section{Contexto del proyecto}
+\subsection{Descripción inicial}
+Crear un sistema que facilite la administración de los pedidos y pagos del restaurante, centralizando la información para mejorar la organización y el servicio.
+
+\pregunta{¿Qué problema general busca abordar el proyecto?}
+El proyecto propone desarrollar un sistema digital para el Restaurante PARCHAO que permita organizar y consultar el menú por categorías, mantener actualizada la información de los productos y apoyar el registro y control de los pedidos, pagos y ventas. Se busca reducir las dificultades que surgen al manejar parte de estos procesos de forma manual.
+
+\subsection{Contexto}
+Describir el entorno en el que se presenta el problema.
+
+Considerar:
+\begin{itemize}
+\item Organización o contexto.
+\item Personas involucradas.
+\item Proceso actual conocido.
+\item Situación que motivó la propuesta.
+\item Información disponible hasta el momento.
+\end{itemize}
+
+\textbf{Descripción:}
+
+El bar-restaurante PARCHAO, ubicado en Latacunga, ofrece atención a los clientes dentro de su establecimiento y también recibe pedidos a domicilio, los cuales se coordinan principalmente mediante WhatsApp. Actualmente, los clientes consultan el menú físico para elegir los productos que desean y realizan el pago en la caja antes de que sus pedidos sean enviados al área de preparación o entregados. En este proceso intervienen el propietario, el personal encargado de los cobros, quienes preparan los alimentos y bebidas y la persona responsable de realizar las entregas.
+
+La gestión de estas actividades requiere mantener organizada la información de los productos, sus categorías, precios y disponibilidad, así como coordinar adecuadamente los pedidos y sus respectivos pagos. Sin embargo, el manejo manual de parte de estos procesos puede generar demoras, errores y dificultades para mantener la información actualizada, especialmente durante los períodos de mayor afluencia. Se plantea desarrollar un sistema de gestión para el Restaurante PARCHAO que permita organizar y actualizar el menú, facilitar el registro y seguimiento de los pedidos, automatizar el cálculo de los valores y mejorar el control de los pagos y las ventas. De esta manera, se busca centralizar la información, optimizar las actividades del negocio y brindar una atención más ágil y organizada a los clientes.
+
+\subsection{Situación actual conocida}
+\pregunta{¿Qué conoce actualmente el equipo sobre el problema?}
+\smalltable
+\begin{longtable}{|L{0.19\textwidth}|L{0.43\textwidth}|L{0.27\textwidth}|}
+\hline \textbf{Aspecto} & \textbf{Información conocida} & \textbf{Fuente}\\\hline
+Proceso actual & El cliente consulta el menú, selecciona productos, paga en la caja y luego el pedido pasa a preparación y entrega. También se reciben pedidos a domicilio por WhatsApp. & Entrevista al stakeholder y la información inicial del proyecto\\\hline
+Actores involucrados & Propietario o administrador, personal de caja, personal de cocina, clientes y persona encargada de las entregas a domicilio. & Entrevista al stakeholder y la información inicial del proyecto\\\hline
+Problema observado & La gestión manual puede dificultar la consulta y actualización del menú, el registro de pedidos, la identificación de mesas, el cálculo de totales y el seguimiento de pagos. & Problemas identificados para el proyecto\\\hline
+Consecuencias & Posibles demoras, consultas repetidas, errores en pedidos o cálculos y dificultad para consultar información organizada de las ventas. & Análisis inicial del equipo; debe confirmarse con el stakeholder\\\hline
+Soluciones actuales & La comunicación entre el personal se realiza directamente y los pedidos a domicilio se coordinan principalmente por WhatsApp. Los cambios del menú se actualizan manualmente. & Entrevista / información inicial del proyecto\\\hline
+\end{longtable}
+\normalsize
+\nota{Importante:} diferenciar información conocida de suposiciones del equipo.
+
+\section{Objetivo de la elicitación}
+\subsection{Objetivo general}
+\pregunta{¿Qué información necesita obtener el equipo mediante la interacción con el stakeholder?}
+Comprender el proceso actual de gestión de solicitudes, identificar los principales problemas y necesidades de los actores involucrados y obtener información suficiente para definir posteriormente los requerimientos del sistema.
+
+\textbf{Objetivo del equipo:}
+
+Obtener información sobre el funcionamiento actual del Restaurante PARCHAO, las dificultades que se presentan al consultar y actualizar el menú, registrar pedidos, identificar mesas, calcular importes y controlar pagos. Además, conocer las necesidades del propietario, las reglas de negocio y las restricciones que deberán considerarse para definir los requerimientos del sistema.
+
+\subsection{Objetivos específicos}
+La elicitación deberá permitir:
+\begin{enumerate}
+\item Comprender cómo se realiza actualmente el proceso.
+\item Identificar los actores involucrados.
+\item Identificar problemas y dificultades.
+\item Identificar necesidades.
+\item Identificar reglas de negocio.
+\item Identificar restricciones.
+\item Identificar información utilizada durante el proceso.
+\item Detectar excepciones y situaciones especiales.
+\item Identificar información que todavía necesita ser aclarada.
+\end{enumerate}
+
+\section{Alcance de la elicitación}
+\subsection{Temas que se investigarán}
+\begin{tabularx}{\textwidth}{|L{0.30\textwidth}|Y|}
+\hline \textbf{Tema} & \textbf{¿Qué queremos conocer?}\\\hline
+Proceso actual & ¿Cómo se realiza actualmente?\\\hline
+Actores & ¿Quién participa?\\\hline
+Información & ¿Qué datos se utilizan?\\\hline
+Problemas & ¿Qué dificultades existen?\\\hline
+Necesidades & ¿Qué debería mejorar?\\\hline
+Reglas & ¿Qué condiciones deben cumplirse?\\\hline
+Excepciones & ¿Qué ocurre cuando algo sale mal?\\\hline
+Restricciones & ¿Qué limitaciones existen?\\\hline
+\end{tabularx}
+
+\subsection{Temas fuera del alcance inicial}
+Indicar qué aspectos no serán investigados en esta primera interacción.
+
+\begin{tabularx}{\textwidth}{|L{0.36\textwidth}|Y|}
+\hline \textbf{Tema} & \textbf{Motivo}\\\hline
+Integración con plataformas externas de pago & No forma parte del alcance inicial; primero se debe definir el registro de pagos y el proceso actual de cobro.\\\hline
+Facturación electrónica e integración contable & Se analizará únicamente la necesidad de optimizar el registro de importes y pagos; cualquier integración deberá confirmarse posteriormente.\\\hline
+\end{tabularx}
+
+\section{Stakeholder}
+\subsection{Identificación}
+\begin{tabularx}{\textwidth}{|L{0.32\textwidth}|Y|}
+\hline \textbf{Campo} & \textbf{Información}\\\hline
+Nombre & Jorge Parra\\\hline
+Rol & Propietario y responsable del Restaurante\\\hline
+Organización & Restaurante PARCHAO, Latacunga\\\hline
+Relación con el proceso & Conoce y supervisa la atención, el menú, los pedidos, los pagos y la coordinación de las entregas.\\\hline
+Nivel de conocimiento & Medio\\\hline
+\end{tabularx}
+
+\subsection{Información que se espera obtener del stakeholder}
+El equipo considera que el stakeholder puede proporcionar información relacionada con:
+\begin{itemize}
+\item Proceso actual.
+\item Problemas.
+\item Necesidades.
+\item Actores.
+\item Reglas de negocio.
+\item Excepciones.
+\item Restricciones.
+\item Prioridades.
+\item Expectativas.
+\end{itemize}
+
+\section{Técnica de elicitación}
+\subsection{Técnica seleccionada}
+\textbf{Técnica principal: Entrevista}
+
+\textbf{Justificación:}
+
+La entrevista permite conocer directamente cómo funciona el negocio, qué actividades realiza el personal, cuáles son las dificultades más frecuentes y qué espera el propietario de un sistema. Al ser una técnica abierta, permite solicitar ejemplos y profundizar en temas como la organización del menú, los pedidos, los pagos, las entregas y las restricciones del establecimiento.
+
+\subsection{Técnicas complementarias}
+Si corresponde:
+\begin{itemize}
+\item Observación.
+\item Cuestionario.
+\item Análisis documental.
+\item Brainstorming.
+\item Workshop.
+\item Prototipado.
+\item Otra.
+\end{itemize}
+
+\textbf{Justificación:}
+
+Como complemento, se propone revisar el menú actual y observar, si el propietario lo autoriza, cómo se registra un pedido y cómo se confirma el pago. Esto ayudaría a contrastar las respuestas con el proceso real. Estas actividades quedan sujetas a disponibilidad y autorización del negocio.
+
+\section{Plan de la entrevista}
+\begin{tabularx}{\textwidth}{|L{0.42\textwidth}|Y|}
+\hline \textbf{Elemento} & \textbf{Planificación}\\\hline
+Fecha & 10/10/2026\\\hline
+Hora & 12:00 del medio Dia\\\hline
+Duración & Aproximadamente 2 horas\\\hline
+Modalidad & Presencial\\\hline
+Entrevistado & Jorge Parra\\\hline
+Entrevistadores & Cueva Erick, Manobanda Alexander\\\hline
+Responsable de dirigir & Cueva Erick\\\hline
+Responsable de registrar & Manobanda Jeanpierre\\\hline
+Responsable de controlar tiempo & Guaman Alexis\\\hline
+\end{tabularx}
+
+\section{Roles durante la entrevista}
+Definir qué integrante será responsable de cada actividad.
+
+\begin{tabularx}{\textwidth}{|Y|L{0.38\textwidth}|}
+\hline \textbf{Responsabilidad} & \textbf{Integrante}\\\hline
+Dirigir la entrevista & Manobanda Alexander\\\hline
+Realizar preguntas & Cueva Erick\\\hline
+Tomar notas & Pacari Tupak\\\hline
+Controlar el tiempo & Guaman Alexis\\\hline
+Registrar información importante & Manobanda Jeanpierre\\\hline
+Observar y detectar temas pendientes & Viteri Mateo\\\hline
+\end{tabularx}
+
+\nota{Nota:} los roles pueden combinarse cuando sea necesario.
+
+\section{Estructura de la entrevista}
+La entrevista se organizará en las siguientes etapas:
+
+\subsection{Introducción}
+\begin{itemize}
+\item Presentación del equipo.
+\item Explicación del objetivo.
+\item Explicación del propósito de la entrevista.
+\item Confirmación del tiempo disponible.
+\end{itemize}
+
+\subsection{Comprensión del contexto}
+\textbf{Investigar}
+
+\pregunta{¿Cuál es el proceso?}
+El proceso comienza cuando el cliente consulta el menú y selecciona los productos que desea. Luego se registra el pedido, se calcula el valor total y el cliente realiza el pago en la caja. Una vez confirmado el pago, el pedido pasa al área de cocina o bar para su preparación y posteriormente se entrega al cliente. Para los pedidos a domicilio, la solicitud se recibe principalmente por WhatsApp y se coordina la entrega en motocicleta.
+
+\pregunta{¿Quién participa?}
+Participan el propietario o administrador del bar-restaurante, el personal encargado de caja, quienes preparan los alimentos y bebidas, y las personas responsables de entregar los pedidos. También participan los clientes que realizan sus compras en el establecimiento o solicitan entregas a domicilio.
+
+\pregunta{¿Cómo se realiza actualmente?}
+Actualmente, el proceso se desarrolla mediante la atención directa a los clientes, el registro manual de los pedidos y la comunicación entre el personal. Los pagos se realizan en la caja antes de enviar los pedidos a preparación o entregarlos. Para las ventas a domicilio, se utiliza WhatsApp para recibir las solicitudes y coordinar las entregas.
+
+\pregunta{¿Qué información se utiliza?}
+Se utiliza información sobre las categorías de productos, nombres, ingredientes, precios, fotografías y disponibilidad. También se manejan datos de los pedidos, cantidades solicitadas, observaciones de los clientes, valores por pagar, confirmaciones de pago, identificación de las mesas y datos necesarios para coordinar las entregas a domicilio.
+
+\subsection{Identificación de problemas}
+\pregunta{¿Qué dificultades existen?}
+Las principales dificultades están relacionadas con la organización de las categorías del menú, la actualización de los precios y las descripciones de los productos, el registro de los pedidos, la identificación de las mesas, el cálculo de los valores y la coordinación entre caja y las áreas de preparación. Además, puede resultar complicado consultar las ventas cuando la información no está centralizada.
+
+\pregunta{¿Con qué frecuencia ocurren?}
+Estas dificultades pueden presentarse durante las actividades habituales del negocio, especialmente los fines de semana y en los momentos de mayor afluencia de clientes, cuando aumenta la cantidad de pedidos y el personal debe atender varias solicitudes al mismo tiempo.
+
+\pregunta{¿A quién afectan?}
+Afectan principalmente a los clientes, que pueden experimentar demoras o tener dudas sobre los productos; al personal de caja, que debe registrar los pedidos y controlar los pagos; al personal de cocina y bar, que necesita recibir información clara; y al administrador, que requiere información organizada para controlar las ventas.
+
+\pregunta{¿Qué consecuencias generan?}
+Pueden generar demoras en la atención, errores en los pedidos, confusiones con las mesas, diferencias en los valores calculados y dificultades para verificar los pagos. También pueden provocar consultas repetitivas, problemas de coordinación y complicaciones para conocer las ventas y los productos más solicitados.
+
+\subsection{Identificación de necesidades}
+\pregunta{¿Qué debería mejorar?}
+Se debería mejorar la organización y presentación del menú, la actualización de la información de los productos, el registro de los pedidos, la identificación de las mesas, el cálculo de los valores y el seguimiento de los pagos. También sería conveniente disponer de información administrativa organizada y accesible para el personal autorizado.
+
+\pregunta{¿Qué resultado se espera conseguir?}
+Se espera contar con un sistema que permita presentar el menú de manera clara, facilitar la consulta de los productos y sus precios, reducir errores en los pedidos y cálculos, mejorar la coordinación entre caja y preparación, y mantener un registro organizado de las ventas y los pagos.
+
+\pregunta{¿Qué actividades son especialmente problemáticas?}
+Las actividades que requieren mayor atención son la actualización manual del menú, la consulta de la disponibilidad de los productos, el registro de los pedidos durante los períodos de mayor demanda, la identificación de las mesas, el cálculo de los totales y la confirmación de los pagos antes de enviar los pedidos a preparación o realizar las entregas.
+
+\pregunta{¿Qué información sería importante conocer?}
+Sería importante conocer los pedidos registrados, los productos y cantidades solicitadas, los precios vigentes, la disponibilidad de cada producto, el valor total de cada pedido, el estado del pago y de la preparación, las ventas por período y los productos más vendidos. Esta información permitiría mejorar tanto la atención como la administración del negocio.
+
+\subsection{Excepciones y reglas}
+\pregunta{¿Qué ocurre cuando algo sale mal?}
+Cuando se presenta un error en un pedido o existe una confusión con el valor que debe pagar el cliente, el personal debe revisar la información y comunicarse con las personas involucradas para corregirlo. Si surge alguna duda sobre un pago, es necesario verificarlo antes de continuar con la preparación o la entrega del pedido.
+
+\pregunta{¿Qué situaciones especiales existen?}
+Se presentan situaciones especiales cuando hay una gran cantidad de clientes, cuando un producto no está disponible o cuando un cliente solicita un pedido a domicilio. También pueden surgir inconvenientes si la información del menú no está actualizada, si existen errores en las cantidades solicitadas o si es necesario corregir un pedido antes de entregarlo.
+
+\pregunta{¿Qué reglas deben cumplirse?}
+El cliente debe realizar el pago en la caja antes de que el pedido sea enviado a preparación o entregado. Los pedidos deben contener información clara sobre los productos y sus cantidades. Además, los precios y la disponibilidad deben corresponder a la información vigente, y las modificaciones de productos y categorías deben ser realizadas por personal autorizado.
+
+\pregunta{¿Quién puede tomar determinadas decisiones?}
+El propietario o administrador es quien debe tener la autoridad para modificar los precios, administrar las categorías y los productos, consultar los reportes y autorizar cambios importantes en la información del negocio. El personal de caja debe encargarse del registro y la verificación de los pagos, mientras que el personal de cocina y bar debe preparar los pedidos recibidos y comunicar cualquier inconveniente relacionado con su elaboración o disponibilidad.
+
+\subsection{Cierre}
+\begin{itemize}
+\item Resumir lo entendido.
+\item Confirmar información importante.
+\item Preguntar si existe algún aspecto relevante que no haya sido tratado.
+\item Identificar temas que deberán investigarse posteriormente.
+\end{itemize}
+
+\section{Banco de preguntas}
+Las preguntas deben organizarse por temática.
+
+\subsection{Contexto}
+\smalltable
+\begin{longtable}{|L{0.12\textwidth}|L{0.54\textwidth}|L{0.25\textwidth}|}
+\hline \textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo}\\\hline
+P-01 & ¿Podría contarme brevemente cómo funcionan los procesos del restaurante? & Comprender el proceso actual\\\hline
+P-02 & ¿Aparte de contar con venta en la mesa, tiene otra forma de ventas? & Identificar canales de venta\\\hline
+P-03 & ¿Cuál es el proceso que realizan desde que reciben un pedido hasta que cobran al cliente? & Comprender el flujo del pedido y el pago\\\hline
+\end{longtable}
+\normalsize
+
+\subsection{Problemas}
+\smalltable
+\begin{longtable}{|L{0.12\textwidth}|L{0.54\textwidth}|L{0.25\textwidth}|}
+\hline \textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo}\\\hline
+P-04 & ¿Cuál es el principal problema o dificultad que desea resolver y en qué momento o con qué frecuencia suele presentarse? & Identificar el problema y su frecuencia\\\hline
+P-05 & ¿Por qué considera importante resolver este problema ahora? & Conocer la prioridad del problema\\\hline
+P-06 & ¿Cómo afecta actualmente este problema a los clientes y al personal del restaurante? & Identificar a quién afecta\\\hline
+P-07 & Dentro de este proceso, ¿qué actividades se realizan actualmente de manera manual? & Identificar actividades manuales\\\hline
+P-08 & ¿Cuáles de esas actividades manuales generan más errores, demoras o confusiones? & Identificar causas de errores y demoras\\\hline
+P-09 & ¿Cuáles son las pérdidas que genera este problema? & Conocer las consecuencias\\\hline
+P-10 & ¿Han intentado resolver este problema anteriormente? Si es así, ¿qué hicieron y qué resultado obtuvieron? & Conocer soluciones actuales y sus resultados\\\hline
+\end{longtable}
+\normalsize
+
+\subsection{Necesidades}
+\smalltable
+\begin{longtable}{|L{0.12\textwidth}|L{0.54\textwidth}|L{0.25\textwidth}|}
+\hline \textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo}\\\hline
+P-11 & ¿Consideran que una herramienta digital podría ayudar a resolverlo? ¿De qué manera? & Identificar expectativas sobre el sistema\\\hline
+P-12 & Si se implementara un sistema, ¿qué acciones debería poder realizar un cliente? & Identificar funciones para clientes\\\hline
+\end{longtable}
+\normalsize
+
+\subsection{Proceso y comportamiento}
+\smalltable
+\begin{longtable}{|L{0.12\textwidth}|L{0.54\textwidth}|L{0.25\textwidth}|}
+\hline \textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo}\\\hline
+P-13 & ¿Qué acciones debería poder realizar el personal autorizado del negocio? & Identificar funciones y actividades del personal\\\hline
+P-14 & ¿Qué procesos o actividades deberían registrarse en el sistema (pedidos, pagos, reservas o entregas)? & Identificar datos y procesos que se registrarán\\\hline
+P-15 & ¿Qué reportes necesita consultar el administrador y con qué frecuencia? & Identificar reportes y periodicidad\\\hline
+\end{longtable}
+\normalsize
+
+\subsection{Reglas y restricciones}
+\smalltable
+\begin{longtable}{|L{0.12\textwidth}|L{0.54\textwidth}|L{0.25\textwidth}|}
+\hline \textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo}\\\hline
+P-16 & ¿Qué información debe ser privada o confidencial? & Identificar información protegida\\\hline
+P-17 & ¿Quiénes pueden ver, modificar o eliminar esa información? & Definir permisos de acceso\\\hline
+P-18 & ¿Considera que el proceso de facturación podría optimizarse con una herramienta digital? & Conocer necesidades relacionadas con cobros y facturación\\\hline
+P-19 & ¿Qué tan rápido espera que responda el sistema? & Identificar expectativas de rendimiento\\\hline
+P-20 & ¿Existe alguna limitación de presupuesto, tiempos, equipos, internet o software que debamos considerar? & Identificar restricciones del proyecto\\\hline
+\end{longtable}
+\normalsize
+
+\subsection{Preguntas de profundización}
+Estas preguntas deberán utilizarse cuando una respuesta necesite mayor detalle:
+\begin{itemize}
+\item ¿Podría explicarlo con un ejemplo?
+\item ¿Qué ocurre exactamente en ese caso?
+\item ¿Quién realiza esa actividad?
+\item ¿Qué sucede después?
+\item ¿Qué ocurre si...?
+\item ¿Con qué frecuencia sucede?
+\item ¿Por qué considera que ocurre?
+\item ¿Qué consecuencias tiene?
+\item ¿Cómo lo solucionan actualmente?
+\item ¿Podría describirnos un caso reciente?
+\end{itemize}
+
+\section{Buenas prácticas consideradas}
+Antes de realizar la entrevista, el equipo debe identificar las buenas prácticas que aplicará.
+
+\smalltable
+\begin{longtable}{|L{0.28\textwidth}|L{0.63\textwidth}|}
+\hline \textbf{Buena práctica} & \textbf{¿Cómo la aplicaremos?}\\\hline
+Utilizar preguntas abiertas & Formularemos preguntas que permitan al propietario explicar libremente cómo funciona el negocio, sin limitar sus respuestas a sí o no.\\\hline
+No asumir información & Distinguiremos los datos proporcionados por el stakeholder de las suposiciones o interpretaciones del equipo.\\\hline
+Escuchar activamente & Escucharemos las respuestas completas y evitaremos interrumpir, para comprender el proceso antes de proponer cambios.\\\hline
+Solicitar ejemplos & Cuando una respuesta sea general, solicitaremos ejemplos de situaciones que ocurran en el menú, los pedidos, los pagos o las entregas.\\\hline
+Realizar preguntas de seguimiento & Realizaremos preguntas adicionales cuando sea necesario aclarar un dato o comprender mejor una dificultad.\\\hline
+Investigar excepciones & Preguntaremos qué sucede ante pedidos incompletos, productos no disponibles, errores de pago u otras situaciones fuera de lo habitual.\\\hline
+Evitar imponer soluciones & Primero identificaremos las necesidades y los problemas; no presentaremos una solución como si ya hubiera sido decidida por el propietario.\\\hline
+Confirmar información & Resumiremos los puntos principales para comprobar que fueron comprendidos correctamente.\\\hline
+Registrar información & Registraremos las respuestas de manera ordenada y relacionaremos la información con su pregunta correspondiente.\\\hline
+Mantener neutralidad & Mantendremos un trato respetuoso y neutral, sin sugerir respuestas ni dar por confirmadas situaciones que el stakeholder no haya indicado.\\\hline
+\end{longtable}
+\normalsize
+
+\section{Riesgos durante la elicitación}
+Identificar posibles dificultades.
+
+\smalltable
+\begin{longtable}{|L{0.29\textwidth}|L{0.25\textwidth}|L{0.32\textwidth}|}
+\hline \textbf{Riesgo} & \textbf{Consecuencia} & \textbf{Acción preventiva}\\\hline
+El stakeholder proporciona información incompleta & Requerimientos ambiguos & Realizar preguntas de profundización\\\hline
+El equipo asume una solución & Requerimientos sesgados & Separar problema y solución\\\hline
+Falta de tiempo & Temas sin investigar & Priorizar preguntas\\\hline
+Respuestas contradictorias & Requerimientos inconsistentes & Registrar y solicitar aclaración\\\hline
+Se pierde información & Información no trazable & Asignar responsable de documentación\\\hline
+\end{longtable}
+\normalsize
+
+\section{Criterios para finalizar la entrevista}
+La entrevista no necesariamente termina cuando se acaban las preguntas.
+
+Antes de finalizar, el equipo deberá verificar:
+\begin{itemize}
+\item Comprendemos el problema principal.
+\item Identificamos los actores principales.
+\item Comprendemos el proceso actual.
+\item Identificamos las principales dificultades.
+\item Identificamos necesidades.
+\item Identificamos reglas de negocio relevantes.
+\item Identificamos restricciones conocidas.
+\item Investigamos situaciones excepcionales.
+\item Registramos información que requiere aclaración.
+\item Confirmamos con el stakeholder los puntos principales.
+\end{itemize}
+
+\section{Preparación para el análisis posterior}
+Después de la entrevista, la información será organizada en una nueva versión del documento.
+
+El equipo deberá transformar progresivamente:
+\begin{center}
+\setlength{\fboxsep}{7pt}
+\fbox{\parbox{0.62\textwidth}{\centering Información obtenida}}\\[3pt]
+$\downarrow$\\[3pt]
+\fbox{\parbox{0.62\textwidth}{\centering Problemas identificados}}\\[3pt]
+$\downarrow$\\[3pt]
+\fbox{\parbox{0.62\textwidth}{\centering Necesidades}}\\[3pt]
+$\downarrow$\\[3pt]
+\fbox{\parbox{0.62\textwidth}{\centering Requerimientos}}\\[3pt]
+$\downarrow$\\[3pt]
+\fbox{\parbox{0.62\textwidth}{\centering Validación}}\\[3pt]
+$\downarrow$\\[3pt]
+\fbox{\parbox{0.62\textwidth}{\centering Priorización}}
+\end{center}
+
+\section{Preguntas pendientes antes de la entrevista}
+Registrar aspectos que el equipo considera importantes pero que todavía necesita investigar.
+
+\smalltable
+\begin{longtable}{|L{0.10\textwidth}|L{0.20\textwidth}|L{0.39\textwidth}|L{0.22\textwidth}|}
+\hline \textbf{ID} & \textbf{Tema} & \textbf{Pregunta} & \textbf{Motivo}\\\hline
+PND-01 & Pedidos a domicilio & ¿El pedido a domicilio debe pagarse antes de prepararlo o se puede pagar al recibirlo? & Definir cómo registrar y confirmar los pagos de las entregas coordinadas por WhatsApp.\\\hline
+PND-02 & Disponibilidad de productos & ¿Se necesita descontar automáticamente del inventario cada producto vendido o solo indicar si está disponible o agotado? & Precisar si el sistema incluirá control de inventario o únicamente disponibilidad en el menú.\\\hline
+\end{longtable}
+\normalsize
+
+\section{Checklist final del documento v0.1}
+Antes de realizar la entrevista, comprobar:
+\begin{itemize}
+\item El problema inicial está descrito.
+\item El objetivo de la entrevista está definido.
+\item El stakeholder está identificado.
+\item Los temas que se investigarán están definidos.
+\item La técnica de elicitación está justificada.
+\item Los roles están asignados.
+\item Existe un banco de preguntas.
+\item Las preguntas están organizadas por temas.
+\item Existen preguntas de profundización.
+\item Se consideraron excepciones.
+\item Se identificaron buenas prácticas.
+\item Se identificaron posibles riesgos.
+\item Se definieron preguntas pendientes.
+\item El documento fue revisado por otro equipo.
+\end{itemize}
+
+\section{Estado del documento}
+Versión: 0.1
+
+Estado: Preparación de la elicitación.
+
+\textbf{Importante:}
+
+Este documento representa lo que el equipo planea investigar, no los requerimientos definitivos del sistema.
+
+Los problemas, necesidades y requerimientos deberán ser determinados y documentados después de analizar la información obtenida durante la interacción con el stakeholder.
+
+\end{document}
