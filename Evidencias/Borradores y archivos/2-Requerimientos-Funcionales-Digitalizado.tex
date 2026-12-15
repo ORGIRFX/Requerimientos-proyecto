@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\definecolor{azultitulo}{HTML}{1F3864}
+\definecolor{azulcab}{HTML}{5B9BD5}
+\definecolor{filaA}{HTML}{DEEAF6}
+\definecolor{filaB}{HTML}{EAF1FA}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=azultitulo,
+  urlcolor=azultitulo,
+  pdftitle={Requisitos Preliminares -- Requerimientos Funcionales Digitalizado}
+}
+
+\titleformat{\section}{\bfseries\large\color{azultitulo}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries\normalsize\color{azultitulo}}{\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Requisitos Preliminares --- Proyecto JME (PARCHAO)}
+\rhead{\small Grupo 2}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\cth}[1]{\textcolor{white}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{azultitulo} Requisitos Preliminares}\\[0.3em]
+  {\normalsize Sistema de Gestión para el Restaurante PARCHAO (Proyecto JME)}
+\end{center}
+
+\section*{Integrantes}
+\begin{itemize}[nosep]
+  \item Manobanda Alexander
+  \item Manobanda Jeanpierre
+  \item Cueva Erick
+  \item Pacari Tupak
+  \item Guaman Alexis
+  \item Viteri Mateo
+\end{itemize}
+
+\section*{Descripción del proyecto JME}
+El proyecto consiste en el desarrollo de un sistema de gestión para el Restaurante PARCHAO, cuyo propósito es mejorar la organización y administración de la información del menú, los pedidos, los pagos y las ventas del establecimiento. El sistema permitirá visualizar las categorías y los productos disponibles, mostrando información como el nombre, la descripción, los ingredientes, el precio, la fotografía y la disponibilidad de cada producto. Además, contará con funcionalidades para registrar y gestionar pedidos, identificar las mesas o los pedidos para llevar y a domicilio, controlar los pagos y mantener un registro de las ventas realizadas. También permitirá al personal autorizado administrar las categorías y los productos del menú, actualizar sus precios y disponibilidad, y consultar la información necesaria para facilitar las actividades diarias del restaurante.
+
+\section*{Requerimientos Funcionales Preliminares}
+\begin{description}[leftmargin=0cm, style=nextline, itemsep=0.45em]
+  \item[\textbf{RF-001 --- Visualización de categorías}]
+  El sistema debe permitir que el cliente consulte las categorías disponibles en el menú digital del bar-restaurante, como alimentos, bebidas y otras categorías definidas por la administración.
+
+  \item[\textbf{RF-002 --- Visualización de productos}]
+  El sistema debe mostrar los productos correspondientes a cada categoría, incluyendo su nombre, descripción, ingredientes cuando corresponda, precio, fotografía y disponibilidad.
+
+  \item[\textbf{RF-003 --- Gestión de categorías}]
+  El personal autorizado debe poder crear, consultar, editar y eliminar las categorías del menú digital.
+
+  \item[\textbf{RF-004 --- Gestión de productos}]
+  El personal autorizado debe poder registrar, consultar, editar y eliminar productos, incluyendo la modificación de sus nombres, descripciones, ingredientes, precios y fotografías.
+
+  \item[\textbf{RF-005 --- Registro de pedidos}]
+  El sistema debe permitir que el cliente seleccione productos, indique las cantidades deseadas, agregue observaciones especiales y confirme su pedido desde un dispositivo electrónico.
+
+  \item[\textbf{RF-006 --- Identificación de mesas}]
+  El sistema debe permitir identificar la mesa desde la cual se realiza un pedido mediante un código QR único por mesa, cuando corresponda a esta modalidad de atención.
+
+  \item[\textbf{RF-007 --- Cálculo del total del pedido}]
+  El sistema debe calcular automáticamente el subtotal y el total del pedido según los productos seleccionados, sus cantidades y los valores aplicables, y mostrar el importe al cliente antes de confirmar la operación.
+
+  \item[\textbf{RF-008 --- Gestión de pedidos}]
+  El personal autorizado debe poder consultar los pedidos registrados, visualizar sus detalles y actualizar su estado según el proceso de atención, como pendiente, en preparación, listo y entregado.
+
+  \item[\textbf{RF-009 --- Registro de pagos}]
+  El sistema debe permitir registrar los pagos asociados a cada pedido, incluyendo el importe, el método de pago, la fecha y el estado del pago, para facilitar el control de caja.
+
+  \item[\textbf{RF-010 --- Consulta de reportes administrativos}]
+  El sistema debe permitir que el administrador consulte reportes de ventas, pedidos, pagos y productos más vendidos, con filtros por fechas para facilitar el seguimiento de las operaciones del restaurante.
+\end{description}
+
+\section{Tabla de evidencias y problemas}
+\rowcolors{2}{filaA}{filaB}
+\begin{tabularx}{\linewidth}{|Y|Y|}
+\hline
+\rowcolor{azulcab}\cth{Evidencia} & \cth{Problema} \\ \hline
+\textbf{E-001:} Los clientes pueden tener dificultades para encontrar los tipos de alimentos y bebidas que ofrece el bar-restaurante cuando el menú no está organizado por categorías. & \textbf{P-001:} Dificultad para identificar las categorías. \\ \hline
+\textbf{E-002:} Los clientes pueden desconocer los ingredientes, precios o disponibilidad de los productos, lo que genera dudas y consultas adicionales al personal. & \textbf{P-002:} Información incompleta de los productos. \\ \hline
+\textbf{E-003:} La falta de una gestión organizada de las categorías puede dificultar la actualización y clasificación del menú cuando cambie la oferta del restaurante. & \textbf{P-003:} Dificultad para administrar las categorías. \\ \hline
+\textbf{E-004:} La modificación manual de los nombres, precios, descripciones y fotografías de los productos puede provocar información desactualizada o inconsistencias en el menú. & \textbf{P-004:} Dificultad para mantener actualizado el menú. \\ \hline
+\textbf{E-005:} La toma manual de pedidos puede generar demoras durante los períodos de mayor afluencia, además de errores al registrar los productos, las cantidades o las observaciones del cliente. & \textbf{P-005:} Demoras en el registro de pedidos. \\ \hline
+\textbf{E-006:} La identificación manual de las mesas puede ocasionar confusiones al asociar los pedidos con sus respectivos clientes y lugares de atención. & \textbf{P-006:} Confusión en la identificación de las mesas. \\ \hline
+\textbf{E-007:} El cálculo manual del importe de los pedidos puede provocar errores en los subtotales y totales, generando discrepancias entre el valor que debe pagar el cliente y el registrado en la caja. & \textbf{P-007:} Errores en el cálculo de los pedidos. \\ \hline
+\textbf{E-008:} La ausencia de un registro centralizado del estado de los pedidos puede dificultar la coordinación entre el personal de atención y preparación, ocasionando retrasos o confusiones en las entregas. & \textbf{P-008:} Falta de seguimiento de los pedidos. \\ \hline
+\textbf{E-009:} El registro manual de los pagos puede dificultar la identificación de pedidos pagados y pendientes, provocando confusiones en la caja y problemas para verificar las transacciones. & \textbf{P-009:} Dificultad para controlar los pagos. \\ \hline
+\textbf{E-010:} La falta de reportes organizados puede dificultar que el administrador conozca las ventas realizadas, los productos más vendidos y el comportamiento de los pedidos durante determinados períodos. & \textbf{P-010:} Dificultad para consultar información administrativa. \\ \hline
+\end{tabularx}
+
+\section{Tabla de problemas y necesidades}
+\rowcolors{2}{filaA}{filaB}
+\begin{tabularx}{\linewidth}{|Y|Y|}
+\hline
+\rowcolor{azulcab}\cth{Problema} & \cth{Necesidad} \\ \hline
+\textbf{P-001:} Dificultad para identificar las categorías. & \textbf{N-001:} Visualización de categorías. \\ \hline
+\textbf{P-002:} Información incompleta de los productos. & \textbf{N-002:} Visualización de productos con sus nombres, ingredientes, precios, fotografías y disponibilidad. \\ \hline
+\textbf{P-003:} Dificultad para administrar las categorías. & \textbf{N-003:} Gestión de categorías. \\ \hline
+\textbf{P-004:} Dificultad para mantener actualizado el menú. & \textbf{N-004:} Administración y actualización de la información de los productos. \\ \hline
+\textbf{P-005:} Demoras en el registro de pedidos. & \textbf{N-005:} Registro digital de pedidos con productos, cantidades y observaciones. \\ \hline
+\textbf{P-006:} Confusión en la identificación de las mesas. & \textbf{N-006:} Identificación y asociación de pedidos con sus respectivas mesas. \\ \hline
+\textbf{P-007:} Errores en el cálculo de los pedidos. & \textbf{N-007:} Cálculo automático de subtotales y totales de los pedidos. \\ \hline
+\textbf{P-008:} Falta de seguimiento de los pedidos. & \textbf{N-008:} Seguimiento del estado de los pedidos desde su registro hasta su entrega. \\ \hline
+\textbf{P-009:} Dificultad para controlar los pagos. & \textbf{N-009:} Registro y verificación de pagos vinculados a cada pedido. \\ \hline
+\textbf{P-010:} Dificultad para consultar información administrativa. & \textbf{N-010:} Consulta de reportes administrativos. \\ \hline
+\end{tabularx}
+
+\section{Tabla de necesidades y requerimientos funcionales}
+\rowcolors{2}{filaA}{filaB}
+\begin{tabularx}{\linewidth}{|Y|Y|}
+\hline
+\rowcolor{azulcab}\cth{Necesidad} & \cth{Requerimiento Funcional} \\ \hline
+\textbf{N-001:} Visualización de categorías. & \textbf{RF-001:} El sistema debe permitir al cliente visualizar las categorías disponibles en el menú digital del bar-restaurante, como alimentos, bebidas y otras categorías definidas por la administración. \\ \hline
+\textbf{N-002:} Visualización de productos. & \textbf{RF-002:} El sistema debe mostrar los productos correspondientes a cada categoría, incluyendo su nombre, descripción, ingredientes cuando corresponda, precio, fotografía y disponibilidad. \\ \hline
+\textbf{N-003:} Gestión de categorías. & \textbf{RF-003:} El sistema debe permitir al personal autorizado crear, consultar, editar y eliminar las categorías del menú digital. \\ \hline
+\textbf{N-004:} Administración y actualización de la información de los productos. & \textbf{RF-004:} El sistema debe permitir al personal autorizado registrar, consultar, editar y eliminar productos, incluyendo la modificación de sus nombres, descripciones, ingredientes, precios y fotografías. \\ \hline
+\textbf{N-005:} Registro digital de pedidos. & \textbf{RF-005:} El sistema debe permitir al cliente seleccionar productos, indicar las cantidades deseadas, agregar observaciones especiales y confirmar su pedido desde un dispositivo electrónico. \\ \hline
+\textbf{N-006:} Identificación y asociación de pedidos con sus respectivas mesas. & \textbf{RF-006:} El sistema debe permitir identificar la mesa desde la cual se realiza un pedido mediante un código QR único por mesa, cuando corresponda a esta modalidad de atención. \\ \hline
+\textbf{N-007:} Cálculo automático de subtotales y totales de los pedidos. & \textbf{RF-007:} El sistema debe calcular automáticamente el subtotal y el total del pedido según los productos seleccionados, sus cantidades y los valores aplicables, y mostrar el importe al cliente antes de confirmar la operación. \\ \hline
+\textbf{N-008:} Seguimiento del estado de los pedidos. & \textbf{RF-008:} El sistema debe permitir al personal autorizado consultar los pedidos registrados, visualizar sus detalles y actualizar su estado según el proceso de atención, como pendiente, en preparación, listo y entregado. \\ \hline
+\textbf{N-009:} Registro y verificación de pagos vinculados a cada pedido. & \textbf{RF-009:} El sistema debe permitir registrar los pagos asociados a cada pedido, incluyendo el importe, el método de pago, la fecha y el estado del pago, para facilitar el control de caja. \\ \hline
+\textbf{N-010:} Generación de reportes de ventas, productos más vendidos y pedidos por período. & \textbf{RF-010:} El sistema debe permitir al administrador consultar reportes de ventas, pedidos, pagos y productos más vendidos, con filtros por fechas para facilitar el seguimiento de las operaciones del restaurante. \\ \hline
+\end{tabularx}
+
+\end{document}
