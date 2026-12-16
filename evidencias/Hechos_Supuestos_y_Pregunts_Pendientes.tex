@@ -1,0 +1,72 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage{array}
+\usepackage{tabularx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\begin{document}
+\title{Hechos, supuestos y preguntas pendientes}
+\date{}
+\maketitle
+
+
+\subsection*{2 hechos expresados por el dueño del local}
+\begin{itemize}
+
+\item Facturación y cobro anticipado donde El cliente debe pagar en caja antes de que su pedido sea enviado a cocina o barra para su preparación.
+\item Modalidad de atención: El negocio funciona como un bar-restaurante que ofrece comida rápida y bebidas alcohólicas. Los pedidos se realizan dentro del local, ya sea desde las mesas o directamente en caja.
+\end{itemize}
+
+\subsection*{2 supuestos}
+\begin{itemize}
+
+\item La cantidad de clientes que acuden los fines de semana dificulta la organización de los pedidos y puede generar demoras en la preparación y entrega de los productos.
+\item el personal necesita una herramienta sencilla y fácil de aprender, que permita registrar los pedidos y comunicarlos a cocina y barra sin complicar sus actividades diarias.
+\end{itemize}
+
+\subsection*{2 preguntas pendientes}
+\begin{itemize}
+
+\item Control de inventario, ¿El sistema debe descontar automáticamente del inventario cada cerveza, trago o ingrediente utilizado en los productos vendidos?
+\item Control de ventas, ¿El dueño necesita que el sistema genere reportes diarios, semanales y mensuales para revisar los ingresos y conocer cuáles son los productos más vendidos?
+\end{itemize}
+
+\section*{De la información al problema}
+1. Falta de trazabilidad de los pagos durante las horas de mayor afluencia: La gestión manual dificulta identificar rápidamente qué pedidos ya fueron pagados y relacionar cada cobro con su respectiva orden.\par
+2. Falta de trazabilidad de los pedidos durante los fines de semana: La anotación y comunicación manual de las órdenes dificulta conocer cuáles están pendientes, en preparación o listas para entregar, lo que puede generar confusiones y demoras.\par
+3. Falta de control de los productos vendidos: El registro manual puede dificultar el seguimiento de las cantidades vendidas y de las existencias disponibles de comida y bebidas.\par
+\subsection*{4. Dificultad para consultar las ventas del negocio: La información registrada manualmente puede hacer que el dueño tarde más en conocer los ingresos y los productos que tienen mayor demanda.}
+\section*{\textbf{Problema, necesidad y solución}}
+\subsection*{1. Trazabilidad de los pagos}
+\begin{itemize}
+
+\item Problema: Cuando hay muchos clientes, especialmente los fines de semana, se puede volver complicado llevar un control de los pagos y saber a qué pedido corresponde cada uno.
+\item Necesidad: Tener un registro claro de los pagos para saber qué pedidos ya están cancelados y evitar confusiones al momento de cobrar.
+\item Solución: Crear un módulo de caja que permita registrar los pagos y relacionarlos con cada pedido, para consultar fácilmente si ya fue pagado.
+\end{itemize}
+
+\subsection*{2. Trazabilidad de los pedidos}
+\begin{itemize}
+
+\item Problema: Cuando se acumulan varios pedidos, pueden producirse confusiones al momento de anotarlos o comunicarlos a cocina y barra, lo que provoca demoras en la atención.
+\item Necesidad: Llevar un mejor control de los pedidos y saber cuáles están pendientes, cuáles se están preparando y cuáles ya están listos para entregar.
+\item Solución: Crear un módulo de pedidos que permita registrar cada orden, enviarla a cocina o barra y actualizar su estado hasta que se entregue al cliente.
+\end{itemize}
+
+\subsection*{3. Control de los productos vendidos}
+\begin{itemize}
+
+\item Problema: Al manejar los registros manualmente, puede resultar difícil saber cuántos productos se han vendido y cuáles quedan disponibles, sobre todo cuando hay bastante movimiento en el local.
+\item Necesidad: Llevar un control de los productos disponibles para conocer las existencias y evitar que falten productos sin darse cuenta.
+\item Solución: Incorporar un módulo de inventario que permita registrar los productos disponibles y actualizar las cantidades a medida que se realizan las ventas.
+\end{itemize}
+
+3\par
+\noindent REALIZAR \textasciiacute{}PREGUNTAS\par
+\end{document}
