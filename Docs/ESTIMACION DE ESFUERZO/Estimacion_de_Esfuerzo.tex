@@ -1,3 +1,4 @@
+
 % =====================================================================
 %  Estimación del Esfuerzo de Desarrollo v0.1
 %  Ingeniería de Requerimientos - RdA3 - Estimación del costo de desarrollo
@@ -28,7 +29,7 @@
 \hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=azul}
 
 % ---------------------------------------------------------------------
-% Datos del proyecto: complete estas líneas una sola vez
+% Datos del proyecto
 % ---------------------------------------------------------------------
 \newcommand{\proyecto}{Sistema de Gestión de Restaurante}
 \newcommand{\cliente}{Restaurante Parchao}
@@ -38,9 +39,7 @@
 \newcommand{\version}{0.1}
 
 % ---------------------------------------------------------------------
-% \instruccion{...} : qué hacer en la sección (bórrelo al terminar)
-% \ejemplo{...}     : ejemplo resuelto con el caso Movimiento Vital (bórrelo al terminar)
-% \completar{...}   : espacio que el equipo debe reemplazar
+% Comandos de formato
 % ---------------------------------------------------------------------
 \newcommand{\instruccion}[1]{%
   \par\noindent\fcolorbox{azul}{azulclaro}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Qué hacer.} #1}}\par\medskip}
@@ -200,52 +199,154 @@ Para realizar la estimación del esfuerzo del sistema PARCHAO se consideran los 
 % =====================================================================
 \section{Estructura de desglose del trabajo (EDT)}
 % =====================================================================
-\instruccion{Divida todo el trabajo del proyecto en tareas que puedan estimarse. Aplique tres reglas:
-(1) \textbf{regla del 100\,\%}: la EDT contiene todo el trabajo, no solo la programación;
-(2) \textbf{tamaño de tarea}: entre 8 y 80 horas; una tarea mayor se divide;
-(3) \textbf{base en los casos de uso}: agrupe los casos de uso en módulos y añada las tareas transversales.}
 
 \subsection{Estructura jerárquica}
-\instruccion{Presente la EDT en niveles: 1 = proyecto; 2 = fases o módulos; 3 = tareas. Puede usar una lista numerada o insertar un diagrama.}
-\ejemplo{1. Sistema Movimiento Vital \\
-\hspace*{1em}1.1 Análisis y diseño \quad 1.2 Módulo de agenda (CU-01, CU-02, CU-09) \quad 1.3 Módulo de recordatorios (CU-03) \\
-\hspace*{1em}1.4 Módulo de paquetes (CU-04) \quad 1.5 Módulo de pacientes e historia (CU-05, CU-06) \quad 1.6 Reportes (CU-07) \\
-\hspace*{1em}1.7 Usuarios y seguridad (CU-08) \quad 1.8 Pruebas \quad 1.9 Despliegue \quad 1.10 Capacitación \quad 1.11 Gestión}
+
+La estructura de desglose del trabajo permite organizar las actividades necesarias para desarrollar el Sistema de Gestión de Restaurante PARCHAO. Se divide en fases, módulos funcionales y tareas transversales, considerando los doce casos de uso identificados.
 
 \begin{enumerate}[label=\arabic*.]
-  \item \completar{Nombre del sistema}
-  \begin{enumerate}[label=\arabic{enumi}.\arabic*]
-    \item \completar{Fase o módulo}
-    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
-      \item \completar{Tarea}
+    \item \textbf{Sistema de Gestión de Restaurante PARCHAO}
+    \begin{enumerate}[label=\arabic{enumi}.\arabic*.]
+        \item \textbf{Análisis y diseño}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Levantamiento y análisis de requerimientos.
+            \item Diseño de arquitectura y prototipos de interfaz.
+            \item Diseño del modelo de datos y configuración inicial.
+        \end{enumerate}
+
+        \item \textbf{Menú digital e identificación de mesas}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Desarrollo del menú digital por categorías (CU-01).
+            \item Implementación de identificación de mesas mediante códigos QR (CU-05).
+        \end{enumerate}
+
+        \item \textbf{Administración del menú}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Administración de categorías (CU-02).
+            \item Administración de productos (CU-03).
+            \item Gestión de disponibilidad de productos (CU-11).
+        \end{enumerate}
+
+        \item \textbf{Gestión de pedidos}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Registro de pedidos del restaurante y a domicilio (CU-04).
+            \item Gestión y seguimiento de pedidos (CU-06).
+        \end{enumerate}
+
+        \item \textbf{Pagos y estados de pedidos}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Registro y gestión de pagos en caja (CU-07).
+            \item Actualización de estados de preparación y entrega (CU-08).
+        \end{enumerate}
+
+        \item \textbf{Reportes administrativos}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Generación y consulta de reportes administrativos (CU-09).
+        \end{enumerate}
+
+        \item \textbf{Usuarios y seguridad}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Administración de usuarios, roles y permisos (CU-10).
+        \end{enumerate}
+
+        \item \textbf{Copias de seguridad}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Gestión y recuperación de copias de seguridad (CU-12).
+        \end{enumerate}
+
+        \item \textbf{Pruebas}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Pruebas funcionales y de integración.
+            \item Pruebas de aceptación y corrección de errores.
+        \end{enumerate}
+
+        \item \textbf{Despliegue}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Configuración del servidor y puesta en funcionamiento.
+        \end{enumerate}
+
+        \item \textbf{Capacitación}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Elaboración del manual y capacitación de usuarios.
+        \end{enumerate}
+
+        \item \textbf{Gestión del proyecto}
+        \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*.]
+            \item Planificación, seguimiento y coordinación del proyecto.
+        \end{enumerate}
     \end{enumerate}
-  \end{enumerate}
 \end{enumerate}
 
 \subsection{Diccionario de la EDT}
-\instruccion{Describa cada tarea de último nivel: qué incluye, qué casos de uso cubre y qué entregable produce. El diccionario evita que dos personas entiendan distinto la misma tarea.}
 
-\begin{tabularx}{\linewidth}{@{}l L{3.8cm} Y L{2.2cm} L{2.6cm}@{}}
+El diccionario de la EDT describe las actividades de último nivel, especificando su finalidad, los casos de uso relacionados y los entregables que se esperan obtener durante el desarrollo del sistema.
+
+\begin{longtable}{@{}l L{3.8cm} L{5.0cm} L{2.0cm} L{2.4cm}@{}}
 \toprule
 \textbf{Código} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Casos de uso} & \textbf{Entregable} \\
 \midrule
-\completar{1.1.1} & & & & \\
-\completar{1.2.1} & & & & \\
+\endhead
+
+1.1.1 & Análisis de requerimientos & Identificación y revisión de las necesidades del restaurante y de los requerimientos funcionales y no funcionales. & Todos & Documento de requisitos \\
+
+1.1.2 & Diseño de arquitectura y prototipos & Definición de la estructura general del sistema y diseño preliminar de las interfaces. & Todos & Arquitectura y prototipos \\
+
+1.1.3 & Modelo de datos y configuración & Diseño de la base de datos y preparación del entorno inicial de desarrollo. & Todos & Modelo de datos \\
+
+1.2.1 & Menú digital & Desarrollo de la interfaz para consultar productos organizados por categorías. & CU-01 & Menú digital \\
+
+1.2.2 & Identificación mediante QR & Implementación de códigos QR para identificar las mesas del restaurante. & CU-05 & Módulo QR \\
+
+1.3.1 & Administración de categorías & Desarrollo de funciones para crear, consultar, modificar y administrar categorías. & CU-02 & Módulo de categorías \\
+
+1.3.2 & Administración de productos & Desarrollo de funciones para registrar, consultar, modificar y administrar productos. & CU-03 & Módulo de productos \\
+
+1.3.3 & Disponibilidad de productos & Implementación de opciones para controlar la disponibilidad de los productos ofrecidos. & CU-11 & Control de disponibilidad \\
+
+1.4.1 & Registro de pedidos & Desarrollo del registro de pedidos para consumo en el local y pedidos a domicilio. & CU-04 & Módulo de pedidos \\
+
+1.4.2 & Gestión de pedidos & Implementación de funciones para consultar, organizar y gestionar los pedidos registrados. & CU-06 & Gestión de pedidos \\
+
+1.5.1 & Gestión de pagos & Desarrollo del registro y control de pagos realizados en caja. & CU-07 & Módulo de pagos \\
+
+1.5.2 & Actualización de estados & Implementación de la actualización de los estados de preparación y entrega de los pedidos. & CU-08 & Control de estados \\
+
+1.6.1 & Reportes administrativos & Desarrollo de consultas y reportes para apoyar el control y administración del restaurante. & CU-09 & Módulo de reportes \\
+
+1.7.1 & Usuarios y permisos & Implementación del registro de usuarios y asignación de roles y permisos de acceso. & CU-10 & Módulo de usuarios \\
+
+1.8.1 & Copias de seguridad & Implementación de mecanismos para generar y gestionar respaldos de la información. & CU-12 & Sistema de respaldos \\
+
+1.9.1 & Pruebas funcionales e integración & Verificación del funcionamiento de los módulos y de la comunicación entre ellos. & Todos & Informe de pruebas \\
+
+1.9.2 & Aceptación y corrección de errores & Revisión del sistema, identificación de errores y aplicación de correcciones. & Todos & Sistema validado \\
+
+1.10.1 & Despliegue del sistema & Configuración del servidor y publicación del sistema para su utilización. & Todos & Sistema desplegado \\
+
+1.11.1 & Capacitación y manual & Elaboración de documentación básica y orientación a los usuarios del restaurante. & Todos & Manual de usuario \\
+
+1.12.1 & Gestión del proyecto & Organización de actividades, reuniones, seguimiento de avances y coordinación del equipo. & Todos & Registro de seguimiento \\
+
 \bottomrule
-\end{tabularx}
+\end{longtable}
 
 \subsection{Verificación de tareas transversales}
-\instruccion{Marque las tareas transversales incluidas. Si alguna no aplica, justifique por qué.}
+
+Se revisaron las actividades transversales necesarias para garantizar que la estimación contemple el trabajo adicional a la programación de los módulos funcionales.
+
+\begin{itemize}[label=$\boxtimes$]
+    \item Análisis y diseño detallado.
+    \item Modelo de datos y configuración del proyecto.
+    \item Seguridad, roles y protección de datos personales.
+    \item Pruebas y corrección de errores.
+    \item Configuración del servidor, dominio, certificados y despliegue.
+    \item Capacitación de usuarios y elaboración del manual.
+    \item Gestión del proyecto y reuniones.
+\end{itemize}
+
 \begin{itemize}[label=$\square$]
-  \item Análisis y diseño detallado
-  \item Modelo de datos y configuración del proyecto
-  \item Seguridad, roles y protección de datos personales
-  \item Integración con servicios externos (mensajería, pagos, facturación)
-  \item Pruebas y corrección de errores
-  \item Migración de datos existentes
-  \item Configuración del servidor, dominio, certificados y despliegue
-  \item Capacitación de usuarios y manual
-  \item Gestión del proyecto y reuniones
+    \item Integración con servicios externos (mensajería, pagos y facturación). No se incluye porque la integración automática con WhatsApp, los pagos en línea y la facturación electrónica se encuentran fuera del alcance definido.
+    \item Migración de datos existentes. No se contempla debido a que el restaurante no dispone de una base de datos previa que deba trasladarse al nuevo sistema.
 \end{itemize}
 
 % =====================================================================
@@ -483,12 +584,26 @@ Puntos de Caso de Uso & \\
 % =====================================================================
 \section{Declaración de uso de inteligencia artificial}
 % =====================================================================
-\instruccion{Nivel autorizado: \textbf{N3}. Copilot puede usarse para revisar si la EDT omite tareas o para cuestionar las calificaciones de los factores. Los valores O, M, P y las calificaciones son decisión del equipo. Complete una fila por cada uso.}
+
+Se utilizó inteligencia artificial como herramienta de apoyo durante la elaboración de la estimación del esfuerzo del proyecto PARCHAO. Su utilización permitió organizar la información y obtener una propuesta inicial de las actividades, sin sustituir las decisiones ni la revisión del equipo de trabajo.
+
 \begin{tabularx}{\linewidth}{@{}Y Y Y Y@{}}
 \toprule
 \textbf{Para qué se usó} & \textbf{Prompt empleado} & \textbf{Resultado obtenido} & \textbf{Análisis y aporte propio} \\
 \midrule
- & & & \\
+
+Apoyo en la organización de la estructura de desglose del trabajo (EDT) y en la identificación de tareas funcionales y transversales del sistema PARCHAO. &
+Completa la estructura de desglose del trabajo para el Sistema de Gestión de Restaurante PARCHAO, considerando sus doce casos de uso e incluyendo las actividades de análisis, diseño, desarrollo, pruebas, despliegue y capacitación. &
+Se obtuvo una propuesta de organización jerárquica de las actividades del proyecto, junto con descripciones de tareas, casos de uso relacionados y posibles entregables. &
+El equipo revisó y adaptó la estructura propuesta de acuerdo con los requerimientos reales del restaurante, verificando que las actividades correspondan al alcance del proyecto. \\
+
+\midrule
+
+Apoyo en la revisión de las actividades transversales y en la organización de la declaración de uso de inteligencia artificial. &
+Revisa las tareas transversales de un proyecto de desarrollo web para un restaurante e identifica cuáles deben incluirse y cuáles pueden excluirse según el alcance establecido. &
+Se identificaron actividades como seguridad, pruebas, configuración del servidor, capacitación y gestión del proyecto, además de justificar las actividades que no forman parte del alcance. &
+El equipo contrastó las recomendaciones con los documentos de requisitos y decidió qué actividades corresponden al proyecto. La responsabilidad de validar la información y las decisiones finales corresponde a los integrantes. \\
+
 \bottomrule
 \end{tabularx}
 
