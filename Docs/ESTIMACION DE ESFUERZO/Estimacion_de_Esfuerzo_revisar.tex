@@ -30,11 +30,11 @@
 % ---------------------------------------------------------------------
 % Datos del proyecto: complete estas líneas una sola vez
 % ---------------------------------------------------------------------
-\newcommand{\proyecto}{Nombre del sistema}
-\newcommand{\cliente}{Nombre de la organización cliente}
-\newcommand{\equipo}{Nombre o número del equipo}
-\newcommand{\integrantes}{Integrante 1 \\ Integrante 2 \\ Integrante 3 \\ Integrante 4 \\ Integrante 5 \\ Integrante 6}
-\newcommand{\fecha}{dd/mm/2026}
+\newcommand{\proyecto}{Sistema de Gestión de Restaurante}
+\newcommand{\cliente}{Restaurante Parchao}
+\newcommand{\equipo}{Grupo 2}
+\newcommand{\integrantes}{Cueva Erick \\ Manobanda Alexander \\ Manobanda Jeanpierre \\ Guaman Alexis \\ Viteri Mateo \\ Pacari Tupak}
+\newcommand{\fecha}{16/12/2026}
 \newcommand{\version}{0.1}
 
 % ---------------------------------------------------------------------
@@ -112,7 +112,7 @@ Fecha: & \fecha \\
 \toprule
 \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
 \midrule
-0.1 & \completar{dd/mm/aaaa} & \completar{nombre} & Primera versión de la estimación & \completar{PROY-00} \\
+0.1 & \completar{15/12/2026} & \completar{Alexander Manobanda} & Primera versión de la estimación & \completar{FX01-26} \\
  & & & & \\
 \bottomrule
 \end{tabularx}
@@ -144,32 +144,57 @@ Estudio de Prefactibilidad & \completar{v0.x} & \completar{docs/...} \\
 \section{Insumos de la estimación}
 % =====================================================================
 \subsection{Casos de uso del sistema}
-\instruccion{Liste todos los casos de uso del modelo con el mismo identificador. Estos casos de uso son la base de los módulos de la EDT (sección 3) y del conteo de transacciones (sección 5).}
+
+La siguiente tabla presenta los casos de uso identificados para el sistema PARCHAO, con sus respectivos actores principales y requerimientos relacionados.
 
 \begin{tabularx}{\linewidth}{@{}l Y L{3.6cm}@{}}
 \toprule
 \textbf{ID} & \textbf{Caso de uso} & \textbf{Actor principal} \\
 \midrule
-\completar{CU-01} & & \\
-\completar{CU-02} & & \\
-\completar{CU-03} & & \\
+CU-01 & Consultar menú digital & Cliente \\
+CU-02 & Administrar categorías & Dueño \\
+CU-03 & Administrar productos & Dueño \\
+CU-04 & Realizar pedidos & Cliente \\
+CU-05 & Identificar mesa mediante QR & Cliente \\
+CU-06 & Gestionar pedidos & Personal de caja (mesero) \\
+CU-07 & Gestionar pagos & Personal de caja \\
+CU-08 & Actualizar estado de pedidos & Dueño (cocina), Personal de caja, Repartidor \\
+CU-09 & Generar reportes administrativos & Dueño \\
+CU-10 & Administrar usuarios y permisos & Dueño \\
+CU-11 & Gestionar disponibilidad de productos & Personal de caja \\
+CU-12 & Gestionar copias de seguridad & Dueño \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Actores del sistema}
+
+Los actores representan a las personas que interactúan con el sistema PARCHAO para realizar las diferentes actividades relacionadas con la gestión del restaurante.
+
 \begin{tabularx}{\linewidth}{@{}L{4.2cm} Y@{}}
 \toprule
 \textbf{Actor} & \textbf{Descripción y forma de interactuar con el sistema} \\
 \midrule
-\completar{Actor} & \\
+Cliente & Consulta el menú digital, realiza pedidos y utiliza el código QR para identificar la mesa cuando el pedido es para consumir en el restaurante. \\
+Dueño & Administra las categorías y los productos, gestiona los usuarios y sus permisos, consulta los reportes administrativos y gestiona las copias de seguridad. \\
+Personal de caja (mesero) & Interactúa con el sistema para gestionar los pedidos registrados, consultar su información y realizar las actividades relacionadas con su atención. \\
+Personal de caja & Gestiona los pagos de los pedidos y controla la disponibilidad de los productos. También participa en la actualización de los estados de los pedidos. \\
+Dueño (cocina) & Participa en la actualización del estado de los pedidos durante el proceso de preparación. \\
+Repartidor & Interactúa con el sistema para actualizar el estado de los pedidos relacionados con su entrega. \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Supuestos generales}
-\instruccion{Registre los supuestos que condicionan la estimación: tecnología prevista, tamaño y experiencia del equipo de desarrollo que construiría el sistema, nivel de calidad esperado.}
+
+Para realizar la estimación del esfuerzo del sistema PARCHAO se consideran los siguientes supuestos:
+
 \begin{enumerate}
-  \item \completar{Supuesto.}
-  \item \completar{Supuesto.}
+  \item \textbf{Tecnología prevista:} Se considera que el sistema será desarrollado como una aplicación web utilizando PHP para la programación del servidor y MySQL para la gestión de la base de datos. Para la interfaz se utilizarán HTML, CSS y JavaScript. El sistema funcionará mediante un servidor web y podrá ser utilizado desde dispositivos con un navegador.
+
+  \item \textbf{Experiencia del equipo de desarrollo:} Se considera que el equipo está conformado por estudiantes de tercer semestre de la carrera de Sistemas de Información, con conocimientos básicos de programación y bases de datos. Por esta razón, algunas actividades podrían requerir tiempo adicional de investigación, aprendizaje e integración.
+
+  \item \textbf{Calidad esperada:} Se espera que el sistema permita gestionar correctamente los pedidos, categorías, productos, pagos y usuarios. La información deberá mantenerse organizada y consistente, y el acceso a las funciones estará relacionado con los permisos asignados a cada usuario.
+
+  \item \textbf{Infraestructura:} Se considera que el restaurante contará con dispositivos que puedan conectarse al servidor mediante una red o conexión a internet. La información del sistema se almacenará en una base de datos centralizada, y será necesario disponer de un servidor web para su funcionamiento.
 \end{enumerate}
 
 % =====================================================================

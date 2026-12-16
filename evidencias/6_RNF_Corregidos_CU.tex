@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage{array}
+\usepackage{tabularx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\begin{document}
+
+
+\section*{\textit{\textbf{REQUERIMIENTO FUNCIONAL}}\textit{\textbf{ }}}
+\vspace{2pt}\noindent\textbf{RF-001 – Visualización de categorías:}\par
+El sistema debe permitir que el cliente consulte las categorías disponibles en el menú digital del restaurante, como alimentos y bebidas, desde su dispositivo móvil, tanto para consumir en el local como para pedir a domicilio.\par
+\vspace{2pt}\noindent\textbf{RF-002 – Visualización de productos:}\par
+El sistema debe mostrar los productos correspondientes a cada categoría, incluyendo su nombre, descripción, ingredientes cuando corresponda, precio, fotografía y disponibilidad.\par
+\vspace{2pt}\noindent\textbf{RF-003 – Registro de categorías:}\par
+El sistema debe permitir que el dueño registre nuevas categorías, ingresando su nombre para incorporarlas al menú digital.\par
+\vspace{2pt}\noindent\textbf{RF-004 – Consulta de categorías:}\par
+El sistema debe permitir que el dueño visualice la lista de categorías registradas en el menú digital.\par
+\vspace{2pt}\noindent\textbf{RF-005 – Modificación de categorías:}\par
+El sistema debe permitir que el dueño cambie el nombre de una categoría existente.\par
+\vspace{2pt}\noindent\textbf{RF-006 – Eliminación de categorías:}\par
+El sistema debe permitir que el dueño elimine una categoría del menú digital, siempre que no tenga productos disponibles o se haya agotado el stock.\par
+\vspace{2pt}\noindent\textbf{RF-007 – Registro de productos:}\par
+El sistema debe permitir que el dueño registre nuevos productos, ingresando sus nombres, descripciones, ingredientes, precios y fotografías.\par
+\vspace{2pt}\noindent\textbf{RF-008 – Consulta de productos:}\par
+El sistema debe permitir que el dueño consulte los productos registrados en el menú digital y sus respectivas características.\par
+\vspace{2pt}\noindent\textbf{RF-009 – Modificación de productos:}\par
+El sistema debe permitir que el dueño modifique los nombres, descripciones, ingredientes, precios y fotografías de los productos registrados.\par
+\vspace{2pt}\noindent\textbf{RF-010 – Eliminación de productos:}\par
+El sistema debe permitir que el dueño elimine productos del menú digital.\par
+\vspace{2pt}\noindent\textbf{RF-011 – Conservación de información de productos:}\par
+El sistema debe permitir modificar el precio o la descripción de un producto sin alterar los datos de los demás productos ni los precios de los pedidos confirmados del local y a domicilio.\par
+\vspace{2pt}\noindent\textbf{RF-012 – Selección de productos:}\par
+El sistema debe permitir que el cliente seleccione los productos que desea incluir en su pedido.\par
+\vspace{2pt}\noindent\textbf{RF-013 – Registro de cantidades y observaciones:}\par
+El sistema debe permitir que el cliente indique las cantidades deseadas y agregue observaciones especiales a los productos seleccionados.\par
+\vspace{2pt}\noindent\textbf{RF-014 – Confirmación de pedidos:}\par
+El sistema debe permitir que el cliente confirme su pedido desde un dispositivo móvil, especificando si es para consumir en el local o a domicilio.\par
+\vspace{2pt}\noindent\textbf{RF-015 – Cálculo del pedido:}\par
+El sistema debe calcular automáticamente el subtotal y el total del pedido según los productos seleccionados, sus cantidades y los valores aplicables, mostrando el importe antes de confirmar la operación.\par
+\vspace{2pt}\noindent\textbf{RF-016 – Prevención de pedidos duplicados:}\par
+El sistema debe impedir que el reenvío de una misma solicitud de confirmación genere más de un pedido, tanto en el local como a domicilio.\par
+\vspace{2pt}\noindent\textbf{RF-017 – Identificación de mesa mediante QR:}\par
+El sistema debe permitir identificar la mesa desde la cual se realiza un pedido mediante un código QR único por mesa, asociando el pedido con el número correspondiente cuando el servicio sea en el local.\par
+\vspace{2pt}\noindent\textbf{RF-018 – Consulta de pedidos:}\par
+El sistema debe permitir que el personal de caja consulte los pedidos registrados para consumo en el local y también los pedidos a domicilio.\par
+\vspace{2pt}\noindent\textbf{RF-019 – Visualización de detalles de pedidos:}\par
+El sistema debe permitir que el personal de caja visualice los detalles de cada pedido, incluyendo los productos, las cantidades y las observaciones registradas por el cliente.\par
+\vspace{2pt}\noindent\textbf{RF-020 – Consulta del historial de pedidos:}\par
+El sistema debe permitir que el personal de caja consulte pedidos anteriores mediante su código o fecha de registro, visualizando los productos, las cantidades, el valor total y el estado final para revisar posibles errores en la entrega o atender reclamos de los clientes.\par
+\vspace{2pt}\noindent\textbf{RF-021 – Anulación de pedidos:}\par
+El sistema debe permitir que el personal de caja anule pedidos del local, registre el motivo y conserve un historial de la operación cuando el pedido no haya superado la etapa de preparación. En caso contrario, el sistema no permitirá su anulación. Esta funcionalidad no aplica a pedidos a domicilio.\par
+\vspace{2pt}\noindent\textbf{RF-022 – Registro y validación de pagos:}\par
+El sistema debe permitir que el personal de caja registre los pagos de los pedidos y verificar que estos correspondan a pedidos existentes, que no estén pagados en su totalidad y que el importe no supere el saldo pendiente, salvo que exista un procedimiento autorizado para registrar anticipos o pagos excedentes.\par
+\vspace{2pt}\noindent\textbf{RF-023 – Visualización de pedidos pagados en cocina:}\par
+El sistema debe mostrar al dueño, encargado de cocina, los pedidos cuyo pago haya sido confirmado, incluyendo el código del pedido, los productos, las cantidades y las observaciones registradas para la preparación. Esta funcionalidad aplica tanto a pedidos del local como a domicilio.\par
+\vspace{2pt}\noindent\textbf{RF-024 – Actualización de estados de pedidos:}\par
+El sistema debe permitir que el dueño actualice los estados de los pedidos a «En preparación» y «Listo» durante el proceso de cocina; que el personal de caja actualice los estados correspondientes a los pedidos del local; y que el repartidor actualice el estado a «Entregado» para los pedidos a domicilio. El sistema debe conservar el historial de los cambios realizados.\par
+\vspace{2pt}\noindent\textbf{RF-025 – Modificación de disponibilidad de productos:}\par
+El sistema debe permitir que el personal de caja cambie la disponibilidad de los platos entre «Disponible» y «Agotado», reflejando los cambios en el menú digital.\par
+\vspace{2pt}\noindent\textbf{RF-026 – Consulta de reportes de ventas:}\par
+El sistema debe permitir que el dueño consulte reportes de ventas, aplicando filtros por fechas.\par
+\vspace{2pt}\noindent\textbf{RF-027 – Consulta de reportes de pedidos:}\par
+El sistema debe permitir que el dueño consulte reportes de pedidos registrados, aplicando filtros por fechas.\par
+\vspace{2pt}\noindent\textbf{RF-028 – Consulta de reportes de pagos:}\par
+El sistema debe permitir que el dueño consulte reportes de pagos realizados, aplicando filtros por fechas.\par
+\vspace{2pt}\noindent\textbf{RF-029 – Consulta de productos más vendidos:}\par
+El sistema debe permitir que el dueño consulte reportes de los productos más vendidos, aplicando filtros por fechas.\par
+\vspace{2pt}\noindent\textbf{RF-030 – Registro de usuarios:}\par
+El sistema debe permitir que el dueño registre cuentas para el personal del restaurante.\par
+\vspace{2pt}\noindent\textbf{RF-031 – Consulta de usuarios:}\par
+El sistema debe permitir que el dueño consulte las cuentas del personal registrado.\par
+\vspace{2pt}\noindent\textbf{RF-032 – Modificación de usuarios:}\par
+El sistema debe permitir que el dueño modifique la información de las cuentas del personal.\par
+\vspace{2pt}\noindent\textbf{RF-033 – Desactivación de usuarios:}\par
+El sistema debe permitir que el dueño desactive las cuentas del personal.\par
+\vspace{2pt}\noindent\textbf{RF-034 – Asignación de permisos:}\par
+El sistema debe permitir que el dueño asigne permisos a las cuentas del personal según sus funciones de caja, preparación o reparto.\par
+\vspace{2pt}\noindent\textbf{RF-035 – Control de acceso por roles:}\par
+El sistema debe restringir las funciones del dueño, personal de caja y repartidor según los permisos asignados a cada usuario, impidiendo el acceso a operaciones que no le corresponden.\par
+\vspace{2pt}\noindent\textbf{RF-036 – Disponibilidad del sistema:}\par
+El sistema debe permitir el acceso a sus funciones durante el horario de atención del restaurante, siempre que la infraestructura y la conexión necesarias estén operativas, excepto durante los períodos de mantenimiento programado. Si un cliente intenta realizar un pedido a domicilio cuando el local esté cerrado, el sistema deberá mostrar: «Local cerrado, vuelva mañana».\par
+\vspace{2pt}\noindent\textbf{RF-037 – Registro de modificaciones:}\par
+El sistema debe conservar la fecha, la hora, el usuario responsable y la acción realizada en las modificaciones de productos, categorías y estados de pedidos.\par
+\vspace{2pt}\noindent\textbf{RF-038 – Copias de seguridad:}\par
+El sistema debe permitir generar copias de seguridad de los productos, pedidos y pagos registrados.\par
+\vspace{2pt}\noindent\textbf{RF-039 – Restauración de información:}\par
+El sistema debe permitir restaurar la información desde una copia de seguridad válida mediante un procedimiento documentado.\par
+\vspace{2pt}\noindent\textbf{RF-040 – Protección de datos personales:}\par
+El sistema debe restringir el acceso a los datos personales de los clientes al personal autorizado del local y evitar mostrarlos en pantallas o reportes que no los necesiten.\par
+\vspace{2pt}\noindent\textbf{RF-041 – Conservación de datos ingresados:}\par
+El sistema debe mantener los datos ingresados en un formulario cuando ocurra un error de validación, permitiendo corregir solo los campos necesarios sin reingresar toda la información.\par
+\section*{\textit{\textbf{REQUISITOS NO FUNCIONALES}}}
+\vspace{2pt}\noindent\textbf{\textbf{RNF-001. Facilidad de navegación}}\par
+El sistema debe permitir que el cliente acceda a una categoría del menú y visualice sus productos en un máximo de 3 clics o toques desde la pantalla principal.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-002. Compatibilidad con navegadores}}\par
+El sistema debe permitir consultar el menú, registrar pedidos y utilizar las funciones administrativas en las versiones estables de Google Chrome y Microsoft Edge seleccionadas para las pruebas de aceptación.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-003. Adaptación a pantallas}}\par
+El menú y los formularios deben visualizarse y utilizarse en celulares y computadoras sin que el contenido se corte ni se requiera desplazamiento horizontal de toda la página.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-004. Validación de datos}}\par
+El sistema debe impedir que se registren productos con precios negativos, pedidos con cantidades iguales o menores que cero y formularios con campos obligatorios vacíos.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-005. Conservación de los pedidos}}\par
+Cada pedido confirmado debe conservar los nombres de los productos, las cantidades y los precios registrados al momento de su confirmación, aunque posteriormente se modifique o elimine el producto del menú.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-006. Actualización de pedidos}}\par
+Cuando un empleado cambie el estado de un pedido, el nuevo estado debe aparecer en el panel correspondiente en un máximo de 3 segundos, bajo condiciones normales de conexión.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-007. Organización del código}}\par
+El código debe organizarse en módulos o componentes diferenciados para gestionar productos, categorías, pedidos, pagos y reportes, de modo que las modificaciones puedan realizarse sin alterar innecesariamente los demás componentes.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-008. Autenticación administrativa}}\par
+El sistema debe exigir credenciales válidas antes de permitir el acceso a las funciones administrativas protegidas.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-0}\textbf{09}\textbf{. Claridad de mensajes}}\par
+El sistema debe mostrar los mensajes de error si se realiza mal una operación cuando se realice el pedido tanto como en local y a domicilio.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-01}\textbf{0}\textbf{. Formato de fechas y horas}}\par
+El sistema debe mostrar las fechas en formato DD/MM/AAAA y las horas en formato de 24 horas, utilizando la zona horaria de Ecuador continental.\par
+\vspace{2pt}\noindent\textbf{\textbf{RNF-0}\textbf{11}\textbf{. }\textbf{V}\textbf{isual}\textbf{idad}\textbf{ de la interfaz}}\par
+El sistema debe utilizar los colores, las tipografías y los estilos de botones, tarjetas de productos y elementos de navegación definidos en el diseño de PARCHAO en las pantallas de menú, pedido e información.\par
+\end{document}
