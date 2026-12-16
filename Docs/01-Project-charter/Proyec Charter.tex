@@ -1,0 +1,211 @@
+
+\documentclass[12pt,a4paper]{article}
+
+%--------------------------------
+% PAQUETES
+%--------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+%--------------------------------
+% CONFIGURACIÓN DE PÁGINA
+%--------------------------------
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{6pt}
+
+%--------------------------------
+% FORMATO DE TÍTULOS
+%--------------------------------
+\titleformat{\section}
+{\normalfont\Large\bfseries}
+{\thesection.}{0.5em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries}
+{\thesubsection}{0.5em}{}
+
+%--------------------------------
+% ENCABEZADO Y PIE DE PÁGINA
+%--------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{JME QR}
+\fancyhead[R]{Project Charter}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+%--------------------------------
+% DOCUMENTO
+%--------------------------------
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Estructura Inicial del Project Charter}}\\[0.5cm]
+    {\large\textbf{Proyecto JME QR}}
+\end{center}
+
+\vspace{0.5cm}
+
+%================================
+% 1. IDENTIFICACIÓN
+%================================
+
+\section{Identificación}
+
+\textbf{Nombre del Proyecto:} JME QR
+
+\textbf{Equipo:}
+
+\begin{minipage}[c]{0.62\textwidth}
+\begin{itemize}[label=$\checkmark$]
+    \item Viteri Mateo -- (Product Owner)
+    \item Manobanda Alexander -- (Scrum Máster)
+    \item Cueva Erick -- (Desarrollador Front-end)
+    \item Manobanda Jeanpierre -- (Desarrollador Back-end)
+    \item Guaman Alexis -- (QA/Tester)
+    \item Pacari Tupak -- (Diseñador UX/UI)
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.30\textwidth}
+    \centering
+    \IfFileExists{logo-jme-qr.png}{
+        \includegraphics[width=\textwidth]{logo-jme-qr.png}
+    }{
+        \fbox{\parbox[c][3cm][c]{3cm}{
+        \centering Logo\\JME QR
+        }}
+    }
+\end{minipage}
+
+\vspace{0.3cm}
+
+\textbf{Fecha:} Miércoles 06 de Octubre del 2026
+
+\textbf{Versión:} 0.01
+
+%================================
+% 2. CONTEXTO
+%================================
+
+\section{Contexto}
+
+\subsection{Situación actual}
+
+En muchos restaurantes, los clientes todavía dependen de menús físicos, deben esperar a que un mesero tome su pedido y, posteriormente, solicitar la cuenta para realizar el pago. Este proceso puede generar tiempos de espera, errores al registrar pedidos y dificultades para actualizar los precios o productos del menú.
+
+Actualmente, los restaurantes buscan incorporar herramientas digitales que permitan agilizar la atención y ofrecer una experiencia más cómoda al cliente. El uso de dispositivos móviles y códigos QR permite acceder a la información sin depender exclusivamente del menú físico o de la atención directa del mesero.
+
+\subsection{Problema}
+
+Cuando el proceso depende completamente del personal, especialmente en horas de alta demanda, pueden producirse confusiones, pedidos incompletos o tiempos de espera elevados. También puede resultar complicado mantener actualizada la información del menú de manera rápida.
+
+La gestión tradicional de pedidos puede provocar demoras en la atención, errores de comunicación entre el cliente y el personal, pérdida de tiempo al tomar y transmitir los pedidos y poca flexibilidad para consultar o actualizar el menú. Además, el proceso de pago normalmente requiere una interacción adicional con el personal del restaurante.
+
+\subsection{Necesidad}
+
+Se necesita una solución digital o una optimización del sistema de pedidos que permita al cliente acceder al menú desde su teléfono mediante un código QR, seleccionar los productos que desea, personalizar su pedido, enviarlo a la cocina y realizar el pago de una manera sencilla y organizada directo a caja, para que de esta manera se pueda evitar saturaciones y confusiones.
+
+%================================
+% 3. DIRECCIÓN
+%================================
+
+\section{Dirección}
+
+\subsection{Propósito}
+
+El propósito es desarrollar un sistema digital para restaurantes que permita gestionar el menú, los pedidos y los pagos mediante códigos QR, facilitando la interacción entre los clientes y el establecimiento y reduciendo el tiempo necesario para realizar un pedido, en pocas palabras se habla de una optimización al restaurante de manera digital.
+
+\subsection{Objetivos}
+
+\textbf{Objetivo general:}
+
+Implementar un sistema de pedidos para restaurantes basado en códigos QR que permita consultar el menú, personalizar productos, enviar pedidos y realizar pagos desde un dispositivo móvil.
+
+\vspace{0.3cm}
+
+\textbf{Objetivos específicos:}
+
+\begin{itemize}[label=$\blacktriangleright$]
+
+    \item Desarrollar un sistema mediante códigos QR que permita a los clientes consultar el menú, seleccionar y personalizar sus productos, realizar pedidos y efectuar el pago de manera rápida y sencilla.
+
+    \item Mejorar la gestión y atención del restaurante mediante la digitalización de los pedidos, facilitando al personal el control de las órdenes, la actualización del menú y el seguimiento de las ventas.
+
+    \item Permitir seleccionar cantidades y personalizar los productos además de mostrar productos, precios, fotografías y descripciones.
+
+\end{itemize}
+
+\subsection{Solución propuesta}
+
+Se propone desarrollar un sistema digital de pedidos para restaurantes mediante códigos QR, que permita a los clientes acceder al menú directamente desde su teléfono celular sin necesidad de utilizar un menú físico. El sistema mostrará los productos disponibles, sus precios, imágenes y descripciones, permitiendo que cada cliente pueda seleccionar y personalizar su pedido según sus preferencias.
+
+Además, la propuesta busca mejorar la gestión interna del restaurante, permitiendo que los pedidos realizados por los clientes sean recibidos y organizados digitalmente por el personal. El sistema también incorporará una opción de pago, con el objetivo de facilitar el proceso de compra y brindar un servicio más rápido, organizado y cómodo tanto para el cliente como para el restaurante.
+
+%================================
+% 4. CONTEXTO ORGANIZACIONAL
+%================================
+
+\section{Contexto organizacional}
+
+\subsection{Stakeholders}
+
+\begin{itemize}[label=$\checkmark$]
+    \item Cueva Erick
+    \item Ing. Alex Mora
+\end{itemize}
+
+\subsection{Usuarios}
+
+\textbf{Cliente:} el que consulta el menú, selecciona productos, realiza pedidos y pagos.
+
+\textbf{Administrador:} el que administra productos, precios, mesas, pedidos y reportes.
+
+\textbf{Personal de cocina:} el visualiza y actualiza el estado de los pedidos.
+
+\textbf{Personal de atención:} ellos supervisan pedidos y apoyan al cliente cuando sea necesario.
+
+\subsection{Beneficios}
+
+\begin{itemize}[label=$\checkmark$]
+
+    \item Reduce el tiempo necesario para tomar pedidos.
+
+    \item Disminuye errores al registrar los productos solicitados.
+
+    \item Permite actualizar el menú y los precios de forma centralizada.
+
+    \item Facilita la personalización de los pedidos.
+
+    \item Mejora la experiencia del cliente.
+
+    \item Permite consultar el estado de los pedidos.
+
+    \item Facilita el proceso de pago.
+
+    \item Reduce el uso de menús físicos.
+
+    \item Permite al restaurante obtener información organizada sobre sus pedidos y ventas.
+
+\end{itemize}
+
+\end{document}
