@@ -165,39 +165,40 @@ LOPDP (2021) y Reglamento (2023) & \completar{...} \\
 \section{Diagnóstico de la situación actual}
 % =====================================================================
 \subsection{Descripción del sistema actual}
-\instruccion{Describa cómo trabaja hoy el cliente: qué procesos realiza, con qué herramientas (papel, hojas de cálculo, sistemas), quiénes intervienen y qué problemas se observaron en la elicitación. Use la información del Documento de Requisitos y de los diagramas de procesos.}
-\completar{Descripción.}
+El Restaurante PARCHAO, ubicado en la ciudad de Latacunga y propiedad de Jorge Parra, es un emprendimiento dedicado a la preparación y venta de hamburguesas y combos que opera principalmente los días viernes y sábado, atendiendo tanto consumo en el local como pedidos para retiro y a domicilio. Actualmente, la operación del negocio se apoya en procesos manuales, apuntes en libretas, hojas de papel y mensajería instantánea (WhatsApp e Instagram), sin contar con un sistema informático ni equipos de cómputo dedicados.
+
+En la atención presencial, los clientes consultan una carta física impresa y comunican su orden de forma verbal al personal de caja/mesero, quien anota el pedido en papel y calcula manualmente el importe total antes de cobrar (procesos AS-IS PR-01 y PR-04). Para los pedidos a domicilio, los clientes escriben por WhatsApp o Instagram; el personal revisa los mensajes desde distintos teléfonos, transcribe el pedido a papel y coordina la entrega con el repartidor también por mensajes. Una vez confirmado el pago en caja, la nota escrita pasa de mano en mano hacia cocina/bar, donde el propietario (quien cumple doble rol como administrador y cocinero) prepara los alimentos y avisa de viva voz cuando están listos (proceso AS-IS PR-05).
+
+Asimismo, la actualización de platos, precios y disponibilidad se realiza modificando manualmente la carta física o comunicándolo verbalmente al personal, mientras que el inventario se revisa a simple vista anotando faltantes en un cuaderno (procesos AS-IS PR-02 y PR-03). Durante las horas pico de los viernes y sábados, este flujo manual genera cuellos de botella críticos: confusión en productos, cantidades o direcciones, pérdida de pedidos entre múltiples chats de WhatsApp, errores de cálculo en los cobros, demoras en las entregas, desperdicio de ingredientes y falta de registros consolidados para conocer los ingresos diarios o resolver reclamos de clientes.
 
 \subsection{Datos del negocio}
-\instruccion{Recopile las cifras que usará en las pruebas económica y de cronograma. Cada cifra debe tener una fuente: entrevista (indique a quién y la fecha), documento del cliente, observación o referencia de mercado. Si una cifra es estimada, dígalo.}
+Las cifras presentadas a continuación corresponden a los datos levantados en las entrevistas y a estimaciones conservadoras realizadas por el equipo de desarrollo tomando como referencia un emprendimiento gastronómico de hamburguesas de tamaño similar en la ciudad de Latacunga que opera fines de semana (viernes y sábado):
 
 \begin{tabularx}{\linewidth}{@{}Y l l Y@{}}
 \toprule
 \textbf{Indicador} & \textbf{Valor} & \textbf{Unidad} & \textbf{Fuente} \\
 \midrule
-\completar{Ej.: transacciones, citas o pedidos por día} & & & \\
-\completar{Ej.: precio o valor promedio} & & & \\
-\completar{Ej.: tasa de errores, pérdidas o inasistencias} & & & \\
-\completar{Ej.: horas dedicadas a tareas manuales} & & & \\
-\completar{Ej.: costo por hora del personal} & & & \\
-\completar{Ej.: días laborables al año} & & & \\
-\completar{Ej.: fecha límite del cliente} & & & \\
+Pedidos promedio por jornada (local y domicilio) & 45 & pedidos/día & Estimado por el equipo (referencia local de hamburguesas en Latacunga) \\
+Precio promedio por pedido (hamburguesa o combo) & 6,50 & USD/pedido & Estimado por el equipo (mercado local Ecuador, 2026) \\
+Tasa de pedidos perdidos o con error de entrega & 8 & \% de pedidos & Estimado por el equipo basado en Entrevista 1 (Jorge Parra y Matías, 16/10/2026) \\
+Horas dedicadas a tareas manuales (cuadre, notas y chats) & 6 & horas/semana & Estimado por el equipo basado en Entrevistas 1 y 2 \\
+Costo por hora del personal operativo/administrativo & 2,85 & USD/hora & Estimado por el equipo (referencia Salario Básico Unificado Ecuador 2026) \\
+Días laborables al año (viernes y sábado) & 104 & días/año & Entrevista 1 (Jorge Parra, 16/10/2026) y calendario 2026 \\
+Fecha límite del cliente para implantación & 15/02/2027 & fecha & Estimado por el equipo (cierre de periodo académico 2PO2026) \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Análisis PIECES}
-\instruccion{Clasifique los problemas del sistema actual en las seis categorías de PIECES. Cada problema necesita una evidencia y debe vincularse con los requisitos que lo atienden. Si una categoría no presenta problemas, escríbalo.}
-
-\begin{tabularx}{\linewidth}{@{}l Y Y l@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} Y Y >{\raggedright\arraybackslash}p{2.7cm}@{}}
 \toprule
 \textbf{Categoría} & \textbf{Problema observado} & \textbf{Evidencia} & \textbf{Requisitos} \\
 \midrule
-Rendimiento & \completar{...} & \completar{...} & \completar{RF-xx} \\
-Información & \completar{...} & \completar{...} & \\
-Economía & \completar{...} & \completar{...} & \\
-Control y seguridad & \completar{...} & \completar{...} & \\
-Eficiencia & \completar{...} & \completar{...} & \\
-Servicio & \completar{...} & \completar{...} & \\
+Rendimiento & Demoras en la toma de pedidos, cálculo manual de importes y despacho en horas pico (viernes y sábado), además de espera por falta de actualizaciones inmediatas de estado. & Entrevistas 1 y 2; diagramas AS-IS PR-01 y PR-05 (pérdida de puntualidad percibida por clientes en horas de alta demanda). & RF-008, RF-010, RF-013, RF-014, RNF-006 \\
+Información & Carta física desactualizada respecto a precios o platos agotados; datos de pedidos dispersos en cuadernos y chats de WhatsApp sin historial consultable para reclamos ni reportes de ventas. & Entrevistas 1 y 2; diagramas AS-IS PR-02, PR-03 y PR-06 (el cliente se entera de platos agotados tras pedir; sumas manuales en cuaderno). & RF-001, RF-002, RF-007, RF-012, RF-016, RF-018, RNF-005 \\
+Economía & Pérdida de ventas por pedidos traspapelados en WhatsApp, desperdicio de insumos por errores en preparación y desconocimiento del costo real y margen neto por producto. & Entrevista 1 (Jorge Parra: ``cuando perdemos un pedido es una pérdida económica y desperdicio de ingredientes'') y Entrevista 2 (Matías). & RF-008, RF-010, RF-012, RF-024 \\
+Control y seguridad & Ausencia de cuentas individuales y roles (todo el personal opera caja y notas sin clave); falta de trazabilidad sobre modificaciones o anulaciones y exposición de datos personales de clientes en teléfonos personales. & Entrevista 2; diagrama AS-IS PR-07 (uso compartido de caja y cuadernos sin credenciales ni auditoría de cambios). & RF-017, RF-019, RF-020, RF-023, RF-025, RF-026, RF-027, RNF-008 \\
+Eficiencia & Duplicidad de esfuerzo al transcribir pedidos de Instagram/WhatsApp a papel, sumar cuentas a mano, llevar notas físicas a cocina y avisar órdenes listas de viva voz. & Entrevistas 1 y 2; diagramas AS-IS PR-01, PR-04 y PR-05 (el mismo personal empaca, cobra y responde mensajes). & RF-008, RF-009, RF-010, RF-011, RF-013, RF-015 \\
+Servicio & Mala experiencia e inconformidad del cliente por demoras en entregas a domicilio, errores en ingredientes/observaciones, falta de comprobante formal y ausencia de aviso cuando el local está cerrado. & Entrevistas 1 y 2; Documento de Requisitos v0.1 §3.1 (confusión en direcciones, cantidades y falta de seguimiento del pedido). & RF-001, RF-008, RF-009, RF-015, RF-022, RNF-001, RNF-003, RNF-009 \\
 \bottomrule
 \end{tabularx}
 
