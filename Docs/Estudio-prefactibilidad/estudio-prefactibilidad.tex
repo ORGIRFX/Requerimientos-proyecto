@@ -9,6 +9,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla]{babel}
+\spanishplainpercent
 \usepackage{lmodern}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{array,tabularx,longtable,booktabs}
@@ -107,20 +108,19 @@ Fecha: & \fecha \\
 \toprule
 \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
 \midrule
-0.1 & \completar{dd/mm/aaaa} & \completar{nombre} & Primera versión del estudio & \completar{PROY-00} \\
- & & & & \\
+0.1 & \completar{16/12/2026} & \completar{Alexander Manobanda} & Primera versión del estudio & \completar{FX01-34} \\
+0.2 & 16/12/2026 & Alexis Guamán & Redacción de factibilidad económica (6.4) y declaración de uso de IA (10) & FX01-40, FX01-44 \\
 \bottomrule
 \end{tabularx}
 
 % =====================================================================
 \section{Resumen ejecutivo}
 % =====================================================================
-\instruccion{Escríbalo al final, en una sola página, para quien decide y paga. Debe contener: (1) el problema con una cifra que lo dimensione; (2) las alternativas evaluadas en una frase; (3) la alternativa recomendada; (4) su inversión, costo anual, beneficio anual, período de recuperación y VAN; (5) el plazo y las fases; (6) la decisión concreta que se solicita.
-
-\emph{Ejemplo del caso Movimiento Vital:} ``El centro pierde cerca del 15\,\% de sus citas por inasistencia [...] Recomendamos el desarrollo a medida, con una inversión de \$15.312 [...] Decisión solicitada: aprobar la fase 1.''}
-
-\completar{Redacte aquí el resumen ejecutivo (entre 250 y 400 palabras).}
-
+El Restaurante PARCHAO (Latacunga) gestiona el menú, los pedidos y los pagos de forma parcialmente manual. Con las cifras estimadas por el propietario, Jorge Parra, esto cuesta cerca de \$9.828 al año: errores en pedidos y cobros (4 \% de 70 pedidos diarios) y unas 5 horas diarias de trabajo manual. 
+Se evaluaron tres alternativas: (A) desarrollo a medida de una aplicación web con los 12 casos de uso del modelo; (B) un servicio en la nube ya existente, Fudo, con menú QR, pedidos y punto de venta; y (C) mejorar lo que el negocio ya usa, con un menú digital estático, WhatsApp Business y una hoja de cálculo. Cada una se calificó en las pruebas operativa, técnica, de cronograma, económica y legal, con pesos fijados antes de calificar. 
+La alternativa C no supera el filtro de requisitos eliminatorios, porque no puede impedir que un pedido pase a preparación sin pago confirmado (RN-01, RN-05). La alternativa A cumple todos los requisitos, pero exige una inversión de \$15.809,98, con esfuerzo de 1.027,67 h (rango 956,92 a 1.098,42 h) y 19,0 semanas; su período de recuperación es de 4,2 años y su VAN a 5 años es negativo (\$-1.430,76). 
+Recomendamos la alternativa B (Fudo): inversión de \$660,00, costo anual de \$540,00, beneficio anual de \$4.474,32, recuperación en 2,0 meses y VAN de \$14.254,17 a 5 años con tasa de 10 \%. Su puntaje ponderado es 4,25 sobre 5, frente a 3,40 de A. Se implantaría en 6 semanas en tres fases. 
+La recomendación depende de que Fudo cumpla el pago previo en caja antes de preparar. Por eso, la decisión solicitada es aprobar la fase 1: una prueba piloto de dos semanas con la prueba gratuita del proveedor, sin costo. Si la prueba falla en ese requisito, se retoma la alternativa A por fases.
 % =====================================================================
 \section{Introducción}
 % =====================================================================
@@ -204,51 +204,62 @@ Servicio & \completar{...} & \completar{...} & \\
 % =====================================================================
 \section{Requisitos clave para la evaluación}
 % =====================================================================
-\instruccion{Seleccione del Documento de Requisitos entre 8 y 15 requisitos que realmente diferencian a las alternativas (funcionales, no funcionales y reglas de negocio). Asigne a cada uno una prioridad:
-\textbf{Eliminatorio} (si una alternativa no lo cumple, se descarta),
-\textbf{Obligatorio} (debe cumplirse, pero admite soluciones parciales o por fases) o
-\textbf{Deseable}. Conserve los mismos ID del Documento de Requisitos para mantener la trazabilidad. Indique quién lo pidió.}
+Se seleccionaron 15 requisitos del Documento de Requisitos que diferencian a las alternativas. Los ID de los requisitos funcionales siguen la versión corregida (RF-001 a RF-041); los de reglas y no funcionales, el Documento de Requisitos v0.1.
 
-\begin{tabularx}{\linewidth}{@{}l Y l l l@{}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} Y >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.8cm}@{}}
 \toprule
 \textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Prioridad} & \textbf{Fuente} \\
 \midrule
-\completar{RF-01} & \completar{...} & Funcional & \completar{Eliminatorio} & \completar{stakeholder} \\
-\completar{RF-02} & & & & \\
-\completar{RNF-01} & & No funcional & & \\
-\completar{RN-01} & & Regla de negocio & & \\
+RF-014 & Confirmar el pedido desde el celular indicando local o domicilio & Funcional & Eliminatorio & Jorge Parra (entrevista 1) \\
+RN-01, RN-05 & El pedido pasa a preparación solo con el pago confirmado en caja & Regla de negocio & Eliminatorio & Jorge Parra (entrevista 2) \\
+RF-003 a RF-010 & Administrar categorías, productos, precios y fotografías & Funcional & Eliminatorio & Jorge Parra (entrevista 1) \\
+RF-035 & Restringir funciones según el rol del usuario & Funcional & Eliminatorio & Jorge Parra (entrevista 1) \\
+RF-017 & Identificar la mesa mediante un QR único por mesa & Funcional & Obligatorio & Jorge Parra (entrevista 1) \\
+RF-022 & Validar pagos: pedido existente, no pagado, importe correcto & Funcional & Obligatorio & Jorge Parra (entrevista 2) \\
+RF-023, RF-024 & Mostrar pedidos pagados en cocina y actualizar estados & Funcional & Obligatorio & Jorge Parra (entrevista 2) \\
+RF-025 & Cambiar disponibilidad de productos (Disponible/Agotado) & Funcional & Obligatorio & Jorge Parra (entrevista 1) \\
+RF-026 a RF-029 & Reportes de ventas, pedidos, pagos y más vendidos, con filtro de fechas & Funcional & Obligatorio & Jorge Parra (entrevista 1) \\
+RF-016 & Impedir pedidos duplicados por reenvío & Funcional & Obligatorio & Equipo \\
+RNF-006 & El nuevo estado de un pedido visible en 3 segundos & No funcional & Obligatorio & Equipo \\
+RNF-002, RNF-003 & Chrome y Edge; uso en celular y computadora & No funcional & Obligatorio & Equipo \\
+RF-040 & Proteger los datos personales de los clientes (LOPDP) & Funcional & Obligatorio & Equipo \\
+RF-038 & Copias de seguridad de productos, pedidos y pagos & Funcional & Deseable & Equipo \\
+RNF-011 & Colores y estilos definidos en el diseño de PARCHAO & No funcional & Deseable & Jorge Parra \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 % =====================================================================
 \section{Soluciones candidatas}
 % =====================================================================
 \subsection{Descripción de las alternativas}
-\instruccion{Plantee al menos \textbf{tres} alternativas reales y de naturaleza distinta, por ejemplo: (A) desarrollo a medida, (B) software comercial o como servicio (SaaS), (C) mejorar lo que el cliente ya tiene. Para el software comercial, investigue un producto concreto y cite su página o su lista de precios con la fecha de consulta. Evite alternativas de relleno.}
+\textbf{Alternativa A: desarrollo a medida.} Aplicación web propia, construida por el equipo, con los 12 casos de uso del modelo (CU-01 a CU-12): menú QR, pedidos, pagos en caja, panel de cocina, reportes, usuarios y copias de seguridad. Se aloja en un servidor virtual en la nube. El esfuerzo se estimó en 1.027,67 h (documento de Estimación del Esfuerzo).
 
-\paragraph{Alternativa A: \completar{nombre}.} \completar{Descripción en un párrafo.}
+\textbf{Alternativa B: servicio en la nube (SaaS) Fudo.} Plataforma de gestión de restaurantes usada en Latinoamérica, disponible en Ecuador, con menú en línea, códigos QR, aplicaciones para meseros y comensales y control de pedidos. Según Capterra (consultado el 16/12/2026), el plan Avanzado cuesta USD 35 al mes y el plan Pro USD 45 al mes. Se evalúa el plan Pro.
 
-\paragraph{Alternativa B: \completar{nombre}.} \completar{Descripción en un párrafo.}
-
-\paragraph{Alternativa C: \completar{nombre}.} \completar{Descripción en un párrafo.}
+\textbf{Alternativa C: mejorar lo existente.} Menú digital estático en una página gratuita con QR por mesa, WhatsApp Business con catálogo para domicilios y una hoja de cálculo para registrar pedidos y ventas. No requiere programación y cuesta casi nada.
 
 \subsection{Matriz de sistemas candidatos}
-\instruccion{Compare las alternativas en las mismas características. Agregue una fila por cada requisito eliminatorio para mostrar si lo cumple.}
 
-\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} Y Y Y@{}}
 \toprule
 \textbf{Característica} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Qué se automatiza & & & \\
-Tecnología o producto & & & \\
-Dónde quedan los datos & & & \\
-\completar{Requisito eliminatorio} & & & \\
-Inversión inicial (USD) & & & \\
-Costo anual (USD) & & & \\
-Tiempo de implantación & & & \\
-Soporte y mantenimiento & & & \\
+Qué se automatiza & Los 12 casos de uso: menú, pedidos, pagos, cocina, reportes, usuarios. & Menú QR, pedidos, punto de venta, cocina y reportes estándar. & Solo la consulta del menú; el resto sigue manual. \\
+Tecnología o producto & Aplicación web propia (servidor, base de datos relacional). & Fudo, plan Pro (SaaS). & Página gratuita, WhatsApp Business y hoja de cálculo. \\
+Dónde quedan los datos & Servidor virtual contratado (región por elegir). & Servidores del proveedor, fuera de Ecuador (por verificar). & Servicios de Google y Meta. \\
+Pedido registrado desde el celular (RF-014) & Sí & Sí & Sí, por chat; sin validación. \\
+Pago confirmado antes de preparar (RN-01, RN-05) & Sí, regla programada. & Sí, por configuración; se verifica en la piloto. & No: no hay forma de impedirlo. \\
+Administración de menú y precios (RF-003 a RF-010) & Sí & Sí & Sí, manual. \\
+Roles de usuario (RF-035) & Sí & Sí & No \\
+Inversión inicial (USD) & 15.809,98 & 660,00 & 220,00 \\
+Costo anual (USD) & 1.762,20 & 540,00 & 60,00 \\
+Tiempo de implantación & 19 semanas & 6 semanas & 4 semanas \\
+Soporte y mantenimiento & Equipo del proyecto; 10 \% anual del precio. & Incluido en la suscripción. & A cargo del propio negocio. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 % =====================================================================
 \section{Pruebas de factibilidad}
@@ -578,7 +589,7 @@ Mantenimiento y soporte & & & \\
 \completar{Beneficios intangibles.}
 
 \subsubsection{Indicadores}
-\instruccion{Calcule con las fórmulas siguientes y muestre el procedimiento en el Anexo A.}
+Los indicadores económicos se calculan a 5 años con una tasa de descuento $i = 10$\,\% mediante las fórmulas siguientes, cuyo desarrollo detallado consta en el Anexo A:
 \begin{align*}
 \text{Beneficio neto anual} &= \text{beneficio anual} - \text{costo de operación anual}\\
 \text{Período de recuperación} &= \frac{\text{inversión}}{\text{beneficio neto anual}}\\
@@ -590,14 +601,16 @@ Mantenimiento y soporte & & & \\
 \toprule
 \textbf{Indicador} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Beneficio neto anual (USD) & & & \\
-Período de recuperación (meses) & & & \\
-ROI a \completar{n} años (\%) & & & \\
-VAN al \completar{i}\,\% (USD) & & & \\
+Beneficio neto anual (USD) & 3.793,20 & 3.934,32 & 1.121,08 \\
+Período de recuperación (meses) & 50,0 & 2,0 & 2,4 \\
+ROI a 5 años (\%) & 12,8 & 565,8 & 1.035,7 \\
+VAN al 10\,\% (USD) & $-1.430,76$ & 14.254,17 & 4.029,78 \\
 \midrule
 \textbf{Puntaje económico (1--5)} & & & \\
 \bottomrule
 \end{tabularx}
+
+Justificación: la alternativa A requiere una inversión inicial elevada (USD 15.809,98), tarda 50,0 meses (4,2 años) en recuperarse y cierra los 5 años con un VAN negativo (USD $-1.430,76$) y un ROI bajo (12,8\,\%). La alternativa B recupera su inversión en 2,0 meses y obtiene el mayor VAN del estudio (USD 14.254,17), combinando rentabilidad y cumplimiento funcional. La alternativa C presenta un ROI porcentual alto debido a su inversión mínima (USD 220,00), pero genera un VAN 3,5 veces menor que B (USD 4.029,78) y no supera las restricciones operativas eliminatorias.
 
 % ---------------------------------------------------------------------
 \subsection{Factibilidad legal}
@@ -711,14 +724,29 @@ Se solicita al propietario aprobar la fase 1: una prueba piloto de dos semanas c
 % =====================================================================
 \section{Trazabilidad}
 % =====================================================================
-\instruccion{Relacione cada requisito clave con las pruebas y secciones donde se usó para evaluar las alternativas.}
-\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.8cm} Y >{\raggedright\arraybackslash}p{2.4cm}@{}}
 \toprule
 \textbf{Requisito} & \textbf{Pruebas en que se evaluó} & \textbf{Secciones} \\
 \midrule
-\completar{RF-01} & \completar{operativa, técnica} & \completar{6.1, 6.2} \\
+RF-014 & operativa, técnica & 6.1, 6.2, 7.2 \\
+RN-01, RN-05 & operativa, técnica, legal & 6.1, 6.2, 7.2 \\
+RF-003 a RF-010 & operativa, económica & 6.1, 6.4, 7.2 \\
+RF-035 & técnica, legal & 6.2, 6.5, 7.2 \\
+RF-017 & operativa, técnica & 6.1, 6.2 \\
+RF-022 & operativa, técnica & 6.1, 6.2 \\
+RF-023, RF-024 & operativa, cronograma & 6.1, 6.3 \\
+RF-025 & operativa & 6.1 \\
+RF-026 a RF-029 & operativa, económica & 6.1, 6.4 \\
+RF-016 & técnica & 6.2 \\
+RNF-006 & técnica & 6.2.4 \\
+RNF-002, RNF-003 & técnica & 6.2 \\
+RF-040 & legal, técnica & 6.2, 6.5 \\
+RF-038 & técnica, legal & 6.2, 6.5 \\
+RNF-011 & operativa & 6.1 \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 % =====================================================================
 \section{Declaración de uso de inteligencia artificial}
