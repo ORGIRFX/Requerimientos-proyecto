@@ -1,0 +1,141 @@
+%Actualizacion Cueva
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\setcounter{section}{3}
+\section{Estimación de tres puntos (PERT)}
+
+\subsection{Criterios de estimación}
+Los valores se expresan en horas-persona. El valor optimista ($O$) supone que todo sale bien y los requisitos no cambian; el más probable ($M$) corresponde a condiciones normales de trabajo de un equipo de estudiantes a medio tiempo; el pesimista ($P$) incluye problemas razonables como cambios de requisitos pendientes o errores de integración, sin catástrofes. En todas las tareas se cumple $O \leq M \leq P$ y ninguna supera las 80 h en $M$. Los valores fueron propuestos como borrador a partir de los requisitos y deben ser confirmados por los seis integrantes del equipo.
+
+\subsection{Tabla de estimación}
+Se aplican las fórmulas
+\[
+E = \frac{O+4M+P}{6},
+\qquad
+\sigma = \frac{P-O}{6},
+\qquad
+\sigma^2 = \left(\frac{P-O}{6}\right)^2.
+\]
+Los valores están expresados en horas-persona.
+
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}p{1.15cm}>{\raggedright\arraybackslash}p{5.3cm}rrrrrr@{}}
+\caption{Estimación de tareas mediante PERT (horas-persona).}
+\label{tab:estimacion-pert}\\
+\toprule
+Código & Tarea & $O$ & $M$ & $P$ & $E$ & $\sigma$ & $\sigma^2$\\
+\midrule
+\endfirsthead
+\toprule
+Código & Tarea & $O$ & $M$ & $P$ & $E$ & $\sigma$ & $\sigma^2$\\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1.1.1 & Refinamiento y validación de requisitos & 16 & 24 & 40 & 25,33 & 4,00 & 16,00\\
+1.1.2 & Diseño de arquitectura y prototipos de interfaz & 24 & 40 & 64 & 41,33 & 6,67 & 44,44\\
+1.1.3 & Modelo de datos y configuración del proyecto & 16 & 24 & 40 & 25,33 & 4,00 & 16,00\\
+1.2.1 & Consulta de categorías y productos & 24 & 32 & 48 & 33,33 & 4,00 & 16,00\\
+1.2.2 & Identificación de mesa mediante QR & 12 & 20 & 32 & 20,67 & 3,33 & 11,11\\
+1.3.1 & Administración de categorías & 20 & 28 & 44 & 29,33 & 4,00 & 16,00\\
+1.3.2 & Administración de productos y fotografías & 36 & 56 & 90 & 58,33 & 9,00 & 81,00\\
+1.3.3 & Disponibilidad de productos & 10 & 16 & 28 & 17,00 & 3,00 & 9,00\\
+1.4.1 & Registro de pedido y cálculo del total & 40 & 64 & 100 & 66,00 & 10,00 & 100,00\\
+1.4.2 & Validaciones y prevención de pedidos duplicados & 12 & 20 & 36 & 21,33 & 4,00 & 16,00\\
+1.4.3 & Gestión de pedidos en caja, historial y anulación & 32 & 48 & 80 & 50,67 & 8,00 & 64,00\\
+1.5.1 & Registro y validación de pagos & 28 & 44 & 72 & 46,00 & 7,33 & 53,78\\
+1.5.2 & Panel de cocina y actualización de estados & 32 & 52 & 88 & 54,67 & 9,33 & 87,11\\
+1.6.1 & Reportes de ventas, pedidos y pagos & 28 & 44 & 72 & 46,00 & 7,33 & 53,78\\
+1.6.2 & Reporte de productos más vendidos & 12 & 20 & 32 & 20,67 & 3,33 & 11,11\\
+1.7.1 & Autenticación y administración de usuarios & 28 & 44 & 72 & 46,00 & 7,33 & 53,78\\
+1.7.2 & Roles, permisos y control de acceso & 20 & 32 & 56 & 34,00 & 6,00 & 36,00\\
+1.7.3 & Protección de datos y registro de modificaciones & 16 & 28 & 52 & 30,00 & 6,00 & 36,00\\
+1.8.1 & Copias de seguridad y restauración & 16 & 28 & 52 & 30,00 & 6,00 & 36,00\\
+1.9.1 & Pruebas funcionales y de integración & 48 & 72 & 120 & 76,00 & 12,00 & 144,00\\
+1.9.2 & Pruebas de compatibilidad y rendimiento & 16 & 28 & 48 & 29,33 & 5,33 & 28,44\\
+1.9.3 & Pruebas de aceptación y corrección de errores & 32 & 56 & 96 & 58,67 & 10,67 & 113,78\\
+1.10.1 & Servidor, dominio y certificado & 16 & 28 & 56 & 30,67 & 6,67 & 44,44\\
+1.10.2 & Puesta en producción y carga inicial del menú & 16 & 28 & 48 & 29,33 & 5,33 & 28,44\\
+1.11.1 & Manual de usuario y capacitación del personal & 20 & 32 & 52 & 33,33 & 5,33 & 28,44\\
+1.12.1 & Gestión del proyecto y reuniones & 48 & 72 & 110 & 74,33 & 10,33 & 106,78\\
+\textbf{Total} & & \textbf{618} & \textbf{980} & \textbf{1628} & \textbf{1.027,67} & & \textbf{1.251,44}\\
+\end{longtable}
+}
+
+\subsection{Resultado de la EDT con PERT}
+\begin{align*}
+E_{\text{total}} &= \sum E = 1.027{,}67\ \text{h},\\
+\sigma_{\text{total}} &= \sqrt{\sum \sigma^2}
+= \sqrt{1.251{,}44} = 35{,}38\ \text{h},\\
+\text{Rango 95 \%} &= E_{\text{total}} \pm 2\sigma_{\text{total}}
+= 1.027{,}67 \pm 2(35{,}38).
+\end{align*}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Y r@{}}
+\toprule
+\textbf{Indicador} & \textbf{Valor (h)}\\
+\midrule
+Esfuerzo esperado total ($E_{\text{total}}$) & 1.027,67\\
+Suma de varianzas ($\sum \sigma^2$) & 1.251,44\\
+Desviación estándar total ($\sigma_{\text{total}}$) & 35,38\\
+Límite inferior ($E_{\text{total}} - 2\sigma_{\text{total}}$) & 956,92\\
+Límite superior ($E_{\text{total}} + 2\sigma_{\text{total}}$) & 1.098,42\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Distribución del esfuerzo}
+Las funcionalidades corresponden a las tareas de los módulos con casos de uso (1.2 a 1.8); las tareas transversales son análisis y diseño, pruebas, despliegue, capacitación y gestión. El 58,8 \% en funcionalidades está por debajo del 80 \%, por lo que no hay señales de tareas transversales omitidas.
+
+\begin{center}
+\begin{tabularx}{0.78\textwidth}{@{}Y r r@{}}
+\toprule
+\textbf{Tipo de tarea} & \textbf{Horas} & \textbf{\%}\\
+\midrule
+Funcionalidades & 604,00 & 58,8\\
+Tareas transversales & 423,67 & 41,2\\
+Total & 1.027,67 & 100\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Tareas de mayor incertidumbre}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}rY@{}}
+\toprule
+\textbf{Tarea} & $\boldsymbol{\sigma}$ \textbf{(h)} & \textbf{Causa y acción para reducirla}\\
+\midrule
+1.9.1 Pruebas funcionales y de integración
+& 12,00
+& Depende de cuántos defectos aparezcan en el flujo pedido-pago-cocina. Reducir con pruebas automáticas por módulo y pruebas desde cada entrega de Scrum.\\
+1.9.3 Pruebas de aceptación y corrección de errores
+& 10,67
+& Depende de las observaciones del propietario al probar el sistema. Reducir con revisiones periódicas y validar los requisitos pendientes antes de programar.\\
+1.12.1 Gestión del proyecto y reuniones
+& 10,33
+& La carga de reuniones y coordinación del equipo a medio tiempo es variable. Reducir con un calendario fijo de reuniones Scrum y tareas en Jira.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
