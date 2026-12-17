@@ -27,11 +27,11 @@
 % ---------------------------------------------------------------------
 % Datos del proyecto: complete estas líneas una sola vez
 % ---------------------------------------------------------------------
-\newcommand{\proyecto}{Nombre del sistema}
-\newcommand{\cliente}{Nombre de la organización cliente}
-\newcommand{\equipo}{Nombre o número del equipo}
-\newcommand{\integrantes}{Integrante 1 \\ Integrante 2 \\ Integrante 3 \\ Integrante 4 \\ Integrante 5 \\ Integrante 6}
-\newcommand{\fecha}{dd/mm/2026}
+\newcommand{\proyecto}{Sistema de Gestion de Restaurante}
+\newcommand{\cliente}{Restaurante PARCHAO}
+\newcommand{\equipo}{Grupo 2}
+\newcommand{\integrantes}{Cueva Erick \\ Manobanda Alexander \\ Manobanda Jeanpierre \\ Viteri Mateo \\ Pacari Tupak \\ Guaman Alexis}
+\newcommand{\fecha}{19/12/2026}
 \newcommand{\version}{0.1}
 
 % ---------------------------------------------------------------------
@@ -107,7 +107,7 @@ Fecha: & \fecha \\
 \toprule
 \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
 \midrule
-0.1 & \completar{dd/mm/aaaa} & \completar{nombre} & Primera versión del estudio & \completar{PROY-00} \\
+0.1 & \completar{16/12/2026} & \completar{Alexander Manobanda} & Primera versión del estudio & \completar{FX01-34} \\
  & & & & \\
 \bottomrule
 \end{tabularx}
@@ -115,12 +115,7 @@ Fecha: & \fecha \\
 % =====================================================================
 \section{Resumen ejecutivo}
 % =====================================================================
-\instruccion{Escríbalo al final, en una sola página, para quien decide y paga. Debe contener: (1) el problema con una cifra que lo dimensione; (2) las alternativas evaluadas en una frase; (3) la alternativa recomendada; (4) su inversión, costo anual, beneficio anual, período de recuperación y VAN; (5) el plazo y las fases; (6) la decisión concreta que se solicita.
-
-\emph{Ejemplo del caso Movimiento Vital:} ``El centro pierde cerca del 15\,\% de sus citas por inasistencia [...] Recomendamos el desarrollo a medida, con una inversión de \$15.312 [...] Decisión solicitada: aprobar la fase 1.''}
-
-\completar{Redacte aquí el resumen ejecutivo (entre 250 y 400 palabras).}
-
+\instruccion{El Restaurante PARCHAO (Latacunga) gestiona el menú, los pedidos y los pagos de forma parcialmente manual. Con las cifras estimadas por el equipo (por confirmar con el propietario, Jorge Parra), esto cuesta cerca de $9.828 al año: errores en pedidos y cobros (4 % de 70 pedidos diarios) y unas 5 horas diarias de trabajo manual. Se evaluaron tres alternativas: (A) desarrollo a medida de una aplicación web con los 12 casos de uso del modelo; (B) un servicio en la nube ya existente, Fudo, con menú QR, pedidos y punto de venta; y (C) mejorar lo que el negocio ya usa, con un menú digital estático, WhatsApp Business y una hoja de cálculo. Cada una se calificó en las pruebas operativa, técnica, de cronograma, económica y legal, con pesos fijados antes de calificar. La alternativa C no supera el filtro de requisitos eliminatorios, porque no puede impedir que un pedido pase a preparación sin pago confirmado (RN-01, RN-05). La alternativa A cumple todos los requisitos, pero exige una inversión de $15.809,98, con esfuerzo de 1.027,67 h (rango 956,92 a 1.098,42 h) y 19,0 semanas; su período de recuperación es de 4,2 años y su VAN a 5 años es negativo ($-1.430,76). Recomendamos la alternativa B (Fudo): inversión de $660,00, costo anual de $540,00, beneficio anual de $4.474,32, recuperación en 2,0 meses y VAN de $14.254,17 a 5 años con tasa de 10 %. Su puntaje ponderado es 4,25 sobre 5, frente a 3,40 de A. Se implantaría en 6 semanas en tres fases. La recomendación depende de que Fudo cumpla el pago previo en caja antes de preparar. Por eso, la decisión solicitada es aprobar la fase 1: una prueba piloto de dos semanas con la prueba gratuita del proveedor, sin costo. Si la prueba falla en ese requisito, se retoma la alternativa A por fases.}
 % =====================================================================
 \section{Introducción}
 % =====================================================================
