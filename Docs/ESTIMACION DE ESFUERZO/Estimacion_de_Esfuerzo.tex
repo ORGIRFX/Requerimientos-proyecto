@@ -304,15 +304,24 @@ Tareas transversales & & \\
 \instruccion{Cuente las transacciones de cada caso de uso en su especificación. Una \textbf{transacción} es un par estímulo-respuesta: el actor realiza una acción y el sistema responde. Cuente las del flujo principal y las de los flujos alternativos. Clasificación: \textbf{simple} (hasta 3 transacciones) = 5; \textbf{medio} (4 a 7) = 10; \textbf{complejo} (más de 7) = 15.}
 \ejemplo{CU-01 Agendar cita. Flujo principal: (1) busca al paciente $\rightarrow$ muestra sus datos; (2) elige fisioterapeuta y fecha $\rightarrow$ muestra horarios libres; (3) elige horario $\rightarrow$ valida cruces; (4) confirma $\rightarrow$ registra la cita y programa el recordatorio. Flujos alternativos: (5) paciente nuevo $\rightarrow$ registro rápido; (6) horario ocupado $\rightarrow$ sugiere alternativas. Total: 6 transacciones, clase media, peso 10. Con los 9 casos de uso del caso: UUCW = 70.}
 
-\begin{tabularx}{\linewidth}{@{}l Y C C C R@{}}
+\begin{tabularx}{\linewidth}{@{}l L{3.6cm} rr Y l r@{}}
 \toprule
-\textbf{ID} & \textbf{Caso de uso} & \textbf{Flujo principal} & \textbf{Flujos alternativos} & \textbf{Clase} & \textbf{Peso} \\
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Princ.} & \textbf{Alternativos} & \textbf{Transacciones consideradas} & \textbf{Clase} & \textbf{Peso} \\
 \midrule
-\completar{CU-01} & & & & & \\
-\completar{CU-02} & & & & & \\
-\completar{CU-03} & & & & & \\
+CU-01 & Consultar menús digitales & 2 & 2 & Elegir categoría y ver producto; producto agostado; local cerrado en domicilio & Medio & 10 \\
+CU-02 & Administrar categorías & 4 & 2 & Crear, consultar, modificar, eliminar; datos inválidos; eliminación no permitida & Medio & 10 \\
+CU-03 & Adminitrar productos & 5 & 3 & Registrar, consultar, editar, cambiar foto, eliminar; validación; precio histórico; bitácora & Complejo & 15 \\
+CU-04 & Realizar pedidos & 5 & 4 & Seleccionar, cantidades, total, modalidad, confirmar; cantidad inválida; agotado; duplicado; cerrado & Complejo & 15 \\
+CU-05 & Identificar mesa mediante QR & 1 & 2 & Escanear QR; QR inválido; domicilio sin mesa & Simple & 5 \\
+CU-06 & Gestionarpedidos & 4 & 3 & Listar, detalle, historial, anular; anulación no permitida; no encontrado; domicilio & Medio & 10 \\
+CU-07 & Gestionar pagos & 3 & 3 & Buscar pedido, registrar, confirmar; inexistente; ya pagado; importe excedido & Medio & 10 \\
+CU-08 & Actualizar estado de pedidos & 5 & 2 &  Ver pagados, preparación, listo, caja, entregado; pedido no pagado; historial & Medio & 10 \\
+CU-09 & Generar reportes administrativos & 5 & 2 & Ventas, pedidos, pagos, más vendidos, filtro de fechas; sin datos; rango inválido & Medio & 10 \\
+CU-10 & Administrar usuarios y permisos & 5 & 3 & Registrar, consultar, modificar, desactivar, permisos; acceso denegado; duplicado; inicio de sesión & Complejo & 15 \\
+CU-11 & Gestionar disponibilidad de produsctos & 3 & 0 & Listar, cambiar estado, reflejar en menú & Simple & 5 \\
+CU-12 & Gestionar copias de seguridad & 2 & 2 & Generar y restaurar copia; copia inválida; falla de generación & Medio & 10 \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{UUCW}} & \\
+\multicolumn{5}{@{}l}{\textbf{UUCW}} & \extbf{125} \\
 \bottomrule
 \end{tabularx}
 
