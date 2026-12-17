@@ -462,9 +462,9 @@ Tareas transversales & 423,67 & 41,2\\
 \section{Puntos de Caso de Uso (UCP)}
 % =====================================================================
 \subsection{Paso 1. Peso de los casos de uso (UUCW)}
-No existen especificaciones detalladas con flujos por caso de uso; las transacciones se contaron a partir de los requisitos funcionales asociados a cada caso (Documento de Requisitos v0.1) y se deben contrastar con las especificaciones cuando se elaboren.
+\instruccion{Cuente las transacciones de cada caso de uso en su especificación. Una \textbf{transacción} es un par estímulo-respuesta: el actor realiza una acción y el sistema responde. Cuente las del flujo principal y las de los flujos alternativos. Clasificación: \textbf{simple} (hasta 3 transacciones) = 5; \textbf{medio} (4 a 7) = 10; \textbf{complejo} (más de 7) = 15.}
+\ejemplo{CU-01 Agendar cita. Flujo principal: (1) busca al paciente $\rightarrow$ muestra sus datos; (2) elige fisioterapeuta y fecha $\rightarrow$ muestra horarios libres; (3) elige horario $\rightarrow$ valida cruces; (4) confirma $\rightarrow$ registra la cita y programa el recordatorio. Flujos alternativos: (5) paciente nuevo $\rightarrow$ registro rápido; (6) horario ocupado $\rightarrow$ sugiere alternativas. Total: 6 transacciones, clase media, peso 10. Con los 9 casos de uso del caso: UUCW = 70.}
 
-{\small
 \begin{tabularx}{\linewidth}{@{}l L{3.6cm} rr Y l r@{}}
 \toprule
 \textbf{ID} & \textbf{Caso de uso} & \textbf{Princ.} & \textbf{Alternativos} & \textbf{Transacciones consideradas} & \textbf{Clase} & \textbf{Peso} \\
@@ -482,9 +482,9 @@ CU-10 & Administrar usuarios y permisos & 5 & 3 & Registrar, consultar, modifica
 CU-11 & Gestionar disponibilidad de produsctos & 3 & 0 & Listar, cambiar estado, reflejar en menú & Simple & 5 \\
 CU-12 & Gestionar copias de seguridad & 2 & 2 & Generar y restaurar copia; copia inválida; falla de generación & Medio & 10 \\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{UUCW}} & \extbf{125} \\
+\multicolumn{6}{@{}l}{\textbf{UUCW}} & \textbf{125} \\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
 
 \subsection{Paso 2. Peso de los actores (UAW)}
 \instruccion{Clasifique cada actor. \textbf{Simple} = 1: sistema externo que se comunica mediante una API. \textbf{Medio} = 2: sistema externo que se comunica por protocolo, archivo o base de datos. \textbf{Complejo} = 3: persona que usa una interfaz gráfica.}
