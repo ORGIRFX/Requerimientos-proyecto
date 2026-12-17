@@ -13,7 +13,6 @@
 \usepackage{lmodern}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{array,tabularx,longtable,booktabs}
-\usepackage{graphicx}
 \usepackage[table]{xcolor}
 \usepackage{enumitem}
 \usepackage{amsmath,amssymb}
@@ -265,120 +264,122 @@ Soporte y mantenimiento & Equipo del proyecto; 10 \% anual del precio. & Incluid
 % =====================================================================
 \section{Pruebas de factibilidad}
 % =====================================================================
-\instruccion{Evalúe cada alternativa con las cinco pruebas. Use la escala: 5 excelente, sin riesgos; 4 buena, riesgos menores; 3 aceptable con condiciones; 2 débil; 1 no aceptable. \textbf{Todo puntaje lleva una justificación} que cite requisitos (ID), cifras o evidencias. La prueba técnica es la central del criterio de evaluación: desarróllela con más profundidad.}
+Se usa la escala 5 excelente, 4 buena, 3 aceptable con condiciones, 2 débil y 1 no aceptable.
 
-% ---------------------------------------------------------------------
 \subsection{Factibilidad operativa}
-\instruccion{Responda para cada alternativa: ¿qué problemas del análisis PIECES resuelve y cuáles no?; ¿los usuarios la aceptarán? (recoja la opinión de quienes la usarán todos los días, no solo del patrocinador); ¿quién podría resistirse al cambio y por qué?; ¿cuánta capacitación requiere?}
-
 \subsubsection{Problemas PIECES que resuelve cada alternativa}
-\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.2cm} Y Y Y@{}}
 \toprule
 \textbf{Categoría} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Rendimiento & & & \\
-Información & & & \\
-Economía & & & \\
-Control y seguridad & & & \\
-Eficiencia & & & \\
-Servicio & & & \\
+Rendimiento & Sí: panel de cocina en 3 s. & Sí: pantalla de cocina. & Parcial: el menú es rápido, los pedidos no. \\
+Información & Sí: menú y reportes propios. & Sí: reportes estándar. & Parcial: ventas en hoja de cálculo. \\
+Economía & Sí: reduce errores y horas. & Sí: reduce errores y horas. & Poco: casi no reduce trabajo manual. \\
+Control y seguridad & Sí: roles, validación de pagos y bitácora. & Sí: roles y control de caja. & No: sin control de pagos ni de roles. \\
+Eficiencia & Sí: un solo registro del pedido. & Sí: un solo registro del pedido. & No: doble registro. \\
+Servicio & Sí: menú QR y mensaje de local cerrado. & Sí: menú QR y seguimiento. & Parcial: solo menú digital. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \subsubsection{Aceptación, resistencia al cambio y capacitación}
-\completar{Análisis.}
+El propietario pidió una herramienta que facilite el trabajo, y el personal necesita algo sencillo (documento de hechos y supuestos). No se entrevistó aún al personal de caja, cocina ni a los repartidores; su opinión debe recogerse en la prueba piloto.
+
+La resistencia más probable viene del personal de caja y cocina, que perdería el control verbal del pedido. En A la capacitación es corta porque la interfaz se diseña con ellos, pero cualquier ajuste depende del equipo. En B el personal debe aprender una interfaz estándar, con material y soporte del proveedor. En C casi no hay capacitación, pero tampoco hay mejora.
 
 \subsubsection{Resultado}
+
 \begin{tabularx}{\linewidth}{@{}l c Y@{}}
 \toprule
 \textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
 \midrule
-A & & \\
-B & & \\
-C & & \\
+A & 5 & Cubre las seis categorías PIECES y reproduce el proceso de pago previo (RN-01) con la interfaz diseñada con el personal. \\
+B & 4 & Resuelve cinco de seis categorías; la regla de pago previo depende de la configuración y las pantallas son genéricas. \\
+C & 2 & Solo mejora la consulta del menú; no resuelve control de pagos ni doble registro. \\
 \bottomrule
 \end{tabularx}
 
-% ---------------------------------------------------------------------
 \subsection{Factibilidad técnica}
-\instruccion{Esta sección es la base de la calificación del RdA3, Criterio 1. Debe considerar todas las variables técnicas relevantes, con evidencia.}
-
 \subsubsection{Infraestructura actual del cliente}
-\instruccion{Inventario real: equipos (cantidad, sistema operativo, capacidad), conectividad (tipo y velocidad), servidores o hosting existentes, dispositivos móviles, sistemas que ya usa.}
-\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+La elicitación no levantó el inventario técnico. Los valores siguientes son supuestos por confirmar en la visita de la prueba piloto.
+
+\begin{tabularx}{\linewidth}{@{}p{3.6cm} Y r@{}}
 \toprule
 \textbf{Recurso} & \textbf{Descripción} & \textbf{Cantidad} \\
 \midrule
-\completar{Computadoras} & & \\
-\completar{Conectividad} & & \\
-\completar{Servidores o hosting} & & \\
-\completar{Sistemas existentes} & & \\
+Computadoras & Equipo en caja con navegador Chrome o Edge (supuesto). & 1 \\
+Conectividad & Internet de banda ancha fija en el local, mínimo 10 Mbps (supuesto). & 1 \\
+Servidores o hosting & No tiene. & 0 \\
+Dispositivos móviles & Celulares del propietario, personal y repartidores; tablet de cocina por comprar. & 4 \\
+Sistemas existentes & WhatsApp para domicilios; sin sistema de gestión. & 1 \\
 \bottomrule
 \end{tabularx}
 
 \subsubsection{Perfil técnico del equipo de desarrollo}
-\instruccion{Tecnologías que el equipo domina, tecnologías que tendría que aprender y experiencia previa en proyectos similares. Sea honesto: es una variable de riesgo.}
-\completar{Perfil.}
+El equipo tiene seis integrantes con roles definidos en el Project Charter: desarrollador front-end, desarrollador back-end, QA, diseñador UX/UI, Scrum Master y Product Owner. Aplica Scrum y Jira. No hay experiencia profesional previa en sistemas de restaurantes, y la pila tecnológica exacta debe confirmarla el equipo (se asume una pila web estándar). Es una variable de riesgo: los integrantes trabajan a medio tiempo y es su primer sistema de este dominio.
 
 \subsubsection{Evaluación por dimensión técnica}
-\instruccion{Evalúe cada dimensión para cada alternativa con una frase y un nivel de riesgo (bajo, medio o alto).}
-\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.2cm} Y Y Y@{}}
 \toprule
 \textbf{Dimensión} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Madurez tecnológica & & & \\
-Experiencia del equipo & & & \\
-Infraestructura necesaria & & & \\
-Integración con otros sistemas & & & \\
-Seguridad (roles, cifrado, respaldos) & & & \\
-Escalabilidad y rendimiento & & & \\
-Soporte y mantenimiento & & & \\
+Madurez tecnológica & Pila web estándar y madura. Riesgo bajo. & Producto en uso en más de 30.000 restaurantes. Riesgo bajo. & Herramientas masivas, pero sin flujo de pedidos. Riesgo medio. \\
+Experiencia del equipo & Primera vez en este dominio; medio tiempo. Riesgo alto. & Solo configuración, sin programar. Riesgo bajo. & Uso básico de herramientas. Riesgo bajo. \\
+Infraestructura necesaria & Servidor virtual, dominio y HTTPS. Riesgo medio. & Navegador y tablet. Riesgo bajo. & Navegador y celular. Riesgo bajo. \\
+Integración con otros sistemas & Ninguna obligatoria. Riesgo bajo. & Integraciones del proveedor; WhatsApp por verificar. Riesgo medio. & WhatsApp Business nativo. Riesgo bajo. \\
+Seguridad (roles, cifrado, respaldos) & Se programa: roles, HTTPS y copias (RF-035, RF-038). Riesgo medio. & Roles y respaldos a cargo del proveedor. Riesgo bajo. & Sin roles ni respaldos controlados. Riesgo alto. \\
+Escalabilidad y rendimiento & Sube de plan de servidor; 3 s por probar (RNF-006). Riesgo medio. & Escala con el plan del proveedor. Riesgo bajo. & No escala con muchos pedidos. Riesgo alto. \\
+Soporte y mantenimiento & Depende del equipo tras la entrega. Riesgo alto. & Soporte del proveedor incluido. Riesgo bajo. & Lo asume el negocio. Riesgo medio. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \subsubsection{Riesgos técnicos y prueba de concepto}
-\instruccion{Identifique los dos o tres riesgos técnicos más importantes y cómo se reducirían. Si es posible, describa una prueba de concepto pequeña que convierta una suposición en evidencia (por ejemplo, conectarse a una API o desplegar un ``Hola mundo'' en el hosting propuesto).}
-\completar{Riesgos y prueba de concepto.}
+\textbf{Riesgo 1 (B): flujo de pago previo.} No está confirmado que Fudo impida preparar un pedido sin pago confirmado (RN-05). Prueba de concepto: durante la prueba gratuita, configurar un local de ejemplo, crear un pedido por QR y comprobar que no aparece en cocina hasta registrar el pago.
+
+\textbf{Riesgo 2 (A): experiencia y tiempo del equipo.} Seis estudiantes a medio tiempo construirían 12 casos de uso. Se reduciría con una entrega por fases y con la validación temprana de los requisitos pendientes.
+
+\textbf{Riesgo 3 (A): rendimiento de 3 segundos con varios pedidos simultáneos.} Prueba de concepto: desplegar una versión mínima en el servidor propuesto y medir el tiempo de actualización de estados con pedidos simulados.
 
 \subsubsection{Resultado}
+
 \begin{tabularx}{\linewidth}{@{}l c Y@{}}
 \toprule
 \textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
 \midrule
-A & & \\
-B & & \\
-C & & \\
+A & 3 & Tecnología madura, pero con riesgo alto de experiencia y de soporte, y riesgo medio en seguridad y rendimiento (RNF-006, RF-035). \\
+B & 4 & Producto maduro, sin programación, con soporte del proveedor; queda por verificar la regla RN-05 y la integración con WhatsApp. \\
+C & 3 & Técnicamente sencilla, pero con riesgo alto en seguridad y escalabilidad; no cubre RF-035 ni RF-022. \\
 \bottomrule
 \end{tabularx}
 
-% ---------------------------------------------------------------------
 \subsection{Factibilidad de cronograma}
-\instruccion{Indique la fecha límite del cliente y si es \textbf{obligatoria} (ley, contrato, apertura, temporada) o \textbf{deseable}. Estime en semanas cada fase para cada alternativa y calcule la holgura. Si una alternativa no alcanza, proponga una entrega por fases.}
+\textbf{Fecha límite:} 31/05/2027. \textbf{Tipo:} deseable. \textbf{Motivo:} supuesto del equipo, porque el propietario no fijó una fecha (pregunta P-20 de la elicitación); debe confirmarse. El inicio se supone el 04/01/2027, lo que da 21 semanas disponibles.
 
-Fecha límite: \completar{fecha} \quad Tipo: \completar{obligatoria / deseable} \quad Motivo: \completar{...}
-
-\begin{tabularx}{\linewidth}{@{}Y C C C@{}}
+\begin{tabular}{@{}p{5.2cm} r r r@{}}
 \toprule
 \textbf{Fase (semanas)} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Análisis y diseño o configuración & & & \\
-Construcción o adaptación & & & \\
-Pruebas & & & \\
-Migración y capacitación & & & \\
+Análisis y diseño o configuración & 4 & 2 & 1 \\
+Construcción o adaptación & 10 & 2 & 1 \\
+Pruebas & 3 & 1 & 1 \\
+Migración y capacitación & 2 & 1 & 1 \\
 \midrule
-\textbf{Total} & & & \\
-\textbf{Holgura frente a la fecha límite} & & & \\
+\textbf{Total} & \textbf{19} & \textbf{6} & \textbf{4} \\
+\midrule
+Holgura frente a la fecha límite & 2 & 15 & 17 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 
-\medskip
 \begin{tabularx}{\linewidth}{@{}l c Y@{}}
 \toprule
 \textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
 \midrule
-A & & \\
-B & & \\
-C & & \\
+A & 3 & 19 semanas contra 21 disponibles: solo 2 de holgura; cualquier retraso del equipo a medio tiempo supera la fecha. Se propone entrega por fases. \\
+B & 5 & 6 semanas; holgura de 15 semanas. \\
+C & 5 & 4 semanas; holgura de 17 semanas. \\
 \bottomrule
 \end{tabularx}
 
@@ -779,157 +780,10 @@ RNF-011 & operativa & 6.1 \\
 % =====================================================================
 \appendix
 \section{Cálculos económicos detallados}
-Procedimiento aplicado a cada alternativa, con tasa de descuento del 10\,\% y horizonte de 5 años (supuestos de la sección 6.4.1):
-\begin{enumerate}
-  \item \textbf{Beneficio neto anual} = beneficio anual $-$ costo de operación anual. A: $5.555,40-1.762,20=3.793,20$; B: $4.474,32-540,00=3.934,32$; C: $1.181,08-60,00=1.121,08$ (USD). El flujo neto se mantiene constante durante los cinco años.
-  \item \textbf{Factor de descuento} del año $t$: $1/(1+0{,}10)^t$.
-  \item \textbf{Valor presente} = flujo neto $\times$ factor. Se acumula año a año a partir de la inversión del año 0.
-  \item \textbf{VAN} = $-$inversión $+\sum_{t=1}^{5}$ flujo neto$_t/(1+0{,}10)^t$; es el acumulado del año 5.
-  \item \textbf{Período de recuperación} = inversión $\div$ beneficio neto anual $\times\,12$ (meses).
-  \item \textbf{ROI a 5 años} = (beneficios totales $-$ costos totales) $\div$ costos totales, con costos totales = inversión $+$ 5 años de operación.
-\end{enumerate}
-
-\paragraph{Alternativa A (USD).}
-\par\smallskip
-\begin{tabular}{@{}r r r r r@{}}
-\toprule
-\textbf{Año} & \textbf{Flujo neto} & \textbf{Factor} & \textbf{Valor presente} & \textbf{Acumulado} \\
-\midrule
-0 & $-15.809,98$ & 1,0000 & $-15.809,98$ & $-15.809,98$ \\
-1 & 3.793,20 & 0,9091 & 3.448,37 & $-12.361,61$ \\
-2 & 3.793,20 & 0,8264 & 3.134,88 & $-9.226,74$ \\
-3 & 3.793,20 & 0,7513 & 2.849,89 & $-6.376,85$ \\
-4 & 3.793,20 & 0,6830 & 2.590,81 & $-3.786,04$ \\
-5 & 3.793,20 & 0,6209 & 2.355,28 & $-1.430,76$ \\
-\bottomrule
-\end{tabular}
-
-\paragraph{Alternativa B (USD).}
-\par\smallskip
-\begin{tabular}{@{}r r r r r@{}}
-\toprule
-\textbf{Año} & \textbf{Flujo neto} & \textbf{Factor} & \textbf{Valor presente} & \textbf{Acumulado} \\
-\midrule
-0 & $-660,00$ & 1,0000 & $-660,00$ & $-660,00$ \\
-1 & 3.934,32 & 0,9091 & 3.576,65 & 2.916,65 \\
-2 & 3.934,32 & 0,8264 & 3.251,50 & 6.168,16 \\
-3 & 3.934,32 & 0,7513 & 2.955,91 & 9.124,07 \\
-4 & 3.934,32 & 0,6830 & 2.687,19 & 11.811,27 \\
-5 & 3.934,32 & 0,6209 & 2.442,90 & 14.254,17 \\
-\bottomrule
-\end{tabular}
-
-\paragraph{Alternativa C (USD).}
-\par\smallskip
-\begin{tabular}{@{}r r r r r@{}}
-\toprule
-\textbf{Año} & \textbf{Flujo neto} & \textbf{Factor} & \textbf{Valor presente} & \textbf{Acumulado} \\
-\midrule
-0 & $-220,00$ & 1,0000 & $-220,00$ & $-220,00$ \\
-1 & 1.121,08 & 0,9091 & 1.019,16 & 799,16 \\
-2 & 1.121,08 & 0,8264 & 926,51 & 1.725,68 \\
-3 & 1.121,08 & 0,7513 & 842,28 & 2.567,96 \\
-4 & 1.121,08 & 0,6830 & 765,71 & 3.333,67 \\
-5 & 1.121,08 & 0,6209 & 696,10 & 4.029,78 \\
-\bottomrule
-\end{tabular}
-
-\medskip\noindent\textbf{Períodos de recuperación.} A: $15.809,98\div3.793,20\times12=50{,}0$ meses; B: $660,00\div3.934,32\times12=2{,}0$ meses; C: $220,00\div1.121,08\times12=2{,}4$ meses.
-
-\medskip\noindent\textbf{ROI a 5 años.} A: $(27.777,00-24.620,97)\div24.620,97=12{,}8\,\%$; B: $(22.371,60-3.360,00)\div3.360,00=565{,}8\,\%$; C: $(5.905,40-520,00)\div520,00=1.035{,}7\,\%$.
-
-\medskip\noindent\textbf{Verificación con la calculadora de la clase.} Las figuras A.1 a A.4 muestran la calculadora de la presentación de clase con los mismos datos. La calculadora no redondea los valores presentes antes de sumarlos, por lo que puede diferir en un centavo de las tablas (por ejemplo, el VAN exacto de A es $-1.430{,}77$).
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/viabilidad.png}
-\caption{Comparación de las tres alternativas (tasa de 10\,\% y 5 años), en la presentación de clase.}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/anexoA-A.png}
-\caption{Calculadora de VAN, recuperación y ROI: alternativa A.}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/anexoA-B.png}
-\caption{Calculadora de VAN, recuperación y ROI: alternativa B.}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/anexoA-C.png}
-\caption{Calculadora de VAN, recuperación y ROI: alternativa C.}
-\end{figure}
+\completar{Procedimiento de cada indicador, año por año.}
 
 \section{Evidencias}
-\subsection{Fuentes consultadas}
-\begin{itemize}
-  \item Capterra, Fudo: plan Avanzado USD 35 al mes y plan Pro USD 45 al mes, disponible en Ecuador (consultado el 16/12/2026).
-  \item DigitalOcean: servidores desde USD 4 al mes; copias diarias al 30\,\% del costo (consultado el 16/12/2026).
-  \item SBU 2026 de USD 482 y costo de USD 656 para el empleador (Primicias; El Universo).
-  \item Entrevista a Jorge Parra, 10/10/2026: proceso, problemas y reglas de negocio.
-\end{itemize}
-
-\subsection{Datos por validar y resultado pendiente}
-Datos por validar por el equipo: las cifras de la sección 3.2 (pedidos por día, valor del pedido, tasa de errores, horas manuales, días de operación y fecha límite), la tarifa por hora de desarrollo, la ronda Delphi, la infraestructura del cliente, el perfil tecnológico del equipo y la opinión del personal de caja, cocina y reparto. Resultado pendiente de la prueba piloto: cumplimiento de RN-05 por parte de Fudo.
-
-\subsection{Capturas de los cálculos en la presentación de clase}
-Las siguientes capturas muestran, paso a paso, cómo se calculó el costo de desarrollo de la alternativa A (sección 6.4.2) con las calculadoras de la presentación ``Estimación del costo de desarrollo'', cargadas con los datos de este estudio.
-
-\paragraph{Paso 1. EDT con PERT.} Doce fases con valores O, M y P; $E_{total}=1.027{,}67$ h y rango de 956,92 a 1.098,42 h.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/pert-edt.png}
-\caption{EDT con PERT de PARCHAO.}
-\end{figure}
-
-\paragraph{Paso 2. Puntos de Caso de Uso.} Clasificación de 12 casos de uso y 4 actores (UUCW = 125, UAW = 12), factores técnicos (TCF = 0,99) y del entorno (ECF = 1,07), y resultado de 145,12 puntos y 4.063,36 horas con 28 h por punto.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/ucp-casos-actores.png}
-\caption{Clasificación de casos de uso y actores.}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/ucp-tcf.png}
-\caption{Factor de complejidad técnica (TCF).}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/ucp-ecf.png}
-\caption{Factor del entorno (ECF) y horas por punto.}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/ucp-resultado.png}
-\caption{Resultado de Puntos de Caso de Uso.}
-\end{figure}
-
-\paragraph{Paso 3. Contraste.} Diferencia de 295,4\,\% entre ambas técnicas; se adopta de forma provisional el rango PERT.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/contraste.png}
-\caption{Contraste entre EDT con PERT y Puntos de Caso de Uso.}
-\end{figure}
-
-\paragraph{Paso 4. Duración.} 6 personas, 12 horas productivas por semana y eficiencia de 75\,\%: 19,0 semanas, frente a 21 disponibles.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/duracion.png}
-\caption{Cálculo de la duración.}
-\end{figure}
-
-\paragraph{Paso 5. Costo y precio.} Tarifa de USD 12,00 por hora, contingencia de 15\,\% y margen de 10\,\%: precio más probable de USD 15.599,98, con rango de 14.525,97 a 16.673,99.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/precio.png}
-\caption{Cálculo del costo, el precio y el rango.}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{capturas/anexoB.png}
-\caption{Evidencias y datos por validar, en la presentación de clase.}
-\end{figure}
+\completar{Cotizaciones, capturas de precios con fecha, notas de entrevistas, resultados de la prueba de concepto.}
 
 % =====================================================================
 \section*{Lista de verificación antes de entregar}
