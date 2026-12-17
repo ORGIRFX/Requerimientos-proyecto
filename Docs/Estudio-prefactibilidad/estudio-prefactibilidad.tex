@@ -126,41 +126,41 @@ La recomendación depende de que Fudo cumpla el pago previo en caja antes de pre
 \section{Introducción}
 % =====================================================================
 \subsection{Propósito del estudio}
-\instruccion{Explique qué decisión debe apoyar este estudio y para quién se escribe (patrocinador, propietario, gerencia).}
-\completar{Propósito.}
+Este estudio apoya la decisión del propietario de PARCHAO, Jorge Parra, sobre qué solución adoptar para gestionar el menú, los pedidos, los pagos y las ventas. También informa al equipo docente sobre la viabilidad técnica del proyecto. Compara tres alternativas con cinco pruebas de factibilidad y termina con una recomendación y una decisión concreta.
 
 \subsection{Alcance del estudio}
-\instruccion{Indique qué procesos y áreas del cliente cubre el estudio y cuáles quedan fuera. Aclare que es un estudio de \textbf{prefactibilidad}: compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes.}
-\completar{Alcance.}
+Cubre los procesos de menú, pedidos del local y a domicilio, pagos en caja, preparación, entrega, reportes y administración de usuarios del bar-restaurante PARCHAO. Quedan fuera la facturación electrónica, los pagos en línea, la integración automática con WhatsApp y el descuento de inventario por ingredientes (pregunta Q-02 pendiente).
+
+Es un estudio de prefactibilidad: compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes. Las cifras del negocio son estimaciones del equipo y están marcadas como tales.
 
 \subsection{Documentos de referencia}
-\instruccion{Liste los documentos previos del proyecto en los que se basa el estudio, con su versión y su ubicación en el repositorio.}
 
 \begin{tabularx}{\linewidth}{@{}l l Y@{}}
 \toprule
 \textbf{Documento} & \textbf{Versión} & \textbf{Ubicación en el repositorio} \\
 \midrule
-Project Charter & \completar{v0.x} & \completar{docs/...} \\
-Documento de Elicitación & \completar{v0.x} & \completar{docs/...} \\
-Documento de Requisitos & \completar{v0.x} & \completar{docs/...} \\
-Modelo de casos de uso & \completar{v0.x} & \completar{docs/...} \\
-Diagramas de procesos & \completar{v0.x} & \completar{docs/...} \\
+Project Charter & 0.01 & docs/0\_\_\allowbreak Estructura\_\allowbreak Inicial\_\allowbreak del\_\allowbreak Project\_\allowbreak Charter.docx \\
+Documento de Elicitación & v1 & docs/0\_1\_\allowbreak Documento\_\allowbreak elicitacion\_\allowbreak PARCHAO\_\allowbreak V1.docx \\
+Documento de Requisitos & v0.1 & docs/0\_2\_\allowbreak Documento\_\allowbreak de\_\allowbreak requisitos\_\allowbreak PARCHAO\_\allowbreak v01.docx \\
+Requisitos funcionales y no funcionales corregidos & v0.1 & docs/6\_RNF\_\allowbreak Corregidos\_\allowbreak CU.docx \\
+Modelo de casos de uso & v0.1 & docs/9\_\_Identificacion\_\allowbreak de\_\allowbreak casos\_\allowbreak de\_\allowbreak uso.docx \\
+Diagramas de procesos y de casos de uso & v0.1 & docs/10\_CU\_\allowbreak Dibujos.docx \\
+Estimación del Esfuerzo de Desarrollo & v0.1 & docs/Estimacion\_\allowbreak de\_\allowbreak Esfuerzo.pdf \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Normas y estándares aplicados}
-\instruccion{Cite las normas que respaldan el estudio y diga para qué usa cada una. Mínimo: ISO/IEC/IEEE 29148:2018 (característica \emph{factible} de los requisitos), ISO/IEC/IEEE 15288 (análisis del negocio y evaluación de alternativas de solución) y, si el sistema trata datos de personas, la Ley Orgánica de Protección de Datos Personales (LOPDP) y su Reglamento General. Agregue la normativa propia del sector del cliente.}
 
 \begin{tabularx}{\linewidth}{@{}l Y@{}}
 \toprule
 \textbf{Norma} & \textbf{Uso en este estudio} \\
 \midrule
-ISO/IEC/IEEE 29148:2018 & \completar{...} \\
-ISO/IEC/IEEE 15288 & \completar{...} \\
-LOPDP (2021) y Reglamento (2023) & \completar{...} \\
-\completar{Normativa del sector} & \completar{...} \\
+ISO/IEC/IEEE 29148:2018 & Se verificó que los requisitos clave sean factibles y medibles (por ejemplo, RNF-006: 3 segundos) antes de compararlos entre alternativas. \\
+ISO/IEC/IEEE 15288 & Guía del análisis del negocio y de la evaluación de alternativas de solución mediante criterios ponderados. \\
+LOPDP (2021) y Reglamento (2023) & Base de la prueba legal: PARCHAO trata nombre, teléfono, dirección y datos de pedidos de sus clientes. \\
+Normativa tributaria del SRI & El negocio debe emitir comprobantes electrónicos; queda fuera del alcance, pero condiciona la elección (sección 6.5.3). \\
 \bottomrule
-\end{tabularx}
+\end{tabularx} 
 
 % =====================================================================
 \section{Diagnóstico de la situación actual}
