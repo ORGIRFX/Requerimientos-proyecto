@@ -13,6 +13,7 @@
 \usepackage{lmodern}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{array,tabularx,longtable,booktabs}
+\usepackage{graphicx}
 \usepackage[table]{xcolor}
 \usepackage{enumitem}
 \usepackage{amsmath,amssymb}
@@ -125,82 +126,81 @@ La recomendación depende de que Fudo cumpla el pago previo en caja antes de pre
 \section{Introducción}
 % =====================================================================
 \subsection{Propósito del estudio}
-\instruccion{Explique qué decisión debe apoyar este estudio y para quién se escribe (patrocinador, propietario, gerencia).}
-\completar{Propósito.}
+Este estudio apoya la decisión del propietario de PARCHAO, Jorge Parra, sobre qué solución adoptar para gestionar el menú, los pedidos, los pagos y las ventas. También informa al equipo docente sobre la viabilidad técnica del proyecto. Compara tres alternativas con cinco pruebas de factibilidad y termina con una recomendación y una decisión concreta.
 
 \subsection{Alcance del estudio}
-\instruccion{Indique qué procesos y áreas del cliente cubre el estudio y cuáles quedan fuera. Aclare que es un estudio de \textbf{prefactibilidad}: compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes.}
-\completar{Alcance.}
+Cubre los procesos de menú, pedidos del local y a domicilio, pagos en caja, preparación, entrega, reportes y administración de usuarios del bar-restaurante PARCHAO. Quedan fuera la facturación electrónica, los pagos en línea, la integración automática con WhatsApp y el descuento de inventario por ingredientes (pregunta Q-02 pendiente).
+
+Es un estudio de prefactibilidad: compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes. Las cifras del negocio son estimaciones del equipo y están marcadas como tales.
 
 \subsection{Documentos de referencia}
-\instruccion{Liste los documentos previos del proyecto en los que se basa el estudio, con su versión y su ubicación en el repositorio.}
 
 \begin{tabularx}{\linewidth}{@{}l l Y@{}}
 \toprule
 \textbf{Documento} & \textbf{Versión} & \textbf{Ubicación en el repositorio} \\
 \midrule
-Project Charter & \completar{v0.x} & \completar{docs/...} \\
-Documento de Elicitación & \completar{v0.x} & \completar{docs/...} \\
-Documento de Requisitos & \completar{v0.x} & \completar{docs/...} \\
-Modelo de casos de uso & \completar{v0.x} & \completar{docs/...} \\
-Diagramas de procesos & \completar{v0.x} & \completar{docs/...} \\
+Project Charter & 0.01 & docs/0\_\_\allowbreak Estructura\_\allowbreak Inicial\_\allowbreak del\_\allowbreak Project\_\allowbreak Charter.docx \\
+Documento de Elicitación & v1 & docs/0\_1\_\allowbreak Documento\_\allowbreak elicitacion\_\allowbreak PARCHAO\_\allowbreak V1.docx \\
+Documento de Requisitos & v0.1 & docs/0\_2\_\allowbreak Documento\_\allowbreak de\_\allowbreak requisitos\_\allowbreak PARCHAO\_\allowbreak v01.docx \\
+Requisitos funcionales y no funcionales corregidos & v0.1 & docs/6\_RNF\_\allowbreak Corregidos\_\allowbreak CU.docx \\
+Modelo de casos de uso & v0.1 & docs/9\_\_Identificacion\_\allowbreak de\_\allowbreak casos\_\allowbreak de\_\allowbreak uso.docx \\
+Diagramas de procesos y de casos de uso & v0.1 & docs/10\_CU\_\allowbreak Dibujos.docx \\
+Estimación del Esfuerzo de Desarrollo & v0.1 & docs/Estimacion\_\allowbreak de\_\allowbreak Esfuerzo.pdf \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Normas y estándares aplicados}
-\instruccion{Cite las normas que respaldan el estudio y diga para qué usa cada una. Mínimo: ISO/IEC/IEEE 29148:2018 (característica \emph{factible} de los requisitos), ISO/IEC/IEEE 15288 (análisis del negocio y evaluación de alternativas de solución) y, si el sistema trata datos de personas, la Ley Orgánica de Protección de Datos Personales (LOPDP) y su Reglamento General. Agregue la normativa propia del sector del cliente.}
 
 \begin{tabularx}{\linewidth}{@{}l Y@{}}
 \toprule
 \textbf{Norma} & \textbf{Uso en este estudio} \\
 \midrule
-ISO/IEC/IEEE 29148:2018 & \completar{...} \\
-ISO/IEC/IEEE 15288 & \completar{...} \\
-LOPDP (2021) y Reglamento (2023) & \completar{...} \\
-\completar{Normativa del sector} & \completar{...} \\
+ISO/IEC/IEEE 29148:2018 & Se verificó que los requisitos clave sean factibles y medibles (por ejemplo, RNF-006: 3 segundos) antes de compararlos entre alternativas. \\
+ISO/IEC/IEEE 15288 & Guía del análisis del negocio y de la evaluación de alternativas de solución mediante criterios ponderados. \\
+LOPDP (2021) y Reglamento (2023) & Base de la prueba legal: PARCHAO trata nombre, teléfono, dirección y datos de pedidos de sus clientes. \\
+Normativa tributaria del SRI & El negocio debe emitir comprobantes electrónicos; queda fuera del alcance, pero condiciona la elección (sección 6.5.3). \\
 \bottomrule
-\end{tabularx}
+\end{tabularx} 
 
-% =====================================================================
 \section{Diagnóstico de la situación actual}
-% =====================================================================
 \subsection{Descripción del sistema actual}
-El Restaurante PARCHAO, ubicado en la ciudad de Latacunga y propiedad de Jorge Parra, es un emprendimiento dedicado a la preparación y venta de hamburguesas y combos que opera principalmente los días viernes y sábado, atendiendo tanto consumo en el local como pedidos para retiro y a domicilio. Actualmente, la operación del negocio se apoya en procesos manuales, apuntes en libretas, hojas de papel y mensajería instantánea (WhatsApp e Instagram), sin contar con un sistema informático ni equipos de cómputo dedicados.
+PARCHAO es un bar-restaurante de comida rápida y bebidas ubicado en Latacunga. El cliente consulta un menú físico, elige sus productos, el pedido se registra, se calcula el total y el cliente paga en caja. Solo después de confirmar el pago el pedido pasa a cocina o barra y luego se entrega. Los pedidos a domicilio llegan principalmente por WhatsApp y se entregan en motocicleta.
 
-En la atención presencial, los clientes consultan una carta física impresa y comunican su orden de forma verbal al personal de caja/mesero, quien anota el pedido en papel y calcula manualmente el importe total antes de cobrar (procesos AS-IS PR-01 y PR-04). Para los pedidos a domicilio, los clientes escriben por WhatsApp o Instagram; el personal revisa los mensajes desde distintos teléfonos, transcribe el pedido a papel y coordina la entrega con el repartidor también por mensajes. Una vez confirmado el pago en caja, la nota escrita pasa de mano en mano hacia cocina/bar, donde el propietario (quien cumple doble rol como administrador y cocinero) prepara los alimentos y avisa de viva voz cuando están listos (proceso AS-IS PR-05).
-
-Asimismo, la actualización de platos, precios y disponibilidad se realiza modificando manualmente la carta física o comunicándolo verbalmente al personal, mientras que el inventario se revisa a simple vista anotando faltantes en un cuaderno (procesos AS-IS PR-02 y PR-03). Durante las horas pico de los viernes y sábados, este flujo manual genera cuellos de botella críticos: confusión en productos, cantidades o direcciones, pérdida de pedidos entre múltiples chats de WhatsApp, errores de cálculo en los cobros, demoras en las entregas, desperdicio de ingredientes y falta de registros consolidados para conocer los ingresos diarios o resolver reclamos de clientes.
+Participan el propietario, el personal de caja, quienes preparan alimentos y bebidas, los repartidores y los clientes. Los cambios del menú se hacen a mano y la comunicación entre el personal es directa. Los problemas se concentran los fines de semana y en horas de mayor afluencia (entrevista a Jorge Parra, 10/10/2026): demoras, confusión de mesas, diferencias en los totales y dificultad para verificar pagos y consultar ventas.
 
 \subsection{Datos del negocio}
-Las cifras presentadas a continuación corresponden a los datos levantados en las entrevistas y a estimaciones conservadoras realizadas por el equipo de desarrollo tomando como referencia un emprendimiento gastronómico de hamburguesas de tamaño similar en la ciudad de Latacunga que opera fines de semana (viernes y sábado):
+La elicitación describió el proceso, pero no registró cifras. Los valores numéricos son estimaciones del equipo y deben confirmarse con el propietario antes de la versión 1.0.
 
-\begin{tabularx}{\linewidth}{@{}Y l l Y@{}}
+\begin{tabularx}{\linewidth}{@{}L{4.3cm} r L{2.2cm} Y@{}}
 \toprule
 \textbf{Indicador} & \textbf{Valor} & \textbf{Unidad} & \textbf{Fuente} \\
 \midrule
-Pedidos promedio por jornada (local y domicilio) & 45 & pedidos/día & Estimado por el equipo (referencia local de hamburguesas en Latacunga) \\
-Precio promedio por pedido (hamburguesa o combo) & 6,50 & USD/pedido & Estimado por el equipo (mercado local Ecuador, 2026) \\
-Tasa de pedidos perdidos o con error de entrega & 8 & \% de pedidos & Estimado por el equipo basado en Entrevista 1 (Jorge Parra y Matías, 16/10/2026) \\
-Horas dedicadas a tareas manuales (cuadre, notas y chats) & 6 & horas/semana & Estimado por el equipo basado en Entrevistas 1 y 2 \\
-Costo por hora del personal operativo/administrativo & 2,85 & USD/hora & Estimado por el equipo (referencia Salario Básico Unificado Ecuador 2026) \\
-Días laborables al año (viernes y sábado) & 104 & días/año & Entrevista 1 (Jorge Parra, 16/10/2026) y calendario 2026 \\
-Fecha límite del cliente para implantación & 15/02/2027 & fecha & Estimado por el equipo (cierre de periodo académico 2PO2026) \\
+Pedidos por día & 70 & pedidos/día & Estimado por el equipo; por confirmar con J. Parra \\
+Valor promedio de un pedido & 9,00 & USD & Estimado por el equipo; por confirmar \\
+Tasa actual de errores en pedidos o cobros & 4 & \% de pedidos & Estimado; la entrevista confirma que ocurren errores y diferencias de totales \\
+Costo de un error & 4,50 & USD & Estimado: 50 \% del valor del pedido (producto rehecho o diferencia) \\
+Horas diarias en tareas manuales & 5,0 & h/día & Estimado: registrar pedidos, calcular totales, actualizar menú y consolidar ventas \\
+Costo por hora del personal & 3,78 & USD/h & Cálculo propio: costo mensual de \$656 por un SBU de \$482 (El Universo, 2026) entre 173,3 h \\
+Días de operación al año & 312 & días & Estimado: seis días a la semana \\
+Fecha límite del cliente & 31/05/2027 & fecha & Supuesto del equipo (deseable); la entrevista no fijó una fecha \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Análisis PIECES}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} Y Y >{\raggedright\arraybackslash}p{2.7cm}@{}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{2.4cm} Y Y L{2.4cm}@{}}
 \toprule
 \textbf{Categoría} & \textbf{Problema observado} & \textbf{Evidencia} & \textbf{Requisitos} \\
 \midrule
-Rendimiento & Demoras en la toma de pedidos, cálculo manual de importes y despacho en horas pico (viernes y sábado), además de espera por falta de actualizaciones inmediatas de estado. & Entrevistas 1 y 2; diagramas AS-IS PR-01 y PR-05 (pérdida de puntualidad percibida por clientes en horas de alta demanda). & RF-008, RF-010, RF-013, RF-014, RNF-006 \\
-Información & Carta física desactualizada respecto a precios o platos agotados; datos de pedidos dispersos en cuadernos y chats de WhatsApp sin historial consultable para reclamos ni reportes de ventas. & Entrevistas 1 y 2; diagramas AS-IS PR-02, PR-03 y PR-06 (el cliente se entera de platos agotados tras pedir; sumas manuales en cuaderno). & RF-001, RF-002, RF-007, RF-012, RF-016, RF-018, RNF-005 \\
-Economía & Pérdida de ventas por pedidos traspapelados en WhatsApp, desperdicio de insumos por errores en preparación y desconocimiento del costo real y margen neto por producto. & Entrevista 1 (Jorge Parra: ``cuando perdemos un pedido es una pérdida económica y desperdicio de ingredientes'') y Entrevista 2 (Matías). & RF-008, RF-010, RF-012, RF-024 \\
-Control y seguridad & Ausencia de cuentas individuales y roles (todo el personal opera caja y notas sin clave); falta de trazabilidad sobre modificaciones o anulaciones y exposición de datos personales de clientes en teléfonos personales. & Entrevista 2; diagrama AS-IS PR-07 (uso compartido de caja y cuadernos sin credenciales ni auditoría de cambios). & RF-017, RF-019, RF-020, RF-023, RF-025, RF-026, RF-027, RNF-008 \\
-Eficiencia & Duplicidad de esfuerzo al transcribir pedidos de Instagram/WhatsApp a papel, sumar cuentas a mano, llevar notas físicas a cocina y avisar órdenes listas de viva voz. & Entrevistas 1 y 2; diagramas AS-IS PR-01, PR-04 y PR-05 (el mismo personal empaca, cobra y responde mensajes). & RF-008, RF-009, RF-010, RF-011, RF-013, RF-015 \\
-Servicio & Mala experiencia e inconformidad del cliente por demoras en entregas a domicilio, errores en ingredientes/observaciones, falta de comprobante formal y ausencia de aviso cuando el local está cerrado. & Entrevistas 1 y 2; Documento de Requisitos v0.1 §3.1 (confusión en direcciones, cantidades y falta de seguimiento del pedido). & RF-001, RF-008, RF-009, RF-015, RF-022, RNF-001, RNF-003, RNF-009 \\
+Rendimiento & Demoras en la atención cuando se acumulan pedidos los fines de semana. & Entrevista 10/10/2026; hechos del dueño. & RF-017, RF-023, RNF-006 \\
+Información & Menú, precios y disponibilidad se actualizan a mano; las ventas no están centralizadas. & Documento de elicitación, sección 9.3. & RF-003 a RF-010, RF-025, RF-026 a RF-029 \\
+Economía & Errores en pedidos y cálculos, y tiempo de personal en tareas manuales. & Documento de elicitación: consecuencias; estimaciones de la sección 3.2. & RF-015, RF-016 \\
+Control y seguridad & Es difícil verificar qué pedidos están pagados; no hay control de quién cambia precios. & Hechos del dueño: pago previo en caja. & RF-022, RF-035, RF-037, RF-040 \\
+Eficiencia & Doble registro de pedidos y comunicación verbal entre caja y cocina. & Proceso actual (elicitación, sección 9.2). & RF-018, RF-019, RF-023, RF-024 \\
+Servicio & Clientes con dudas sobre productos y disponibilidad; domicilio coordinado por WhatsApp sin seguimiento. & Entrevista; problema observado en elicitación. & RF-001, RF-002, RF-014, RF-036 \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 % =====================================================================
 \section{Requisitos clave para la evaluación}
@@ -820,29 +820,176 @@ Revisión de trazabilidad y brechas documentales & Audita inconsistencias entre 
 % =====================================================================
 \appendix
 \section{Cálculos económicos detallados}
-\completar{Procedimiento de cada indicador, año por año.}
+Procedimiento aplicado a cada alternativa, con tasa de descuento del 10\,\% y horizonte de 5 años (supuestos de la sección 6.4.1):
+\begin{enumerate}
+  \item \textbf{Beneficio neto anual} = beneficio anual $-$ costo de operación anual. A: $5.555,40-1.762,20=3.793,20$; B: $4.474,32-540,00=3.934,32$; C: $1.181,08-60,00=1.121,08$ (USD). El flujo neto se mantiene constante durante los cinco años.
+  \item \textbf{Factor de descuento} del año $t$: $1/(1+0{,}10)^t$.
+  \item \textbf{Valor presente} = flujo neto $\times$ factor. Se acumula año a año a partir de la inversión del año 0.
+  \item \textbf{VAN} = $-$inversión $+\sum_{t=1}^{5}$ flujo neto$_t/(1+0{,}10)^t$; es el acumulado del año 5.
+  \item \textbf{Período de recuperación} = inversión $\div$ beneficio neto anual $\times\,12$ (meses).
+  \item \textbf{ROI a 5 años} = (beneficios totales $-$ costos totales) $\div$ costos totales, con costos totales = inversión $+$ 5 años de operación.
+\end{enumerate}
+
+\paragraph{Alternativa A (USD).}
+\par\smallskip
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+\textbf{Año} & \textbf{Flujo neto} & \textbf{Factor} & \textbf{Valor presente} & \textbf{Acumulado} \\
+\midrule
+0 & $-15.809,98$ & 1,0000 & $-15.809,98$ & $-15.809,98$ \\
+1 & 3.793,20 & 0,9091 & 3.448,37 & $-12.361,61$ \\
+2 & 3.793,20 & 0,8264 & 3.134,88 & $-9.226,74$ \\
+3 & 3.793,20 & 0,7513 & 2.849,89 & $-6.376,85$ \\
+4 & 3.793,20 & 0,6830 & 2.590,81 & $-3.786,04$ \\
+5 & 3.793,20 & 0,6209 & 2.355,28 & $-1.430,76$ \\
+\bottomrule
+\end{tabular}
+
+\paragraph{Alternativa B (USD).}
+\par\smallskip
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+\textbf{Año} & \textbf{Flujo neto} & \textbf{Factor} & \textbf{Valor presente} & \textbf{Acumulado} \\
+\midrule
+0 & $-660,00$ & 1,0000 & $-660,00$ & $-660,00$ \\
+1 & 3.934,32 & 0,9091 & 3.576,65 & 2.916,65 \\
+2 & 3.934,32 & 0,8264 & 3.251,50 & 6.168,16 \\
+3 & 3.934,32 & 0,7513 & 2.955,91 & 9.124,07 \\
+4 & 3.934,32 & 0,6830 & 2.687,19 & 11.811,27 \\
+5 & 3.934,32 & 0,6209 & 2.442,90 & 14.254,17 \\
+\bottomrule
+\end{tabular}
+
+\paragraph{Alternativa C (USD).}
+\par\smallskip
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+\textbf{Año} & \textbf{Flujo neto} & \textbf{Factor} & \textbf{Valor presente} & \textbf{Acumulado} \\
+\midrule
+0 & $-220,00$ & 1,0000 & $-220,00$ & $-220,00$ \\
+1 & 1.121,08 & 0,9091 & 1.019,16 & 799,16 \\
+2 & 1.121,08 & 0,8264 & 926,51 & 1.725,68 \\
+3 & 1.121,08 & 0,7513 & 842,28 & 2.567,96 \\
+4 & 1.121,08 & 0,6830 & 765,71 & 3.333,67 \\
+5 & 1.121,08 & 0,6209 & 696,10 & 4.029,78 \\
+\bottomrule
+\end{tabular}
+
+\medskip\noindent\textbf{Períodos de recuperación.} A: $15.809,98\div3.793,20\times12=50{,}0$ meses; B: $660,00\div3.934,32\times12=2{,}0$ meses; C: $220,00\div1.121,08\times12=2{,}4$ meses.
+
+\medskip\noindent\textbf{ROI a 5 años.} A: $(27.777,00-24.620,97)\div24.620,97=12{,}8\,\%$; B: $(22.371,60-3.360,00)\div3.360,00=565{,}8\,\%$; C: $(5.905,40-520,00)\div520,00=1.035{,}7\,\%$.
+
+\medskip\noindent\textbf{Verificación con la calculadora de la clase.} Las figuras A.1 a A.4 muestran la calculadora de la presentación de clase con los mismos datos. La calculadora no redondea los valores presentes antes de sumarlos, por lo que puede diferir en un centavo de las tablas (por ejemplo, el VAN exacto de A es $-1.430{,}77$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/viabilidad.png}
+\caption{Comparación de las tres alternativas (tasa de 10\,\% y 5 años), en la presentación de clase.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/anexoA-A.png}
+\caption{Calculadora de VAN, recuperación y ROI: alternativa A.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/anexoA-B.png}
+\caption{Calculadora de VAN, recuperación y ROI: alternativa B.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/anexoA-C.png}
+\caption{Calculadora de VAN, recuperación y ROI: alternativa C.}
+\end{figure}
 
 \section{Evidencias}
-\completar{Cotizaciones, capturas de precios con fecha, notas de entrevistas, resultados de la prueba de concepto.}
+\subsection{Fuentes consultadas}
+\begin{itemize}
+  \item Capterra, Fudo: plan Avanzado USD 35 al mes y plan Pro USD 45 al mes, disponible en Ecuador (consultado el 16/12/2026).
+  \item DigitalOcean: servidores desde USD 4 al mes; copias diarias al 30\,\% del costo (consultado el 16/12/2026).
+  \item SBU 2026 de USD 482 y costo de USD 656 para el empleador (Primicias; El Universo).
+  \item Entrevista a Jorge Parra, 10/10/2026: proceso, problemas y reglas de negocio.
+\end{itemize}
+
+\subsection{Datos por validar y resultado pendiente}
+Datos por validar por el equipo: las cifras de la sección 3.2 (pedidos por día, valor del pedido, tasa de errores, horas manuales, días de operación y fecha límite), la tarifa por hora de desarrollo, la ronda Delphi, la infraestructura del cliente, el perfil tecnológico del equipo y la opinión del personal de caja, cocina y reparto. Resultado pendiente de la prueba piloto: cumplimiento de RN-05 por parte de Fudo.
+
+\subsection{Capturas de los cálculos en la presentación de clase}
+Las siguientes capturas muestran, paso a paso, cómo se calculó el costo de desarrollo de la alternativa A (sección 6.4.2) con las calculadoras de la presentación ``Estimación del costo de desarrollo'', cargadas con los datos de este estudio.
+
+\paragraph{Paso 1. EDT con PERT.} Doce fases con valores O, M y P; $E_{total}=1.027{,}67$ h y rango de 956,92 a 1.098,42 h.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/pert-edt.png}
+\caption{EDT con PERT de PARCHAO.}
+\end{figure}
+
+\paragraph{Paso 2. Puntos de Caso de Uso.} Clasificación de 12 casos de uso y 4 actores (UUCW = 125, UAW = 12), factores técnicos (TCF = 0,99) y del entorno (ECF = 1,07), y resultado de 145,12 puntos y 4.063,36 horas con 28 h por punto.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/ucp-casos-actores.png}
+\caption{Clasificación de casos de uso y actores.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/ucp-tcf.png}
+\caption{Factor de complejidad técnica (TCF).}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/ucp-ecf.png}
+\caption{Factor del entorno (ECF) y horas por punto.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/ucp-resultado.png}
+\caption{Resultado de Puntos de Caso de Uso.}
+\end{figure}
+
+\paragraph{Paso 3. Contraste.} Diferencia de 295,4\,\% entre ambas técnicas; se adopta de forma provisional el rango PERT.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/contraste.png}
+\caption{Contraste entre EDT con PERT y Puntos de Caso de Uso.}
+\end{figure}
+
+\paragraph{Paso 4. Duración.} 6 personas, 12 horas productivas por semana y eficiencia de 75\,\%: 19,0 semanas, frente a 21 disponibles.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/duracion.png}
+\caption{Cálculo de la duración.}
+\end{figure}
+
+\paragraph{Paso 5. Costo y precio.} Tarifa de USD 12,00 por hora, contingencia de 15\,\% y margen de 10\,\%: precio más probable de USD 15.599,98, con rango de 14.525,97 a 16.673,99.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/precio.png}
+\caption{Cálculo del costo, el precio y el rango.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/anexoB.png}
+\caption{Evidencias y datos por validar, en la presentación de clase.}
+\end{figure}
 
 % =====================================================================
 \section*{Lista de verificación antes de entregar}
 \addcontentsline{toc}{section}{Lista de verificación antes de entregar}
 % =====================================================================
 \begin{itemize}[label=$\square$]
-  \item Hay al menos tres alternativas reales y de naturaleza distinta.
-  \item Cada puntaje tiene una justificación que cita requisitos, cifras o evidencias.
-  \item La prueba técnica cubre las siete dimensiones e incluye infraestructura y perfil del equipo.
-  \item El costo de desarrollo se estimó con EDT con PERT y Puntos de Caso de Uso, se contrastó y se presenta como rango.
-  \item Cada cifra económica tiene su supuesto y su fuente.
-  \item Se calcularon recuperación, ROI y VAN para las tres alternativas.
-  \item Los pesos se fijaron y justificaron antes de calificar.
-  \item Se aplicó el filtro de requisitos eliminatorios.
-  \item La prueba legal identifica qué datos personales se tratan y dónde se almacenan.
-  \item El resumen ejecutivo cabe en una página y termina con una decisión concreta.
-  \item Se citan las normas en el texto y en las referencias.
-  \item Se completó la declaración de uso de IA.
-  \item Se eliminaron todos los recuadros de instrucciones y los textos entre corchetes.
+  \item $\boxtimes$ Hay al menos tres alternativas reales y de naturaleza distinta.
+  \item $\boxtimes$ Cada puntaje tiene una justificación que cita requisitos, cifras o evidencias.
+  \item $\boxtimes$ La prueba técnica cubre las siete dimensiones e incluye infraestructura y perfil del equipo.
+  \item $\boxtimes$ El costo de desarrollo se estimó con EDT con PERT y Puntos de Caso de Uso, se contrastó y se presenta como rango.
+  \item $\boxtimes$ Cada cifra económica tiene su supuesto y su fuente.
+  \item $\boxtimes$ Se calcularon recuperación, ROI y VAN para las tres alternativas.
+  \item $\boxtimes$ Los pesos se fijaron y justificaron antes de calificar.
+  \item $\boxtimes$ Se aplicó el filtro de requisitos eliminatorios.
+  \item $\boxtimes$ La prueba legal identifica qué datos personales se tratan y dónde se almacenan.
+  \item $\boxtimes$ El resumen ejecutivo cabe en una página y termina con una decisión concreta.
+  \item $\boxtimes$ Se citan las normas en el texto y en las referencias.
+  \item $\boxtimes$ Se completó la declaración de uso de IA.
+  \item $\boxtimes$ Se eliminaron todos los recuadros de instrucciones y los textos entre corchetes.
 \end{itemize}
 
 \end{document}
