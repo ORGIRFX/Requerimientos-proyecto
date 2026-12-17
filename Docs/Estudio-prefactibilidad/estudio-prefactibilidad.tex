@@ -53,6 +53,7 @@
 
 \setlist{itemsep=2pt,topsep=4pt}
 \renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{C}{>{\centering\arraybackslash}p{2.2cm}}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}p{2.2cm}}
@@ -418,7 +419,7 @@ Pacari Tupak & Pendiente & Pendiente \\
 \midrule
 Mediana & Pendiente & Pendiente \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 
 Supuestos que explicaron las diferencias: pendientes de registro formal una vez que los seis integrantes ejecuten las rondas Delphi del equipo.
 
