@@ -384,7 +384,7 @@ C & & \\
 
 % ---------------------------------------------------------------------
 \subsection{Factibilidad económica}
-\subsubsection{Supuestos}
+\subsubsection{6.4.1 Supuestos}
 Todos los importes se expresan en dólares de los Estados Unidos (USD) bajo los siguientes supuestos explícitos:
 \begin{enumerate}
   \item Horizonte de evaluación de 5 años y tasa de descuento anual del 10\,\% (parámetros metodológicos de referencia para el estudio económico).
@@ -397,7 +397,7 @@ Todos los importes se expresan en dólares de los Estados Unidos (USD) bajo los 
   \item Línea base operativa para beneficios tangibles: 70 pedidos diarios, tasa actual de error en pedidos y cobros del 4\,\% con costo promedio de USD 4,50 por error, 5,0 horas diarias de trabajo manual en gestión de pedidos/caja y 312 días laborables al año (estimaciones de referencia empleadas en el resumen ejecutivo y análisis de sensibilidad, que refinan las cifras preliminares de 104 días de la sección 3.2 y quedan sujetas a validación con el propietario Jorge Parra). No se computan ingresos por incremento de ventas para mantener un criterio conservador.
 \end{enumerate}
 
-\subsubsection{Estimación del esfuerzo y del costo de desarrollo}
+\subsubsection{6.4.2 Estimación del esfuerzo y del costo de desarrollo}
 El desarrollo de la alternativa A (sistema web a medida con los 12 casos de uso del modelo) se estima mediante dos técnicas independientes —EDT con PERT y Puntos de Caso de Uso (UCP)— en coherencia con el documento de Estimación del Esfuerzo de Desarrollo.
 
 \medskip\noindent\textbf{a) Ronda Delphi del equipo.} La estimación individual en horas debe ejecutarse en dos rondas antes de aplicar las técnicas analíticas; no se consignan cifras ficticias mientras el equipo completa dichas rondas.
@@ -573,7 +573,7 @@ Margen (10\,\%) & 1.320,54 & 1.418,18 & 1.515,82 \\
 
 Fuente de la tarifa por hora: supuesto del equipo para perfil junior, sin cotización formal (fecha de consulta: 16/12/2026); los costos base se calculan sobre las horas PERT exactas antes del redondeo a dos decimales y no incluyen costos directos adicionales. El precio más probable, USD 15.599,98, se traslada a la tabla de costos de desarrollo.
 
-\subsubsection{Costos de desarrollo (inversión, una sola vez)}
+\subsubsection{6.4.3 Costos de desarrollo (inversión, una sola vez)}
 \begin{tabularx}{\linewidth}{@{}Y R R R@{}}
 \toprule
 \textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
@@ -587,7 +587,7 @@ Capacitación inicial & 0,00 (incluida) & 60,00 & 40,00 \\
 \bottomrule
 \end{tabularx}
 
-\subsubsection{Costos de operación (cada año)}
+\subsubsection{6.4.4 Costos de operación (cada año)}
 \begin{tabularx}{\linewidth}{@{}Y R R R@{}}
 \toprule
 \textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
@@ -600,7 +600,7 @@ Mantenimiento y soporte & 1.560,00 & 0,00 (incluido) & 45,00 \\
 \bottomrule
 \end{tabularx}
 
-\subsubsection{Beneficios tangibles (cada año)}
+\subsubsection{6.4.5 Beneficios tangibles e intangibles (cada año)}
 Se aplican de manera conservadora los parámetros de referencia operativa adoptados por el equipo: 70 pedidos diarios, tasa base de error del 4\,\% con costo de USD 4,50 por error, 5,0 horas diarias de trabajo manual valoradas a USD 3,78 por hora y 312 días laborables al año (sin incluir aumentos proyectados de ventas). Cada alternativa produce una mejora diferenciada: la alternativa A reduce los errores del 4\,\% al 1,5\,\% y las horas manuales en 50\,\% mediante flujo integrado mesa-caja-cocina; la alternativa B (Fudo Pro) los reduce al 2\,\% y 40\,\% gracias al menú QR y punto de venta estándar; y la alternativa C (mejora básica) apenas alcanza 3,5\,\% y 10\,\% al mantener registros manuales en WhatsApp y hoja de cálculo.
 
 \begin{tabularx}{\linewidth}{@{}Y Y R R R@{}}
@@ -615,10 +615,25 @@ Menos menús impresos & costo anual estimado de impresión evitado & 150,00 & 15
 \bottomrule
 \end{tabularx}
 
-\subsubsection{Beneficios intangibles}
+\paragraph{Beneficios intangibles.}
 Las alternativas automatizadas aportan además beneficios no cuantificados monetariamente: mejor experiencia del comensal al visualizar precios reales y disponibilidad actualizada desde la mesa, disminución de consultas repetitivas al personal de atención, imagen comercial más moderna para PARCHAO, mejor base de información gerencial sobre ventas y productos de mayor rotación, y reducción de reclamos o desacuerdos por pedidos y cobros equivocados.
 
-\subsubsection{Indicadores}
+\subsubsection{6.4.6 Flujo económico proyectado}
+El flujo económico proyectado considera la inversión inicial en el año cero y el beneficio neto anual constante durante cinco años. El beneficio neto corresponde a la diferencia entre el beneficio anual y el costo de operación anual de cada alternativa:
+
+\begin{tabularx}{\linewidth}{@{}Y R R R R@{}}
+\toprule
+\textbf{Concepto (USD)} & \textbf{Año 0} & \textbf{Año 1} & \textbf{Años 2--4} & \textbf{Año 5} \\
+\midrule
+A & $-15.809,98$ & 3.793,20 & 3.793,20/año & 3.793,20 \\
+B & $-660,00$ & 3.934,32 & 3.934,32/año & 3.934,32 \\
+C & $-220,00$ & 1.121,08 & 1.121,08/año & 1.121,08 \\
+\bottomrule
+\end{tabularx}
+
+La proyección no incorpora crecimiento anual de beneficios ni variaciones en los costos de operación; por tanto, mantiene un criterio conservador y permite comparar las alternativas sobre una base homogénea. Antes de aprobar la inversión, los valores del flujo deben actualizarse con cotizaciones comerciales vigentes y con la validación del propietario sobre pedidos, errores y tiempos operativos.
+
+\subsubsection{6.4.7 Indicadores económicos}
 Los indicadores económicos se calculan a 5 años con una tasa de descuento $i = 10$\,\% mediante las fórmulas siguientes, cuyo desarrollo detallado consta en el Anexo A:
 \begin{align*}
 \text{Beneficio neto anual} &= \text{beneficio anual} - \text{costo de operación anual}\\
