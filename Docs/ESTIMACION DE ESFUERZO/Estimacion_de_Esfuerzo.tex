@@ -486,57 +486,48 @@ CU-12 & Gestionar copias de seguridad & 2 & 2 & Generar y restaurar copia; copia
 \end{tabularx}}
 
 \subsection{Paso 2. Peso de los actores (UAW)}
-\instruccion{Clasifique cada actor. \textbf{Simple} = 1: sistema externo que se comunica mediante una API. \textbf{Medio} = 2: sistema externo que se comunica por protocolo, archivo o base de datos. \textbf{Complejo} = 3: persona que usa una interfaz gráfica.}
-\ejemplo{Recepcionista, fisioterapeuta y propietaria: complejos (3 cada uno). API de WhatsApp Business: simple (1). UAW = 10. El paciente no es actor porque no usa el sistema directamente.}
+Los cuatro actores son personas que usan una interfaz gráfica, por lo que todos son complejos. No hay sistemas externos.
 
 \begin{tabularx}{\linewidth}{@{}Y L{3cm} R@{}}
 \toprule
 \textbf{Actor} & \textbf{Clase} & \textbf{Peso} \\
 \midrule
-\completar{Actor} & & \\
+Cliente & Complejo & 3 \\
+Dueño o propietario (incluye cocina) & Complejo & 3 \\
+Personal de caja & Complejo & 3 \\
+Repartidor & Complejo & 3 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{UAW}} & \\
+\multicolumn{2}{@{}r}{\textbf{UAW}} & \textbf{12} \\
 \bottomrule
 \end{tabularx}
 
-\medskip
-\[
-UUCP = UUCW + UAW = \completar{\;\;} + \completar{\;\;} = \completar{\;\;}
-\]
+$$UUCP = UUCW + UAW = 125 + 12 = 137$$
 
 \subsection{Paso 3. Factor de complejidad técnica (TCF)}
-\instruccion{Califique cada factor de 0 (sin influencia) a 5 (influencia esencial). Resultado = peso $\times$ calificación. Cada calificación se justifica con un requisito (ID) o una característica del sistema.
-\[
-TCF = 0{,}6 + 0{,}01 \times \sum(\text{peso} \times \text{calificación})
-\]}
-\ejemplo{T11 Seguridad especial: calificación 3, porque el sistema trata datos de salud y exige roles y consentimiento (RNF-01, RN-01). Suma de los 13 factores del caso: 28; $TCF = 0{,}6 + 0{,}01 \times 28 = 0{,}88$.}
-
-\begin{longtable}{@{}L{4.3cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} L{4.2cm}@{}}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L{3.3cm} r r r Y@{}}
 \toprule
-\textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
+\textbf{Factor} & \textbf{Descripción} & \textbf{Peso} & \textbf{Calif.} & \textbf{Result.} & \textbf{Justificación} \\
 \midrule
-\endhead
-T1 Sistema distribuido & 2 & & & \\
-T2 Objetivos de rendimiento & 1 & & & \\
-T3 Eficiencia para el usuario final & 1 & & & \\
-T4 Procesamiento interno complejo & 1 & & & \\
-T5 Código reutilizable & 1 & & & \\
-T6 Facilidad de instalación & 0,5 & & & \\
-T7 Facilidad de uso & 0,5 & & & \\
-T8 Portabilidad & 2 & & & \\
-T9 Facilidad de cambio & 1 & & & \\
-T10 Concurrencia & 1 & & & \\
-T11 Seguridad especial & 1 & & & \\
-T12 Acceso directo de terceros & 1 & & & \\
-T13 Capacitación especial & 1 & & & \\
+T1 & Sistema distribuido & 2,0 & 3 & 6,0 & Aplicación web usada desde celulares de clientes y equipos de caja y cocina (RF-001, RF-018, RF-023). \\
+T2 & Objetivos de rendimiento & 1,0 & 3 & 3,0 & El estado de un pedido debe verse en máximo 3 segundos (RNF-006). \\
+T3 & Eficiencia para el usuario final & 1,0 & 3 & 3,0 & Máximo 3 toques hasta ver los productos (RNF-001) y datos conservados ante errores (RF-041). \\
+T4 & Procesamiento interno complejo & 1,0 & 2 & 2,0 & Cálculo de totales, validación de pagos y reglas de anulación (RF-015, RF-022, RF-021). \\
+T5 & Código reutilizable & 1,0 & 2 & 2,0 & Código organizado en módulos diferenciados (RNF-007). \\
+T6 & Facilidad de instalación & 0,5 & 2 & 1,0 & Sistema web: no se instala en los equipos; solo requiere navegador. \\
+T7 & Facilidad de uso & 0,5 & 4 & 2,0 & El personal necesita una herramienta sencilla de aprender (documento de hechos y supuestos) y mensajes claros (RNF-009). \\
+T8 & Portabilidad & 2,0 & 3 & 6,0 & Debe funcionar en Chrome y Edge, en celular y computadora (RNF-002, RNF-003). \\
+T9 & Facilidad de cambio & 1,0 & 3 & 3,0 & Cambios de precio o descripción sin afectar otros datos (RF-011) y módulos separados (RNF-007). \\
+T10 & Concurrencia & 1,0 & 4 & 4,0 & Muchos pedidos simultáneos los fines de semana y prevención de duplicados (RF-016, RF-022). \\
+T11 & Seguridad especial & 1,0 & 4 & 4,0 & Credenciales, roles y protección de datos personales (RNF-008, RF-035, RF-040). \\
+T12 & Acceso directo de terceros & 1,0 & 1 & 1,0 & Los clientes consultan el menú por QR sin cuenta; no hay integración con terceros. \\
+T13 & Capacitación especial & 1,0 & 2 & 2,0 & Capacitación breve para caja, cocina y repartidor, con manual de usuario. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma}} & & \\
+\multicolumn{4}{@{}l}{\textbf{Suma}} & \textbf{39,0} & \\
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
-\[
-TCF = 0{,}6 + 0{,}01 \times \completar{\;\;} = \completar{\;\;}
-\]
+$$TCF = 0{,}6 + 0{,}01 \times 39{,}0 = 0{,}99$$
 
 \subsection{Paso 4. Factor del entorno (ECF)}
 Se evalúan de 0 a 5 los ocho factores ambientales que describen la experiencia y condiciones del equipo de desarrollo. Los factores E7 y E8 poseen peso negativo porque incrementan el riesgo operativo cuando tienen calificación alta.
