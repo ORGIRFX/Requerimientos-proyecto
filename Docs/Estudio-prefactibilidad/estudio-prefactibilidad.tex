@@ -597,27 +597,25 @@ VAN al \completar{i}\,\% (USD) & & & \\
 
 % ---------------------------------------------------------------------
 \subsection{Factibilidad legal}
-\instruccion{Identifique las normas que aplican y los riesgos de cada alternativa. No se requiere una interpretación jurídica, sino identificar obligaciones y riesgos; verifique siempre en la fuente oficial vigente.}
+El sistema tratará datos personales de los clientes y del personal de PARCHAO, por lo que las alternativas deben cumplir con la Ley Orgánica de Protección de Datos Personales (LOPDP) y su Reglamento General. También se deben revisar las condiciones de uso de los proveedores y las obligaciones tributarias aplicables al negocio.
 
 \subsubsection{Datos personales}
-\instruccion{¿Qué datos personales trata el sistema? ¿Hay datos sensibles (salud, por ejemplo)? ¿Dónde se almacenarán en cada alternativa (país y proveedor)? ¿Cómo se obtendrá el consentimiento? ¿Hay transferencia internacional? ¿Qué medidas de seguridad se aplicarán?}
-\completar{Análisis.}
+El sistema trata nombre, teléfono y dirección de entrega de los clientes a domicilio, y datos de acceso del personal. No hay datos sensibles como salud. El responsable del tratamiento es PARCHAO, que debe informar la finalidad y obtener el consentimiento del cliente al confirmar un pedido a domicilio. En A los datos quedarían en un servidor virtual contratado (probablemente fuera de Ecuador, lo que implica transferencia internacional que debe cubrirse por contrato). En B quedan en los servidores del proveedor, también fuera de Ecuador (por verificar). En C quedan en servicios de Google y Meta. Medidas: acceso por roles, HTTPS, copias de seguridad y restricción de datos personales (RF-035, RF-038, RF-040).
 
 \subsubsection{Licencias, contratos y propiedad}
-\instruccion{Licencias de cada componente o producto y si permiten el uso previsto; contrato con el proveedor (SLA, exportación de datos al terminar); propiedad del código fuente y de los datos.}
-\completar{Análisis.}
+En A el código fuente y los datos serían del cliente y las librerías serían de licencia libre. En B el software es del proveedor y PARCHAO solo adquiere el derecho de uso; debe revisarse el contrato de suscripción, la disponibilidad de exportar los datos al terminar y el nivel de servicio. En C se aceptan las condiciones de uso de Google y Meta. Los términos de cada proveedor deben revisarse en su fuente oficial antes de contratar.
 
 \subsubsection{Normativa del sector}
-\completar{Normas propias del sector del cliente (salud, tributaria, financiera, educativa, etc.).}
+Como negocio de alimentos y bebidas, PARCHAO debe emitir comprobantes de venta electrónicos según la normativa del SRI y mantener sus permisos de funcionamiento vigentes. El sistema no factura, por lo que PARCHAO debe seguir usando su método actual de facturación; la integración con facturación electrónica queda para una fase posterior. Esta información debe verificarse en la fuente oficial vigente.
 
 \subsubsection{Resultado}
 \begin{tabularx}{\linewidth}{@{}l c Y@{}}
 \toprule
 \textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
 \midrule
-A & & \\
-B & & \\
-C & & \\
+A & 4 & Datos y código bajo control del cliente; la transferencia internacional se cubre por contrato y la LOPDP se atiende con RF-040. \\
+B & 3 & Datos en el proveedor fuera de Ecuador y licencia de uso, no de propiedad; requiere revisar contrato y exportación de datos. \\
+C & 3 & Datos en servicios de Google y Meta sin control de acceso por roles; cumple solo con cláusulas genéricas. \\
 \bottomrule
 \end{tabularx}
 
@@ -625,38 +623,42 @@ C & & \\
 \section{Matriz de análisis de factibilidad}
 % =====================================================================
 \subsection{Pesos de cada prueba}
-\instruccion{Fije los pesos \textbf{antes} de calificar y justifíquelos según lo que más importa al cliente. Deben sumar 100\,\%. Sugerencia de partida: técnica 30\,\%, operativa 25\,\%, económica 20\,\%, cronograma 15\,\%, legal 10\,\%.}
-\completar{Justificación de los pesos.}
+Los pesos se fijaron antes de calificar. Se dio más peso a la técnica (30\,\%) porque la mayor incertidumbre está en la capacidad del equipo; a la operativa (25\,\%), porque el propietario necesita que el personal adopte la herramienta; a la económica (20\,\%), porque PARCHAO es un negocio pequeño; al cronograma (15\,\%) y a lo legal (10\,\%). Suman 100\,\%.
 
 \subsection{Filtro de requisitos eliminatorios}
 \begin{tabularx}{\linewidth}{@{}Y C C C@{}}
 \toprule
 \textbf{Requisito eliminatorio} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-\completar{ID y descripción} & \completar{Sí/No} & & \\
+RF-014 Pedido desde el celular, local o domicilio & Sí & Sí & Sí \\
+RN-01, RN-05 Pago confirmado antes de preparar & Sí & Sí (por verificar en piloto) & No \\
+RF-003 a RF-010 Administrar menú y precios & Sí & Sí & Sí \\
+RF-035 Control de acceso por roles & Sí & Sí & No \\
+\midrule
+\textbf{Supera el filtro} & Sí & Sí & No: descartada \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Matriz ponderada}
-\instruccion{Puntaje ponderado de cada alternativa $= \sum (\text{peso} \times \text{puntaje})$. Las alternativas que no superan el filtro se marcan como descartadas.}
 \begin{tabularx}{\linewidth}{@{}Y C C C C@{}}
 \toprule
 \textbf{Prueba} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Operativa & & & & \\
-Técnica & & & & \\
-Económica & & & & \\
-Cronograma & & & & \\
-Legal & & & & \\
+Operativa & 25\,\% & 5 & 4 & 2 \\
+Técnica & 30\,\% & 3 & 4 & 3 \\
+Económica & 20\,\% & 2 & 5 & 4 \\
+Cronograma & 15\,\% & 3 & 5 & 5 \\
+Legal & 10\,\% & 4 & 3 & 3 \\
 \midrule
-\textbf{Total ponderado (sobre 5)} & 100\,\% & & & \\
-\textbf{Supera el filtro de eliminatorios} & & & & \\
+\textbf{Total ponderado (sobre 5)} & 100\,\% & 3,40 & 4,25 & 3,25 \\
+\textbf{Supera el filtro de eliminatorios} & & Sí & Sí & No \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Análisis de sensibilidad}
-\instruccion{Si la diferencia entre las dos mejores alternativas es menor a 0,3 puntos, pruebe otra distribución de pesos razonable y diga si la recomendación cambia.}
-\completar{Análisis de sensibilidad.}
+La diferencia entre las dos mejores alternativas es de 0,85 puntos, mayor que 0,3. Aun así, se probó otra distribución: operativa 35\,\%, técnica 30\,\%, económica 10\,\%, cronograma 10\,\% y legal 15\,\%. Resultado: A 3,75, B 4,05 y C 2,95. La recomendación no cambia.
+
+Dos escenarios adicionales sobre A. Primero, A se vuelve rentable solo si su inversión baja a unos USD 14.379 (VAN igual a cero), cerca de un 9\,\% menos que los USD 15.809,98 calculados. Segundo, si se usara la estimación de Puntos de Caso de Uso (4.063,36 h), el precio sería de unos USD 61.682 y el mantenimiento anual de USD 6.168 superaría el beneficio anual de USD 5.555,40; A no sería viable bajo ningún peso razonable.
 
 % =====================================================================
 \section{Propuesta del sistema}
