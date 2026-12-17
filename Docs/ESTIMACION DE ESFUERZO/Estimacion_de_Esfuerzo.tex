@@ -113,7 +113,7 @@ Fecha: & \fecha \\
 \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
 \midrule
 0.1 & \completar{15/12/2026} & \completar{Alexander Manobanda} & Primera versión de la estimación & \completar{FX01-26} \\
- & & & & \\
+0.2 & 16/12/2026 & Alexis Guamán & Desarrollo de UCP parte 2: factor de entorno (ECF), horas por punto y esfuerzo total (secciones 5.4, 5.5 y 5.6) & FX01-31 \\
 \bottomrule
 \end{tabularx}
 
@@ -370,73 +370,67 @@ TCF = 0{,}6 + 0{,}01 \times \completar{\;\;} = \completar{\;\;}
 \]
 
 \subsection{Paso 4. Factor del entorno (ECF)}
-\instruccion{Califique de 0 a 5 los factores del equipo que construiría el sistema. Sea realista: sobrevalorar al equipo reduce artificialmente el resultado. E7 y E8 tienen peso negativo.
+Se evalúan de 0 a 5 los ocho factores ambientales que describen la experiencia y condiciones del equipo de desarrollo. Los factores E7 y E8 poseen peso negativo porque incrementan el riesgo operativo cuando tienen calificación alta.
 \[
 ECF = 1{,}4 - 0{,}03 \times \sum(\text{peso} \times \text{calificación})
-\]}
-\ejemplo{E2 Experiencia en el dominio: calificación 2, porque es el primer sistema del equipo en el área de salud. Suma de los 8 factores del caso: 18; $ECF = 1{,}4 - 0{,}03 \times 18 = 0{,}86$.}
+\]
 
 \begin{longtable}{@{}L{4.3cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} L{4.2cm}@{}}
 \toprule
 \textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
 \midrule
 \endhead
-E1 Familiaridad con el proceso de desarrollo & 1,5 & & & \\
-E2 Experiencia en el dominio & 0,5 & & & \\
-E3 Experiencia en orientación a objetos & 1 & & & \\
-E4 Capacidad del analista líder & 0,5 & & & \\
-E5 Motivación & 1 & & & \\
-E6 Estabilidad de los requisitos & 2 & & & \\
-E7 Personal a medio tiempo & $-1$ & & & \\
-E8 Dificultad del lenguaje & $-1$ & & & \\
+E1 Familiaridad con el proceso de desarrollo & 1,5 & 3 & 4,5 & El equipo maneja prácticas básicas de Scrum y GitHub de forma académica. \\
+E2 Experiencia en el dominio & 0,5 & 2 & 1,0 & Primer proyecto del grupo orientado a la operación integral de un restaurante. \\
+E3 Experiencia en orientación a objetos & 1 & 3 & 3,0 & Conocimientos intermedios de programación y diseño OO de cursos previos. \\
+E4 Capacidad del analista líder & 0,5 & 3 & 1,5 & Capacidad estándar de análisis, modelado de requisitos y coordinación estudiantil. \\
+E5 Motivación & 1 & 3 & 3,0 & Compromiso regular y constante para completar el proyecto integrador. \\
+E6 Estabilidad de los requisitos & 2 & 2 & 4,0 & Existen reglas operativas de inventario y menús sujetas a validación con el dueño. \\
+E7 Personal a medio tiempo & $-1$ & 4 & $-4,0$ & Estudiantes con dedicación parcial compartida con otras materias del semestre. \\
+E8 Dificultad del lenguaje & $-1$ & 2 & $-2,0$ & Pila web estándar (HTML, CSS, JS, PHP y MySQL) de complejidad accesible. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma}} & & \\
+\multicolumn{3}{@{}l}{\textbf{Suma} ($EFactor$)} & 11,0 & \\
 \bottomrule
 \end{longtable}
 
 \[
-ECF = 1{,}4 - 0{,}03 \times \completar{\;\;} = \completar{\;\;}
+ECF = 1{,}4 - 0{,}03 \times 11{,}0 = 1{,}07
 \]
 
 \subsection{Horas por punto}
-\instruccion{Regla de Schneider y Winters: cuente los factores E1 a E6 con calificación \textbf{menor a 3} y los factores E7 y E8 con calificación \textbf{mayor a 3}. Hasta 2 factores: 20 h por punto; 3 o 4: 28 h; 5 o más: 36 h.}
-\ejemplo{Solo E2 tiene calificación menor a 3; E7 y E8 no superan 3. Factores desfavorables: 1 $\Rightarrow$ 20 h por punto.}
+De acuerdo con la regla de Schneider y Winters, se cuentan los factores E1 a E6 con calificación menor a 3 y los factores E7 y E8 con calificación mayor a 3. Con 3 factores desfavorables en total (E2, E6 y E7), corresponden 28 horas por punto de caso de uso.
 
 \begin{tabularx}{\linewidth}{@{}Y R@{}}
 \toprule
 \textbf{Concepto} & \textbf{Valor} \\
 \midrule
-Factores E1--E6 con calificación menor a 3 & \\
-Factores E7--E8 con calificación mayor a 3 & \\
-\textbf{Total de factores desfavorables} & \\
-\textbf{Horas por punto} & \\
+Factores E1--E6 con calificación menor a 3 (E2, E6) & 2 \\
+Factores E7--E8 con calificación mayor a 3 (E7) & 1 \\
+\textbf{Total de factores desfavorables} & 3 \\
+\textbf{Horas por punto} & 28 \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Paso 5. Resultado: puntos y esfuerzo}
-\instruccion{Calcule los puntos de caso de uso ajustados y el esfuerzo. Muestre el reemplazo de valores en cada fórmula.
-\[
-UCP = UUCP \times TCF \times ECF \qquad \text{Esfuerzo} = UCP \times \text{horas por punto}
-\]}
-\ejemplo{$UCP = 80 \times 0{,}88 \times 0{,}86 = 60{,}54$ puntos. \; Esfuerzo $= 60{,}54 \times 20 = 1.210{,}88$ h.}
+Sustituyendo los componentes previamente calculados ($UUCW = 125$, $UAW = 12$, $UUCP = 137$, $TCF = 0{,}99$ y $ECF = 1{,}07$) y aplicando la productividad de 28 horas por punto se obtiene el esfuerzo total estimado mediante UCP:
 
 \begin{align*}
-UCP &= \completar{\;UUCP\;} \times \completar{\;TCF\;} \times \completar{\;ECF\;} = \completar{\;\;} \text{ puntos}\\
-\text{Esfuerzo} &= \completar{\;UCP\;} \times \completar{\;h\;} = \completar{\;\;} \text{ horas-persona}
+UCP &= 137 \times 0{,}99 \times 1{,}07 = 145{,}12 \text{ puntos}\\
+\text{Esfuerzo} &= 145{,}12 \times 28 = 4.063{,}36 \text{ horas-persona}
 \end{align*}
 
 \begin{tabularx}{\linewidth}{@{}Y R@{}}
 \toprule
 \textbf{Indicador} & \textbf{Valor} \\
 \midrule
-UUCW & \\
-UAW & \\
-UUCP & \\
-TCF & \\
-ECF & \\
-UCP (puntos) & \\
-Horas por punto & \\
-\textbf{Esfuerzo (horas-persona)} & \\
+UUCW & 125 \\
+UAW & 12 \\
+UUCP & 137 \\
+TCF & 0{,}99 \\
+ECF & 1{,}07 \\
+UCP (puntos) & 145{,}12 \\
+Horas por punto & 28 \\
+\textbf{Esfuerzo (horas-persona)} & 4.063{,}36 \\
 \bottomrule
 \end{tabularx}
 

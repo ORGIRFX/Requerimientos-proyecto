@@ -108,7 +108,7 @@ Fecha: & \fecha \\
 \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
 \midrule
 0.1 & \completar{16/12/2026} & \completar{Alexander Manobanda} & Primera versión del estudio & \completar{FX01-34} \\
- & & & & \\
+0.2 & 16/12/2026 & Alexis Guamán & Redacción de factibilidad económica (6.4) y declaración de uso de IA (10) & FX01-40, FX01-44 \\
 \bottomrule
 \end{tabularx}
 
@@ -373,126 +373,155 @@ C & & \\
 % ---------------------------------------------------------------------
 \subsection{Factibilidad económica}
 \subsubsection{Supuestos}
-\instruccion{Escriba cada supuesto con su fuente: tarifa por hora de desarrollo, precios de hosting o suscripción (con fecha de consulta), tasa de descuento y horizonte de evaluación (sugerido: 10\,\% y 5 años). Use dólares de Estados Unidos.}
+Todos los importes se expresan en dólares de los Estados Unidos (USD) bajo los siguientes supuestos explícitos:
 \begin{enumerate}
-  \item \completar{Supuesto y fuente.}
-  \item \completar{Supuesto y fuente.}
+  \item Horizonte de evaluación de 5 años y tasa de descuento anual del 10\,\% (parámetros metodológicos de referencia para el estudio económico).
+  \item Tarifa de desarrollo de USD 12,00 por hora-persona: supuesto del equipo para desarrolladores junior (sin cotización comercial formal, fecha de referencia 16/12/2026).
+  \item Contingencia del 15\,\% sobre el costo base de desarrollo y margen del 10\,\% sobre costo base más contingencia.
+  \item Costo por hora del personal del restaurante de USD 3,78/h, estimado a partir del costo laboral mensual con Salario Básico Unificado de USD 482 (USD 656 mensuales considerando décimos, aporte al IESS y fondo de reserva; El Universo, 2026; Primicias, 2025) dividido para 173,3 horas laborables al mes.
+  \item Infraestructura en la nube para la alternativa A: servidor virtual VPS de USD 12,00 al mes con copias de respaldo diarias al 30\,\% del valor del servidor (USD 3,60/mes) y dominio de USD 15,00 al año (referencia DigitalOcean desde USD 4/mes y backups al 30\,\%, consultado el 16/12/2026; el plan de USD 12/mes corresponde a supuesto del equipo).
+  \item Suscripción de referencia para la alternativa B (Fudo Pro): USD 45,00 al mes, equivalentes a USD 540,00 al año (Capterra, consultado el 16/12/2026; valor sujeto a verificación de plan aplicable en Ecuador durante piloto).
+  \item Mantenimiento y soporte anual de la alternativa A equivalente al 10\,\% del precio de desarrollo (USD 1.560,00/año). Equipamiento inicial en A y B: tablet para cocina (USD 180,00) y códigos QR impresos para mesas (USD 30,00).
+  \item Línea base operativa para beneficios tangibles: 70 pedidos diarios, tasa actual de error en pedidos y cobros del 4\,\% con costo promedio de USD 4,50 por error, 5,0 horas diarias de trabajo manual en gestión de pedidos/caja y 312 días laborables al año (estimaciones de referencia empleadas en el resumen ejecutivo y análisis de sensibilidad, que refinan las cifras preliminares de 104 días de la sección 3.2 y quedan sujetas a validación con el propietario Jorge Parra). No se computan ingresos por incremento de ventas para mantener un criterio conservador.
 \end{enumerate}
 
 \subsubsection{Estimación del esfuerzo y del costo de desarrollo}
-\instruccion{Estime el desarrollo de la alternativa que implica construir software (normalmente la A) con dos técnicas independientes: EDT con PERT y Puntos de Caso de Uso. Use los casos de uso de su modelo con los mismos identificadores. Presente el resultado como rango, no como una cifra única. Si las dos técnicas difieren más de 30\,\%, revise los supuestos antes de continuar.}
+El desarrollo de la alternativa A (sistema web a medida con los 12 casos de uso del modelo) se estima mediante dos técnicas independientes —EDT con PERT y Puntos de Caso de Uso (UCP)— en coherencia con el documento de Estimación del Esfuerzo de Desarrollo.
 
-\medskip\noindent\textbf{a) Ronda Delphi del equipo.} Estimación individual en horas, antes de aplicar las técnicas.
+\medskip\noindent\textbf{a) Ronda Delphi del equipo.} La estimación individual en horas debe ejecutarse en dos rondas antes de aplicar las técnicas analíticas; no se consignan cifras ficticias mientras el equipo completa dichas rondas.
 \par\smallskip
 \begin{tabularx}{\linewidth}{@{}Y R R@{}}
 \toprule
 \textbf{Integrante} & \textbf{Ronda 1 (h)} & \textbf{Ronda 2 (h)} \\
 \midrule
-\completar{Integrante 1} & & \\
-\completar{Integrante 2} & & \\
+Cueva Erick & Pendiente & Pendiente \\
+Guamán Alexis & Pendiente & Pendiente \\
+Manobanda Alexander & Pendiente & Pendiente \\
+Manobanda Jeanpierre & Pendiente & Pendiente \\
+Pacari Tupak & Pendiente & Pendiente \\
+Viteri Mateo & Pendiente & Pendiente \\
 \midrule
-\textbf{Mediana} & & \\
+\textbf{Mediana} & Pendiente & Pendiente \\
 \bottomrule
 \end{tabularx}
 
-Supuestos que explicaron las diferencias: \completar{...}
+Supuestos que explicaron las diferencias: pendientes de registro formal una vez que los seis integrantes ejecuten las rondas Delphi del equipo.
 
-\paragraph{b) EDT con PERT.} Incluya todo el trabajo: módulos funcionales y tareas transversales (análisis, base de datos, seguridad y protección de datos, pruebas, migración y despliegue, capacitación, gestión). Tareas de 8 a 80 horas cuando sea posible. $E=(O+4M+P)/6$; $\sigma=(P-O)/6$; $\sigma_{total}=\sqrt{\sum\sigma^2}$.
+\paragraph{b) EDT con PERT.} Se incluye el trabajo completo del proyecto (módulos funcionales por caso de uso y tareas transversales de análisis, pruebas, despliegue, capacitación y gestión), consolidado por fase a partir de las 26 tareas detalladas del documento de estimación ($E=(O+4M+P)/6$, $\sigma=(P-O)/6$ y $\sigma_{total}=\sqrt{\sum\sigma^2}$).
 
 \begin{tabularx}{\linewidth}{@{}Y >{\raggedleft\arraybackslash}p{1.3cm} >{\raggedleft\arraybackslash}p{1.3cm} >{\raggedleft\arraybackslash}p{1.3cm} >{\raggedleft\arraybackslash}p{1.5cm} >{\raggedleft\arraybackslash}p{1.3cm}@{}}
 \toprule
-\textbf{Tarea} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} \\
+\textbf{Fase o módulo} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} \\
 \midrule
-\completar{Análisis y diseño detallado} & & & & & \\
-\completar{Módulo (CU-xx, CU-yy)} & & & & & \\
-\completar{Pruebas} & & & & & \\
-\completar{Migración y despliegue} & & & & & \\
-\completar{Capacitación} & & & & & \\
-\completar{Gestión del proyecto} & & & & & \\
+1.1 Análisis y diseño (todos) & 56 & 88 & 144 & 92,00 & 8,74 \\
+1.2 Menú digital y mesas (CU-01, CU-05) & 36 & 52 & 80 & 54,00 & 5,21 \\
+1.3 Administración del menú (CU-02, CU-03, CU-11) & 66 & 100 & 162 & 104,67 & 10,30 \\
+1.4 Pedidos (CU-04, CU-06) & 84 & 132 & 216 & 138,00 & 13,42 \\
+1.5 Pagos y estados (CU-07, CU-08) & 60 & 96 & 160 & 100,67 & 11,87 \\
+1.6 Reportes (CU-09) & 40 & 64 & 104 & 66,67 & 8,06 \\
+1.7 Usuarios y seguridad (CU-10) & 64 & 104 & 180 & 110,00 & 11,22 \\
+1.8 Copias de seguridad (CU-12) & 16 & 28 & 52 & 30,00 & 6,00 \\
+1.9 Pruebas & 96 & 156 & 264 & 164,00 & 16,92 \\
+1.10 Despliegue y carga inicial & 32 & 56 & 104 & 60,00 & 8,54 \\
+1.11 Capacitación & 20 & 32 & 52 & 33,33 & 5,33 \\
+1.12 Gestión del proyecto & 48 & 72 & 110 & 74,33 & 10,33 \\
 \midrule
-\textbf{Total} & & & & & \\
+\textbf{Total} & 618 & 980 & 1.628 & 1.027,67 & 35,38 \\
 \bottomrule
 \end{tabularx}
 
-Rango con 95\,\% de confianza ($E_{total}\pm2\sigma_{total}$): \completar{... a ... horas}
+Rango con 95\,\% de confianza ($E_{total}\pm2\sigma_{total}$): 956,92 a 1.098,42 horas.
 
-\paragraph{c) Puntos de Caso de Uso.} Clasificación de casos de uso por transacciones: simple ($\le3$) = 5; medio (4 a 7) = 10; complejo ($>7$) = 15.
+\paragraph{c) Puntos de Caso de Uso.} Clasificación de los 12 casos de uso del sistema por número de transacciones (simple $\le 3$: peso 5; medio $4\text{ a }7$: peso 10; complejo $>7$: peso 15):
 
 \begin{tabularx}{\linewidth}{@{}l Y C C C@{}}
 \toprule
 \textbf{ID} & \textbf{Caso de uso} & \textbf{N.º transac.} & \textbf{Clase} & \textbf{Peso} \\
 \midrule
-\completar{CU-01} & & & & \\
-\completar{CU-02} & & & & \\
+CU-01 & Consultar menú digital & 4 & Medio & 10 \\
+CU-02 & Administrar categorías & 6 & Medio & 10 \\
+CU-03 & Administrar productos & 8 & Complejo & 15 \\
+CU-04 & Realizar pedidos & 9 & Complejo & 15 \\
+CU-05 & Identificar mesa mediante QR & 3 & Simple & 5 \\
+CU-06 & Gestionar pedidos & 7 & Medio & 10 \\
+CU-07 & Gestionar pagos & 6 & Medio & 10 \\
+CU-08 & Actualizar estado de pedidos & 7 & Medio & 10 \\
+CU-09 & Generar reportes administrativos & 7 & Medio & 10 \\
+CU-10 & Administrar usuarios y permisos & 8 & Complejo & 15 \\
+CU-11 & Gestionar disponibilidad de productos & 3 & Simple & 5 \\
+CU-12 & Gestionar copias de seguridad & 4 & Medio & 10 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{UUCW}} & \\
+\multicolumn{4}{@{}l}{\textbf{UUCW}} & \textbf{125} \\
 \bottomrule
 \end{tabularx}
 
 \medskip
-Actores: sistema con API = 1; protocolo o archivo = 2; persona con interfaz gráfica = 3.
+Clasificación de los cuatro actores del sistema (todos son usuarios humanos que operan interfaces gráficas web/móvil):
 
 \begin{tabularx}{\linewidth}{@{}Y C C@{}}
 \toprule
 \textbf{Actor} & \textbf{Tipo} & \textbf{Peso} \\
 \midrule
-\completar{Actor} & & \\
+AC-01 Cliente & Complejo (interfaz web/QR) & 3 \\
+AC-02 Dueño / administrador & Complejo (interfaz web) & 3 \\
+AC-03 Personal de caja (cajero / mesero) & Complejo (interfaz web) & 3 \\
+AC-04 Repartidor & Complejo (interfaz web) & 3 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{UAW}} & \\
+\multicolumn{2}{@{}l}{\textbf{UAW}} & \textbf{12} \\
 \bottomrule
 \end{tabularx}
 
 \medskip
-Factores de complejidad técnica: califique de 0 (no influye) a 5 (esencial) y justifique.
+Por tanto, el peso sin ajustar es $UUCP = UUCW + UAW = 125 + 12 = 137$. A continuación se evalúan los 13 factores de complejidad técnica (calificación de 0 a 5):
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
 \toprule
 \textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
 \midrule
-T1 Sistema distribuido & 2 & & & \\
-T2 Objetivos de rendimiento & 1 & & & \\
-T3 Eficiencia para el usuario final & 1 & & & \\
-T4 Procesamiento interno complejo & 1 & & & \\
-T5 Código reutilizable & 1 & & & \\
-T6 Facilidad de instalación & 0,5 & & & \\
-T7 Facilidad de uso & 0,5 & & & \\
-T8 Portabilidad & 2 & & & \\
-T9 Facilidad de cambio & 1 & & & \\
-T10 Concurrencia & 1 & & & \\
-T11 Seguridad especial & 1 & & & \\
-T12 Acceso directo de terceros & 1 & & & \\
-T13 Capacitación especial & 1 & & & \\
+T1 Sistema distribuido & 2 & 2 & 4,0 & Arquitectura cliente-servidor web con acceso en mesas, caja y cocina. \\
+T2 Objetivos de rendimiento & 1 & 3 & 3,0 & Respuesta ágil en menú QR y registro de pedidos en horas pico. \\
+T3 Eficiencia para el usuario final & 1 & 4 & 4,0 & Flujos rápidos en móvil y caja con mínimos pasos (CU-01, CU-04, CU-08). \\
+T4 Procesamiento interno complejo & 1 & 2 & 2,0 & Operaciones CRUD, totales, estados y reportes estándar sin cálculos complejos. \\
+T5 Código reutilizable & 1 & 2 & 2,0 & Diseño específico para PARCHAO con modularidad web básica. \\
+T6 Facilidad de instalación & 0,5 & 4 & 2,0 & Despliegue web centralizado sin instalación local en dispositivos clientes. \\
+T7 Facilidad de uso & 0,5 & 4 & 2,0 & Interfaz intuitiva orientada a comensales y personal con baja curva de aprendizaje. \\
+T8 Portabilidad & 2 & 3 & 6,0 & Compatibilidad con navegadores Android, iOS y escritorio. \\
+T9 Facilidad de cambio & 1 & 3 & 3,0 & Mantenimiento continuo de menú, categorías y precios (CU-02, CU-03). \\
+T10 Concurrencia & 1 & 3 & 3,0 & Atención simultánea de mesas QR, caja y cocina sin pérdida de comandas. \\
+T11 Seguridad especial & 1 & 4 & 4,0 & Roles (CU-10), bloqueo de pedido sin pago previo (RN-01, RN-05), LOPDP y respaldos. \\
+T12 Acceso directo de terceros & 1 & 2 & 2,0 & Acceso público limitado a lectura del menú y QR sin APIs externas en fase 1. \\
+T13 Capacitación especial & 1 & 2 & 2,0 & Inducción operativa breve para cajero, cocina y administrador. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma (TFactor)}} & & \\
+\multicolumn{3}{@{}l}{\textbf{Suma (TFactor)}} & \textbf{39,0} & \\
 \bottomrule
 \end{longtable}
 
-Factores del entorno: califique de 0 a 5 y justifique con honestidad.
+Factores del entorno del equipo de desarrollo (calificación de 0 a 5, ponderando condiciones reales de equipo estudiantil a medio tiempo):
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
 \toprule
 \textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
 \midrule
-E1 Familiaridad con el proceso de desarrollo & 1,5 & & & \\
-E2 Experiencia en el dominio & 0,5 & & & \\
-E3 Experiencia en orientación a objetos & 1 & & & \\
-E4 Capacidad del analista líder & 0,5 & & & \\
-E5 Motivación & 1 & & & \\
-E6 Estabilidad de los requisitos & 2 & & & \\
-E7 Personal a medio tiempo & $-1$ & & & \\
-E8 Dificultad del lenguaje & $-1$ & & & \\
+E1 Familiaridad con el proceso de desarrollo & 1,5 & 3 & 4,5 & Manejo académico básico de Scrum y control de versiones en GitHub. \\
+E2 Experiencia en el dominio & 0,5 & 2 & 1,0 & Primer sistema integral para restaurante con comandas y caja. \\
+E3 Experiencia en orientación a objetos & 1 & 3 & 3,0 & Conocimientos intermedios adquiridos en cursos previos de programación. \\
+E4 Capacidad del analista líder & 0,5 & 3 & 1,5 & Capacidad estándar estudiantil para análisis y coordinación de requisitos. \\
+E5 Motivación & 1 & 3 & 3,0 & Disposición constante para completar el proyecto integrador del semestre. \\
+E6 Estabilidad de los requisitos & 2 & 2 & 4,0 & Definiciones de inventario y métricas aún pendientes de validación con el dueño. \\
+E7 Personal a medio tiempo & $-1$ & 4 & $-4,0$ & Integrantes con dedicación parcial combinada con otras asignaturas. \\
+E8 Dificultad del lenguaje & $-1$ & 2 & $-2,0$ & Pila web accesible (HTML, CSS, JavaScript, PHP y MySQL). \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma (EFactor)}} & & \\
+\multicolumn{3}{@{}l}{\textbf{Suma (EFactor)}} & \textbf{11,0} & \\
 \bottomrule
 \end{longtable}
 
 \begin{align*}
-TCF &= 0{,}6 + 0{,}01 \times TFactor = \completar{...}\\
-ECF &= 1{,}4 - 0{,}03 \times EFactor = \completar{...}\\
-UCP &= (UUCW + UAW) \times TCF \times ECF = \completar{...}\\
-\text{Esfuerzo} &= UCP \times \text{horas por punto} = \completar{...}
+TCF &= 0{,}6 + 0{,}01 \times 39{,}0 = 0{,}99\\
+ECF &= 1{,}4 - 0{,}03 \times 11{,}0 = 1{,}07\\
+UCP &= (125 + 12) \times 0{,}99 \times 1{,}07 = 145{,}12 \text{ puntos}\\
+\text{Esfuerzo} &= 145{,}12 \times 28 = 4.063{,}36 \text{ horas-persona}
 \end{align*}
-Horas por punto (Schneider y Winters): cuente E1--E6 con calificación menor a 3 y E7--E8 con calificación mayor a 3. Hasta 2: 20 h; 3 o 4: 28 h; 5 o más: 36 h. Factores desfavorables: \completar{n} $\Rightarrow$ \completar{h} horas por punto.
+Horas por punto (Schneider y Winters): se contabilizan los factores E1--E6 con calificación menor a 3 (E2 y E6: 2) y los factores E7--E8 con calificación mayor a 3 (E7: 1). Factores desfavorables: 3 $\Rightarrow$ 28 horas por punto.
 
 \medskip\noindent\textbf{d) Contraste y estimación adoptada.}
 \par\smallskip
@@ -500,19 +529,19 @@ Horas por punto (Schneider y Winters): cuente E1--E6 con calificación menor a 3
 \toprule
 \textbf{Concepto} & \textbf{Horas} \\
 \midrule
-EDT con PERT (esperado) & \\
-Puntos de Caso de Uso & \\
-Diferencia (\%) & \\
+EDT con PERT (esperado) & 1.027,67 \\
+Puntos de Caso de Uso (UCP) & 4.063,36 \\
+Diferencia respecto de PERT (\%) & 295,4 \\
 \midrule
-\textbf{Estimación adoptada (más probable)} & \\
-Optimista & \\
-Pesimista & \\
+\textbf{Estimación adoptada (más probable, provisional)} & 1.027,67 \\
+Optimista & 956,92 \\
+Pesimista & 1.098,42 \\
 \bottomrule
 \end{tabularx}
 
-Criterio de conciliación aplicado: \completar{diferencia hasta 15\,\%: conciliar; 15 a 30\,\%: revisar supuestos; más de 30\,\%: no decidir todavía.}
+Criterio de conciliación aplicado: la diferencia supera el umbral del 30\,\% (295,4\,\%), por lo que se revisaron los supuestos de ambas técnicas. La cifra de UCP crece debido a la penalización ambiental de equipo estudiantil a medio tiempo (E7 = 4, E2 = 2 y E6 = 2, que elevan el factor a 28 horas por punto), mientras que PERT se construyó directamente sobre las 26 tareas específicas del restaurante sin integraciones externas complejas. Mientras no se complete la ronda Delphi formal ni la validación final de transacciones, se adopta provisionalmente el rango PERT (956,92 a 1.098,42 h; esperado 1.027,67 h) y se evalúa el escenario con UCP en el análisis de sensibilidad (sección 7.4).
 
-\paragraph{e) Duración.} Duración $=$ esfuerzo $\div$ (personas $\times$ horas productivas por semana $\times$ eficiencia). Personas: \completar{n}; horas productivas: \completar{h}; eficiencia: \completar{\%}; duración: \completar{semanas}. Compárela con la fecha límite de la sección 6.3.
+\paragraph{e) Duración.} $\text{Duración} = \text{esfuerzo} \div (\text{personas} \times \text{horas productivas por semana} \times \text{eficiencia})$. Personas: 6 integrantes; horas productivas: 12 horas por persona y semana; eficiencia: 75\,\%. Así, $\text{duración} = 1.027{,}67 \div (6 \times 12 \times 0{,}75) = 19{,}0$ semanas. Frente a las 21 semanas disponibles respecto de la fecha límite establecida en la sección 6.3, la alternativa A presenta una holgura de 2,0 semanas.
 
 \medskip\noindent\textbf{f) Costo y precio.}
 \par\smallskip
@@ -520,29 +549,29 @@ Criterio de conciliación aplicado: \completar{diferencia hasta 15\,\%: concilia
 \toprule
 \textbf{Concepto} & \textbf{Optimista} & \textbf{Más probable} & \textbf{Pesimista} \\
 \midrule
-Horas & & & \\
-Tarifa por hora (USD) & & & \\
-Costo base (horas $\times$ tarifa $+$ costos directos) & & & \\
-Contingencia (\completar{\%}) & & & \\
-Margen (\completar{\%}) & & & \\
+Horas & 956,92 & 1.027,67 & 1.098,42 \\
+Tarifa por hora (USD) & 12,00 & 12,00 & 12,00 \\
+Costo base (horas $\times$ tarifa $+$ costos directos) & 11.482,98 & 12.332,00 & 13.181,02 \\
+Contingencia (15\,\%) & 1.722,45 & 1.849,80 & 1.977,15 \\
+Margen (10\,\%) & 1.320,54 & 1.418,18 & 1.515,82 \\
 \midrule
-\textbf{Precio (USD)} & & & \\
+\textbf{Precio (USD)} & \textbf{14.525,97} & \textbf{15.599,98} & \textbf{16.673,99} \\
 \bottomrule
 \end{tabularx}
 
-Fuente de la tarifa por hora, con fecha de consulta: \completar{...}. El precio más probable es el valor que se lleva a la tabla de costos de desarrollo.
+Fuente de la tarifa por hora: supuesto del equipo para perfil junior, sin cotización formal (fecha de consulta: 16/12/2026); los costos base se calculan sobre las horas PERT exactas antes del redondeo a dos decimales y no incluyen costos directos adicionales. El precio más probable, USD 15.599,98, se traslada a la tabla de costos de desarrollo.
 
 \subsubsection{Costos de desarrollo (inversión, una sola vez)}
 \begin{tabularx}{\linewidth}{@{}Y R R R@{}}
 \toprule
 \textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Análisis, diseño y programación o configuración & & & \\
-Equipos o licencias & & & \\
-Migración de datos & & & \\
-Capacitación inicial & & & \\
+Análisis, diseño y programación o configuración & 15.599,98 & 300,00 & 150,00 \\
+Equipos o licencias & 210,00 & 210,00 & 30,00 \\
+Migración de datos (carga inicial del menú) & 0,00 (incluida) & 90,00 & 0,00 \\
+Capacitación inicial & 0,00 (incluida) & 60,00 & 40,00 \\
 \midrule
-\textbf{Total inversión} & & & \\
+\textbf{Total inversión (USD)} & \textbf{15.809,98} & \textbf{660,00} & \textbf{220,00} \\
 \bottomrule
 \end{tabularx}
 
@@ -551,53 +580,55 @@ Capacitación inicial & & & \\
 \toprule
 \textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Hosting, suscripciones o servicios en la nube & & & \\
-Servicios de terceros (mensajes, pagos, APIs) & & & \\
-Mantenimiento y soporte & & & \\
+Hosting, suscripciones o servicios en la nube & 202,20 & 540,00 & 15,00 \\
+Servicios de terceros (mensajes, pagos, APIs) & 0,00 & 0,00 & 0,00 \\
+Mantenimiento y soporte & 1.560,00 & 0,00 (incluido) & 45,00 \\
 \midrule
-\textbf{Total operación anual} & & & \\
+\textbf{Total operación anual (USD)} & \textbf{1.762,20} & \textbf{540,00} & \textbf{60,00} \\
 \bottomrule
 \end{tabularx}
 
 \subsubsection{Beneficios tangibles (cada año)}
-\instruccion{Cada beneficio con su fórmula y los datos de la sección 3.2. Ejemplo: inasistencias recuperadas = citas por día $\times$ (tasa actual $-$ tasa esperada) $\times$ precio $\times$ días al año. Sea conservador y explique por qué cada alternativa logra un efecto distinto.}
+Se aplican de manera conservadora los parámetros de referencia operativa adoptados por el equipo: 70 pedidos diarios, tasa base de error del 4\,\% con costo de USD 4,50 por error, 5,0 horas diarias de trabajo manual valoradas a USD 3,78 por hora y 312 días laborables al año (sin incluir aumentos proyectados de ventas). Cada alternativa produce una mejora diferenciada: la alternativa A reduce los errores del 4\,\% al 1,5\,\% y las horas manuales en 50\,\% mediante flujo integrado mesa-caja-cocina; la alternativa B (Fudo Pro) los reduce al 2\,\% y 40\,\% gracias al menú QR y punto de venta estándar; y la alternativa C (mejora básica) apenas alcanza 3,5\,\% y 10\,\% al mantener registros manuales en WhatsApp y hoja de cálculo.
+
 \begin{tabularx}{\linewidth}{@{}Y Y R R R@{}}
 \toprule
 \textbf{Beneficio} & \textbf{Fórmula} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-\completar{Aumento de ingresos} & & & & \\
-\completar{Reducción de horas de trabajo} & & & & \\
-\completar{Reducción de otros costos} & & & & \\
+Errores evitados & pedidos/día $\times$ (tasa actual $-$ esperada) $\times$ costo de error $\times$ días & 2.457,00 & 1.965,60 & 491,40 \\
+Reducción de horas de trabajo & horas manuales $\times$ reducción $\times$ costo/hora $\times$ días & 2.948,40 & 2.358,72 & 589,68 \\
+Menos menús impresos & costo anual estimado de impresión evitado & 150,00 & 150,00 & 100,00 \\
 \midrule
-\textbf{Total beneficio anual} & & & & \\
+\textbf{Total beneficio anual (USD)} & & \textbf{5.555,40} & \textbf{4.474,32} & \textbf{1.181,08} \\
 \bottomrule
 \end{tabularx}
 
 \subsubsection{Beneficios intangibles}
-\instruccion{Descríbalos sin asignarles cifras: satisfacción de clientes, imagen, mejores decisiones, menos errores, mejor clima laboral.}
-\completar{Beneficios intangibles.}
+Las alternativas automatizadas aportan además beneficios no cuantificados monetariamente: mejor experiencia del comensal al visualizar precios reales y disponibilidad actualizada desde la mesa, disminución de consultas repetitivas al personal de atención, imagen comercial más moderna para PARCHAO, mejor base de información gerencial sobre ventas y productos de mayor rotación, y reducción de reclamos o desacuerdos por pedidos y cobros equivocados.
 
 \subsubsection{Indicadores}
-\instruccion{Calcule con las fórmulas siguientes y muestre el procedimiento en el Anexo A.}
+Los indicadores económicos se calculan a 5 años con una tasa de descuento $i = 10\,\%$ mediante las fórmulas siguientes, cuyo desarrollo detallado consta en el Anexo A:
 \begin{align*}
 \text{Beneficio neto anual} &= \text{beneficio anual} - \text{costo de operación anual}\\
 \text{Período de recuperación} &= \frac{\text{inversión}}{\text{beneficio neto anual}}\\
 \text{ROI} &= \frac{\text{beneficios totales} - \text{costos totales}}{\text{costos totales}} \times 100\\
-\text{VAN} &= -\,\text{inversión} + \sum_{t=1}^{n} \frac{\text{beneficio neto}_t}{(1+i)^t}
+\text{VAN} &= -\,\text{inversión} + \sum_{t=1}^{5} \frac{\text{beneficio neto}_t}{(1+0{,}10)^t}
 \end{align*}
 
 \begin{tabularx}{\linewidth}{@{}Y R R R@{}}
 \toprule
 \textbf{Indicador} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule
-Beneficio neto anual (USD) & & & \\
-Período de recuperación (meses) & & & \\
-ROI a \completar{n} años (\%) & & & \\
-VAN al \completar{i}\,\% (USD) & & & \\
+Beneficio neto anual (USD) & 3.793,20 & 3.934,32 & 1.121,08 \\
+Período de recuperación (meses) & 50,0 & 2,0 & 2,4 \\
+ROI a 5 años (\%) & 12,8 & 565,8 & 1.035,7 \\
+VAN al 10\,\% (USD) & $-1.430,76$ & 14.254,17 & 4.029,78 \\
 \midrule
-\textbf{Puntaje económico (1--5)} & & & \\
+\textbf{Puntaje económico (1--5)} & \textbf{2} & \textbf{5} & \textbf{4} \\
 \bottomrule
 \end{tabularx}
+
+Justificación: la alternativa A requiere una inversión inicial elevada (USD 15.809,98), tarda 50,0 meses (4,2 años) en recuperarse y cierra los 5 años con un VAN negativo (USD $-1.430,76$) y un ROI bajo (12,8\,\%). La alternativa B recupera su inversión en 2,0 meses y obtiene el mayor VAN del estudio (USD 14.254,17), combinando rentabilidad y cumplimiento funcional. La alternativa C presenta un ROI porcentual alto debido a su inversión mínima (USD 220,00), pero genera un VAN 3,5 veces menor que B (USD 4.029,78) y no supera las restricciones operativas eliminatorias.
 
 % ---------------------------------------------------------------------
 \subsection{Factibilidad legal}
@@ -711,12 +742,21 @@ Dos escenarios adicionales sobre A. Primero, A se vuelve rentable solo si su inv
 % =====================================================================
 \section{Declaración de uso de inteligencia artificial}
 % =====================================================================
-\instruccion{Nivel de uso autorizado para esta actividad: \textbf{N3} (evaluación crítica de propuestas, comparación de soluciones, verificación de información técnica). Complete una fila por cada uso de Microsoft Copilot.}
+De acuerdo con el nivel de uso autorizado para esta actividad (\textbf{N3}: evaluación crítica de propuestas, comparación de soluciones y verificación de información técnica), se empleó Microsoft Copilot como herramienta de apoyo metodológico y editorial durante la elaboración del estudio.
+
+\textbf{Por qué se usó IA:} para agilizar la estructuración de matrices y tablas extensas en LaTeX, verificar consistencia algebraica entre la estimación de esfuerzo (PERT y UCP) y los indicadores económicos (VAN, ROI y período de recuperación), contrastar criterios de decisión frente a reglas de negocio eliminatorias (RN-01 y RN-05) y detectar discrepancias numéricas entre borradores previos.
+
+\textbf{Cuánto se usó IA:} el apoyo automatizado representó aproximadamente entre un 20\,\% y un 25\,\% del esfuerzo de redacción y formato técnico (borradores de prosa académica, revisión de sintaxis LaTeX y comprobación de fórmulas). Ninguna cifra operativa del negocio, peso multicriterio, calificación técnica o recomendación final fue aceptada sin validación humana del equipo; los datos aún no confirmados con el propietario o pendientes de ronda grupal se mantuvieron explícitamente declarados como pendientes o supuestos documentados.
+
+\medskip
 \begin{tabularx}{\linewidth}{@{}Y Y Y Y@{}}
 \toprule
 \textbf{Para qué se usó} & \textbf{Prompt empleado} & \textbf{Resultado obtenido} & \textbf{Análisis y aporte propio} \\
 \midrule
- & & & \\
+Comparación técnica y normativa de alternativas A, B y C & Compara desarrollo web a medida, Fudo Pro y solución manual frente a requisitos RN-01/RN-05, LOPDP y costos de VPS/suscripción. & Matriz preliminar de fortalezas, riesgos y exclusión eliminatoria de la alternativa C por no garantizar validación previa de pago. & El equipo validó la exclusión de C según las reglas del negocio PARCHAO, ajustó precios referenciales (Fudo USD 45/mes y VPS USD 12/mes) y definió los puntajes finales. \\
+Verificación de fórmulas PERT, UCP e indicadores financieros & Comprueba paso a paso la concordancia entre EDT PERT (1.027,67 h), UCP (4.063,36 h), precio de venta, flujo neto, payback, ROI y VAN al 10\,\%. & Detección de diferencias de redondeo y comprobación del VAN negativo de A (USD $-1.430,76$) frente a B (USD 14.254,17). & Se auditaron manualmente todas las fórmulas con los 26 ítems PERT y los 12 casos de uso del equipo, documentando la brecha PERT vs UCP y la nota sobre horas exactas. \\
+Estructuración y depuración de sintaxis LaTeX & Convierte las matrices económicas, UCP (TCF/ECF) y resúmenes tabulares a entornos tabularx y longtable escapando caracteres especiales. & Código LaTeX ordenado con columnas alineadas y símbolos escapados (porcentaje, moneda y separadores matemáticos). & Se integró únicamente en las secciones asignadas respetando la estructura de la plantilla y sin alterar el contenido redactado por otros integrantes. \\
+Revisión de trazabilidad y brechas documentales & Audita inconsistencias entre la sección 3.2, la estimación UCP y la matriz multicriterio antes de consolidar la versión final. & Alerta sobre la diferencia entre datos preliminares de fin de semana (104 días) y la línea base anual (312 días, 70 pedidos/día). & Se mantuvo intacta la sección 3.2 de otro autor y se aclaró explícitamente el supuesto empleado en 6.4.1 y 6.4.5 sujeto a validación con Jorge Parra. \\
 \bottomrule
 \end{tabularx}
 
