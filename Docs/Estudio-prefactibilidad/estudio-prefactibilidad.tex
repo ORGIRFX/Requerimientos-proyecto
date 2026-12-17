@@ -727,8 +727,8 @@ Dos escenarios adicionales sobre A. Primero, A se vuelve rentable solo si su inv
 \section{Propuesta del sistema}
 % =====================================================================
 \subsection{Alternativa recomendada}
-Se recomienda la alternativa B: servicio en la nube Fudo, plan Pro, con una prueba piloto previa. Obtiene el mayor puntaje ponderado (4,25 sobre 5 frente a 3,40 de A), recupera 
-su inversión de \$660,00 en 2,0 meses y tiene un VAN de \$14.254,17 a 5 años. Se implanta en 6 semanas, con 15 de holgura, y transfiere el soporte y el mantenimiento al proveedor.
+Se recomienda la alternativa B: servicio en la nube Fudo, plan Pro, con una prueba piloto previa. Obtiene el mayor puntaje ponderado (4,25 sobre 5 frente a 3,40 de A), recupera su inversión de \$660,00 en 2,0 meses y tiene un VAN de \$14.254,17 a 5 años. Se implanta en 6 semanas, con 15 de holgura, y transfiere el soporte y el mantenimiento al proveedor.
+
 Se descarta C porque no supera el filtro eliminatorio: no impide preparar pedidos sin pago confirmado (RN-01, RN-05) ni tiene roles (RF-035). Se descarta A por ahora porque su inversión de \$15.809,98 no se recupera en 5 años, tiene solo 2 semanas de holgura y depende de un equipo con experiencia limitada en el dominio. A queda como respaldo si la prueba piloto de B falla.
 
 \subsection{Condiciones para el éxito}
@@ -740,26 +740,35 @@ Se descarta C porque no supera el filtro eliminatorio: no impide preparar pedido
 \end{itemize}
 
 \subsection{Plan de implementación por fases}
-\begin{tabularx}{\linewidth}{@{}l Y l l@{}}
+
+\begin{tabularx}{\linewidth}{@{}c Y c c@{}}
 \toprule
 \textbf{Fase} & \textbf{Entregables y requisitos que cubre} & \textbf{Semana de inicio} & \textbf{Semana de fin} \\
 \midrule
-1 & & & \\
-2 & & & \\
+1 & Prueba piloto de Fudo con la prueba gratuita: pedido por QR, pago previo y roles (RF-014, RN-01, RN-05, RF-035). Decisión de continuar o cambiar a A. & 1 & 2 \\
+2 & Configuración del local: categorías, productos, precios, QR por mesa, roles y reportes (RF-003 a RF-010, RF-017, RF-025, RF-026 a RF-029). & 3 & 4 \\
+3 & Capacitación del personal, puesta en marcha y seguimiento (RF-023, RF-024, RNF-006). & 5 & 6 \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Riesgos y mitigación}
-\begin{tabularx}{\linewidth}{@{}Y l l Y@{}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{4.6cm} L{1.9cm} L{1.7cm} Y@{}}
 \toprule
 \textbf{Riesgo} & \textbf{Probabilidad} & \textbf{Impacto} & \textbf{Mitigación} \\
 \midrule
-\completar{...} & \completar{baja/media/alta} & \completar{bajo/medio/alto} & \completar{...} \\
+Fudo no cumple el pago previo a cocina (RN-05). & media & alto & Verificarlo en la fase 1; si falla, retomar A por fases. \\
+El precio en Ecuador es mayor al de Capterra. & media & medio & Confirmar con el proveedor antes de contratar. \\
+El personal rechaza la nueva herramienta. & media & medio & Participación en la piloto y capacitación práctica. \\
+Dependencia del proveedor y sus datos fuera de Ecuador. & media & medio & Revisar contrato, exportación de datos y cláusulas LOPDP. \\
+Las cifras estimadas del negocio son menores a las reales. & media & medio & Validarlas con el propietario; recalcular VAN. \\
+Mala conexión a internet en el local. & baja & alto & Verificar velocidad y tener un plan móvil de respaldo. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \subsection{Decisión solicitada}
-\completar{Qué se pide aprobar, con qué presupuesto y para cuándo.}
+Se solicita al propietario aprobar la fase 1: una prueba piloto de dos semanas con la prueba gratuita de Fudo, sin costo, a iniciar la primera semana de enero de 2027. Si la prueba confirma los requisitos eliminatorios, se solicitará aprobar las fases 2 y 3, con una inversión de \$660,00 y un costo anual de \$540,00, para operar antes del 31/05/2027.
 
 % =====================================================================
 \section{Trazabilidad}
