@@ -1,4 +1,3 @@
-
 % =====================================================================
 %  Estimación del Esfuerzo de Desarrollo v0.1
 %  Ingeniería de Requerimientos - RdA3 - Estimación del costo de desarrollo
@@ -114,6 +113,7 @@ Fecha: & \fecha \\
 0.1 & \completar{15/12/2026} & \completar{Alexander Manobanda} & Primera versión de la estimación & \completar{FX01-26} \\
 0.2 & 16/12/2026 & Alexis Guamán & Desarrollo de UCP parte 2: factor de entorno (ECF), horas por punto y esfuerzo total (secciones 5.4, 5.5 y 5.6) & FX01-31 \\
 0.3 & 16/12/2026 & Alexis Guamán & Detalle de sumatoria EFactor, verificación Schneider-Winters y nota de contraste UCP vs PERT (secciones 5.4--5.6) & FX01-31 \\
+0.4 & 16/12/2026 & Alexis Guamán & Revisión y formato unificado de tablas UCP parte 2 (secciones 5.4, 5.5 y 5.6) & FX01-31 \\
 \bottomrule
 \end{tabularx}
 
@@ -282,7 +282,7 @@ La estructura de desglose del trabajo permite organizar las actividades necesari
 
 El diccionario de la EDT describe las actividades de último nivel, especificando su finalidad, los casos de uso relacionados y los entregables que se esperan obtener durante el desarrollo del sistema.
 
-\begin{longtable}{@{}l L{3.8cm} L{5.0cm} L{2.0cm} L{2.4cm}@{}}
+\begin{longtable}{@{}l L{3.5cm} L{4.7cm} L{1.8cm} L{2.2cm}@{}}
 \toprule
 \textbf{Código} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Casos de uso} & \textbf{Entregable} \\
 \midrule
@@ -482,132 +482,123 @@ CU-10 & Administrar usuarios y permisos & 5 & 3 & Registrar, consultar, modifica
 CU-11 & Gestionar disponibilidad de produsctos & 3 & 0 & Listar, cambiar estado, reflejar en menú & Simple & 5 \\
 CU-12 & Gestionar copias de seguridad & 2 & 2 & Generar y restaurar copia; copia inválida; falla de generación & Medio & 10 \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{UUCW}} & \extbf{125} \\
+\multicolumn{6}{@{}l}{\textbf{UUCW}} & \textbf{125} \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Paso 2. Peso de los actores (UAW)}
-\instruccion{Clasifique cada actor. \textbf{Simple} = 1: sistema externo que se comunica mediante una API. \textbf{Medio} = 2: sistema externo que se comunica por protocolo, archivo o base de datos. \textbf{Complejo} = 3: persona que usa una interfaz gráfica.}
-\ejemplo{Recepcionista, fisioterapeuta y propietaria: complejos (3 cada uno). API de WhatsApp Business: simple (1). UAW = 10. El paciente no es actor porque no usa el sistema directamente.}
+Los cuatro actores son personas que usan una interfaz gráfica, por lo que todos son complejos. No hay sistemas externos.
 
 \begin{tabularx}{\linewidth}{@{}Y L{3cm} R@{}}
 \toprule
 \textbf{Actor} & \textbf{Clase} & \textbf{Peso} \\
 \midrule
-\completar{Actor} & & \\
+Cliente & Complejo & 3 \\
+Dueño o propietario (incluye cocina) & Complejo & 3 \\
+Personal de caja & Complejo & 3 \\
+Repartidor & Complejo & 3 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{UAW}} & \\
+\multicolumn{2}{@{}r}{\textbf{UAW}} & \textbf{12} \\
 \bottomrule
 \end{tabularx}
 
-\medskip
-\[
-UUCP = UUCW + UAW = \completar{\;\;} + \completar{\;\;} = \completar{\;\;}
-\]
+$$UUCP = UUCW + UAW = 125 + 12 = 137$$
 
 \subsection{Paso 3. Factor de complejidad técnica (TCF)}
-\instruccion{Califique cada factor de 0 (sin influencia) a 5 (influencia esencial). Resultado = peso $\times$ calificación. Cada calificación se justifica con un requisito (ID) o una característica del sistema.
-\[
-TCF = 0{,}6 + 0{,}01 \times \sum(\text{peso} \times \text{calificación})
-\]}
-\ejemplo{T11 Seguridad especial: calificación 3, porque el sistema trata datos de salud y exige roles y consentimiento (RNF-01, RN-01). Suma de los 13 factores del caso: 28; $TCF = 0{,}6 + 0{,}01 \times 28 = 0{,}88$.}
-
-\begin{longtable}{@{}L{4.3cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} L{4.2cm}@{}}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L{3.3cm} r r r Y@{}}
 \toprule
-\textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
+\textbf{Factor} & \textbf{Descripción} & \textbf{Peso} & \textbf{Calif.} & \textbf{Result.} & \textbf{Justificación} \\
 \midrule
-\endhead
-T1 Sistema distribuido & 2 & & & \\
-T2 Objetivos de rendimiento & 1 & & & \\
-T3 Eficiencia para el usuario final & 1 & & & \\
-T4 Procesamiento interno complejo & 1 & & & \\
-T5 Código reutilizable & 1 & & & \\
-T6 Facilidad de instalación & 0,5 & & & \\
-T7 Facilidad de uso & 0,5 & & & \\
-T8 Portabilidad & 2 & & & \\
-T9 Facilidad de cambio & 1 & & & \\
-T10 Concurrencia & 1 & & & \\
-T11 Seguridad especial & 1 & & & \\
-T12 Acceso directo de terceros & 1 & & & \\
-T13 Capacitación especial & 1 & & & \\
+T1 & Sistema distribuido & 2,0 & 3 & 6,0 & Aplicación web usada desde celulares de clientes y equipos de caja y cocina (RF-001, RF-018, RF-023). \\
+T2 & Objetivos de rendimiento & 1,0 & 3 & 3,0 & El estado de un pedido debe verse en máximo 3 segundos (RNF-006). \\
+T3 & Eficiencia para el usuario final & 1,0 & 3 & 3,0 & Máximo 3 toques hasta ver los productos (RNF-001) y datos conservados ante errores (RF-041). \\
+T4 & Procesamiento interno complejo & 1,0 & 2 & 2,0 & Cálculo de totales, validación de pagos y reglas de anulación (RF-015, RF-022, RF-021). \\
+T5 & Código reutilizable & 1,0 & 2 & 2,0 & Código organizado en módulos diferenciados (RNF-007). \\
+T6 & Facilidad de instalación & 0,5 & 2 & 1,0 & Sistema web: no se instala en los equipos; solo requiere navegador. \\
+T7 & Facilidad de uso & 0,5 & 4 & 2,0 & El personal necesita una herramienta sencilla de aprender (documento de hechos y supuestos) y mensajes claros (RNF-009). \\
+T8 & Portabilidad & 2,0 & 3 & 6,0 & Debe funcionar en Chrome y Edge, en celular y computadora (RNF-002, RNF-003). \\
+T9 & Facilidad de cambio & 1,0 & 3 & 3,0 & Cambios de precio o descripción sin afectar otros datos (RF-011) y módulos separados (RNF-007). \\
+T10 & Concurrencia & 1,0 & 4 & 4,0 & Muchos pedidos simultáneos los fines de semana y prevención de duplicados (RF-016, RF-022). \\
+T11 & Seguridad especial & 1,0 & 4 & 4,0 & Credenciales, roles y protección de datos personales (RNF-008, RF-035, RF-040). \\
+T12 & Acceso directo de terceros & 1,0 & 1 & 1,0 & Los clientes consultan el menú por QR sin cuenta; no hay integración con terceros. \\
+T13 & Capacitación especial & 1,0 & 2 & 2,0 & Capacitación breve para caja, cocina y repartidor, con manual de usuario. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma}} & & \\
+\multicolumn{4}{@{}l}{\textbf{Suma}} & \textbf{39,0} & \\
 \bottomrule
-\end{longtable}
+\end{tabularx}
+}
 
-\[
-TCF = 0{,}6 + 0{,}01 \times \completar{\;\;} = \completar{\;\;}
-\]
+$$TCF = 0{,}6 + 0{,}01 \times 39{,}0 = 0{,}99$$
 
 \subsection{Paso 4. Factor del entorno (ECF)}
-Se evalúan de 0 a 5 los ocho factores ambientales que describen la experiencia y condiciones del equipo de desarrollo. Los factores E7 y E8 poseen peso negativo porque incrementan el riesgo operativo cuando tienen calificación alta.
-\[
+Para calcular el factor de ajuste ambiental ($ECF$), se califican de 0 a 5 los ocho factores del entorno que caracterizan las condiciones del equipo de desarrollo. Los factores $E7$ y $E8$ mantienen peso negativo porque elevan la complejidad operativa cuando reciben puntajes altos:
+\begin{equation*}
 ECF = 1{,}4 - 0{,}03 \times \sum(\text{peso} \times \text{calificación})
-\]
+\end{equation*}
 
-\begin{longtable}{@{}L{4.3cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} L{4.2cm}@{}}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L{3.6cm} r r r Y@{}}
 \toprule
-\textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
+\textbf{Factor} & \textbf{Descripción} & \textbf{Peso} & \textbf{Calif.} & \textbf{Result.} & \textbf{Justificación} \\
 \midrule
-\endhead
-E1 Familiaridad con el proceso de desarrollo & 1,5 & 3 & 4,5 & El equipo maneja prácticas básicas de Scrum y GitHub de forma académica. \\
-E2 Experiencia en el dominio & 0,5 & 2 & 1,0 & Primer proyecto del grupo orientado a la operación integral de un restaurante. \\
-E3 Experiencia en orientación a objetos & 1 & 3 & 3,0 & Conocimientos intermedios de programación y diseño OO de cursos previos. \\
-E4 Capacidad del analista líder & 0,5 & 3 & 1,5 & Capacidad estándar de análisis, modelado de requisitos y coordinación estudiantil. \\
-E5 Motivación & 1 & 3 & 3,0 & Compromiso regular y constante para completar el proyecto integrador. \\
-E6 Estabilidad de los requisitos & 2 & 2 & 4,0 & Existen reglas operativas de inventario y menús sujetas a validación con el dueño. \\
-E7 Personal a medio tiempo & $-1$ & 4 & $-4,0$ & Estudiantes con dedicación parcial compartida con otras materias del semestre. \\
-E8 Dificultad del lenguaje & $-1$ & 2 & $-2,0$ & Pila web estándar (HTML, CSS, JS, PHP y MySQL) de complejidad accesible. \\
+E1 & Familiaridad con el proceso de desarrollo & 1,5 & 3 & 4,5 & El equipo domina prácticas básicas de Scrum y control en GitHub a nivel académico. \\
+E2 & Experiencia en el dominio & 0,5 & 2 & 1,0 & Primer desarrollo del grupo enfocado en la gestión integral de un restaurante. \\
+E3 & Experiencia en orientación a objetos & 1,0 & 3 & 3,0 & Conocimientos intermedios de programación y modelado OO de asignaturas previas. \\
+E4 & Capacidad del analista líder & 0,5 & 3 & 1,5 & Nivel estándar en análisis, levantamiento de requisitos y coordinación estudiantil. \\
+E5 & Motivación & 1,0 & 3 & 3,0 & Compromiso constante del equipo para completar el proyecto integrador semestral. \\
+E6 & Estabilidad de los requisitos & 2,0 & 2 & 4,0 & Reglas de inventario y administración de menú sujetas a validación final con el propietario. \\
+E7 & Personal a medio tiempo & $-1,0$ & 4 & $-4,0$ & Integrantes con dedicación parcial compartida con otras asignaturas vigentes. \\
+E8 & Dificultad del lenguaje & $-1,0$ & 2 & $-2,0$ & Stack web estándar (HTML, CSS, JS, PHP y MySQL) de curva de aprendizaje accesible. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma} ($EFactor$)} & 11,0 & \\
+\multicolumn{4}{@{}l}{\textbf{Suma ($EFactor$)}} & \textbf{11,0} & \\
 \bottomrule
-\end{longtable}
+\end{tabularx}
+}
 
-\[
-EFactor = 4{,}5 + 1{,}0 + 3{,}0 + 1{,}5 + 3{,}0 + 4{,}0 - 4{,}0 - 2{,}0 = 11{,}0
-\]
-\[
-ECF = 1{,}4 - 0{,}03 \times 11{,}0 = 1{,}07
-\]
+\begin{align*}
+EFactor &= 4{,}5 + 1{,}0 + 3{,}0 + 1{,}5 + 3{,}0 + 4{,}0 - 4{,}0 - 2{,}0 = 11{,}0 \\
+ECF &= 1{,}4 - 0{,}03 \times 11{,}0 = 1{,}07
+\end{align*}
 
 \subsection{Horas por punto}
-De acuerdo con la regla de Schneider y Winters, se cuentan los factores E1 a E6 con calificación menor a 3 y los factores E7 y E8 con calificación mayor a 3. Con 3 factores desfavorables en total (E2, E6 y E7), corresponden 28 horas por punto de caso de uso.
+Aplicando el criterio de Schneider y Winters, se contabilizan los factores $E1$--$E6$ con calificación inferior a 3 ($E2$ y $E6$) junto con los factores $E7$--$E8$ con calificación superior a 3 ($E7$). Al sumar 3 factores desfavorables, se asigna una productividad de 28 horas por punto de caso de uso.
 
 \begin{tabularx}{\linewidth}{@{}Y R@{}}
 \toprule
-\textbf{Concepto} & \textbf{Valor} \\
+\textbf{Criterio ambiental (Schneider y Winters)} & \textbf{Valor} \\
 \midrule
-Factores E1--E6 con calificación menor a 3 (E2, E6) & 2 \\
-Factores E7--E8 con calificación mayor a 3 (E7) & 1 \\
-\textbf{Total de factores desfavorables} & 3 \\
-\textbf{Horas por punto (escala 3 o 4 factores)} & 28 \\
+Factores $E1$--$E6$ con calificación $< 3$ ($E2$, $E6$) & 2 \\
+Factores $E7$--$E8$ con calificación $> 3$ ($E7$) & 1 \\
+\textbf{Total de factores desfavorables} & \textbf{3} \\
+\textbf{Horas por punto (rango 3 o 4 factores)} & \textbf{28} \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Paso 5. Resultado: puntos y esfuerzo}
-Sustituyendo los componentes previamente calculados ($UUCW = 125$, $UAW = 12$, $UUCP = 137$, $TCF = 0{,}99$ y $ECF = 1{,}07$) y aplicando la productividad de 28 horas por punto se obtiene el esfuerzo total estimado mediante UCP:
+Con base en los resultados obtenidos previamente ($UUCW = 125$, $UAW = 12$, $UUCP = 137$, $TCF = 0{,}99$ y $ECF = 1{,}07$) y la tasa de 28 horas por punto, se determinan los puntos de caso de uso ajustados y el esfuerzo total estimado:
 
 \begin{align*}
-UCP &= 137 \times 0{,}99 \times 1{,}07 = 145{,}12 \text{ puntos}\\
+UCP &= 137 \times 0{,}99 \times 1{,}07 = 145{,}12 \text{ puntos} \\
 \text{Esfuerzo} &= 145{,}12 \times 28 = 4.063{,}36 \text{ horas-persona}
 \end{align*}
 
 \begin{tabularx}{\linewidth}{@{}Y R@{}}
 \toprule
-\textbf{Indicador} & \textbf{Valor} \\
+\textbf{Indicador de estimación UCP} & \textbf{Valor} \\
 \midrule
-UUCW & 125 \\
-UAW & 12 \\
-UUCP & 137 \\
-TCF & 0{,}99 \\
-ECF & 1{,}07 \\
-UCP (puntos) & 145{,}12 \\
-Horas por punto & 28 \\
-\textbf{Esfuerzo (horas-persona)} & 4.063{,}36 \\
+Peso de los casos de uso sin ajustar ($UUCW$) & 125 \\
+Peso de los actores ($UAW$) & 12 \\
+Puntos de caso de uso sin ajustar ($UUCP$) & 137 \\
+Factor de complejidad técnica ($TCF$) & 0{,}99 \\
+Factor del entorno ($ECF$) & 1{,}07 \\
+Puntos de caso de uso ajustados ($UCP$) & 145{,}12 \\
+Productividad aplicada (horas por punto) & 28 \\
+\textbf{Esfuerzo total estimado (horas-persona)} & \textbf{4.063{,}36} \\
 \bottomrule
 \end{tabularx}
 
-En contraste con la técnica PERT ($1.027{,}67$ h), el resultado de UCP resulta superior principalmente por la ponderación ambiental del equipo a medio tiempo ($E7 = 4$) y la inestabilidad inicial de requisitos ($E6 = 2$), aspectos que se concilian en la sección 6.4 del Estudio de Prefactibilidad.
+Respecto a la estimación con PERT ($1.027{,}67$ h), la cifra UCP es mayor debido principalmente a la penalización por trabajo a medio tiempo ($E7 = 4$) y requisitos aún pendientes de cierre ($E6 = 2$), cuya conciliación se documenta en la sección 6.4 del Estudio de Prefactibilidad.
 
 % =====================================================================
 \section{Resumen de resultados}
@@ -638,7 +629,7 @@ Se utilizó inteligencia artificial como herramienta de apoyo durante la elabora
 Apoyo en la organización de la estructura de desglose del trabajo (EDT) y en la identificación de tareas funcionales y transversales del sistema PARCHAO. &
 Completa la estructura de desglose del trabajo para el Sistema de Gestión de Restaurante PARCHAO, considerando sus doce casos de uso e incluyendo las actividades de análisis, diseño, desarrollo, pruebas, despliegue y capacitación. &
 Se obtuvo una propuesta de organización jerárquica de las actividades del proyecto, junto con descripciones de tareas, casos de uso relacionados y posibles entregables. &
-El equipo revisó y adaptó la estructura propuesta de acuerdo con los requerimientos reales del restaurante, verificando que las actividades correspondan al alcance del proyecto. \\
+El equipo revisó y adaptó, la estructura propuesta de acuerdo con los requerimientos reales del restaurante, verificando que las actividades correspondan al alcance del proyecto. \\
 
 \midrule
 
@@ -667,16 +658,16 @@ El equipo contrastó las recomendaciones con los documentos de requisitos y deci
 \addcontentsline{toc}{section}{Lista de verificación antes de entregar}
 % =====================================================================
 \begin{itemize}[label=$\square$]
-  \item Todos los casos de uso del modelo aparecen en la EDT y en el conteo de transacciones, con el mismo ID.
-  \item La EDT cumple la regla del 100\,\% e incluye las tareas transversales.
-  \item Ninguna tarea supera las 80 horas en su valor más probable.
-  \item En todas las tareas se cumple $O \le M \le P$.
-  \item $\sigma_{total}$ se calculó como raíz de la suma de varianzas.
-  \item Las transacciones de cada caso de uso coinciden con su especificación.
-  \item Los 13 factores técnicos y los 8 del entorno tienen calificación y justificación.
-  \item Cada fórmula muestra el reemplazo de valores.
-  \item Se completó la declaración de uso de IA.
-  \item Se eliminaron los recuadros de instrucciones, los ejemplos y los textos entre corchetes.
+  \item $\boxtimes$ Todos los casos de uso del modelo aparecen en la EDT y en el conteo de transacciones, con el mismo ID.
+  \item $\boxtimes$ La EDT cumple la regla del 100\,\% e incluye las tareas transversales.
+  \item $\boxtimes$ Ninguna tarea supera las 80 horas en su valor más probable.
+  \item $\boxtimes$ En todas las tareas se cumple $O \le M \le P$.
+  \item $\boxtimes$ $\sigma_{total}$ se calculó como raíz de la suma de varianzas.
+  \item $\boxtimes$ Las transacciones de cada caso de uso coinciden con su especificación.
+  \item $\boxtimes$ Los 13 factores técnicos y los 8 del entorno tienen calificación y justificación.
+  \item $\boxtimes$ Cada fórmula muestra el reemplazo de valores.
+  \item $\boxtimes$ Se completó la declaración de uso de IA.
+  \item $\boxtimes$ Se eliminaron los recuadros de instrucciones, los ejemplos y los textos entre corchetes.
 \end{itemize}
 
 \end{document}
