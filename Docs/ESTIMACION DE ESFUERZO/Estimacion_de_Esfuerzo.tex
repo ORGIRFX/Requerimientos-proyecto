@@ -113,6 +113,7 @@ Fecha: & \fecha \\
 \midrule
 0.1 & \completar{15/12/2026} & \completar{Alexander Manobanda} & Primera versión de la estimación & \completar{FX01-26} \\
 0.2 & 16/12/2026 & Alexis Guamán & Desarrollo de UCP parte 2: factor de entorno (ECF), horas por punto y esfuerzo total (secciones 5.4, 5.5 y 5.6) & FX01-31 \\
+0.3 & 16/12/2026 & Alexis Guamán & Detalle de sumatoria EFactor, verificación Schneider-Winters y nota de contraste UCP vs PERT (secciones 5.4--5.6) & FX01-31 \\
 \bottomrule
 \end{tabularx}
 
@@ -563,6 +564,9 @@ E8 Dificultad del lenguaje & $-1$ & 2 & $-2,0$ & Pila web estándar (HTML, CSS, 
 \end{longtable}
 
 \[
+EFactor = 4{,}5 + 1{,}0 + 3{,}0 + 1{,}5 + 3{,}0 + 4{,}0 - 4{,}0 - 2{,}0 = 11{,}0
+\]
+\[
 ECF = 1{,}4 - 0{,}03 \times 11{,}0 = 1{,}07
 \]
 
@@ -576,7 +580,7 @@ De acuerdo con la regla de Schneider y Winters, se cuentan los factores E1 a E6 
 Factores E1--E6 con calificación menor a 3 (E2, E6) & 2 \\
 Factores E7--E8 con calificación mayor a 3 (E7) & 1 \\
 \textbf{Total de factores desfavorables} & 3 \\
-\textbf{Horas por punto} & 28 \\
+\textbf{Horas por punto (escala 3 o 4 factores)} & 28 \\
 \bottomrule
 \end{tabularx}
 
@@ -602,6 +606,8 @@ Horas por punto & 28 \\
 \textbf{Esfuerzo (horas-persona)} & 4.063{,}36 \\
 \bottomrule
 \end{tabularx}
+
+En contraste con la técnica PERT ($1.027{,}67$ h), el resultado de UCP resulta superior principalmente por la ponderación ambiental del equipo a medio tiempo ($E7 = 4$) y la inestabilidad inicial de requisitos ($E6 = 2$), aspectos que se concilian en la sección 6.4 del Estudio de Prefactibilidad.
 
 % =====================================================================
 \section{Resumen de resultados}
